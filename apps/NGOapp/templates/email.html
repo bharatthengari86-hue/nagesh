@@ -1,0 +1,39 @@
+{% extends "account/account_base.html" %}
+{% block nav_email %}active{% endblock %}
+
+{% block account_content %}
+<h2>Email Address</h2>
+<p class="subtitle">This is the email you use to sign in and receive notifications.</p>
+
+{% if user.emailaddress_set.all %}
+<div class="mb-4">
+    {% for emailaddress in user.emailaddress_set.all %}
+    <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2">
+        <div>
+            <div class="fw-semibold" style="font-size:0.92rem;">{{ emailaddress.email }}</div>
+            <div class="small text-muted">
+                {% if emailaddress.verified %}
+                    <span class="text-success"><i class="fa-solid fa-circle-check"></i> Verified</span>
+                {% else %}
+                    <span class="text-warning"><i class="fa-solid fa-triangle-exclamation"></i> Unverified</span>
+                {% endif %}
+                {% if emailaddress.primary %} &middot; Primary{% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<h2 class="mt-4">Change Email</h2>
+<p class="subtitle">Enter a new email address below.</p>
+
+<form method="post" action="{% url 'account_email' %}">
+    {% csrf_token %}
+    <div class="mb-3" style="max-width:420px;">
+        <label class="form-label">New Email Address</label>
+        <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+    </div>
+    <button type="submit" name="action_add" class="btn account-btn">Update Email</button>
+</form>
+{% endblock %}

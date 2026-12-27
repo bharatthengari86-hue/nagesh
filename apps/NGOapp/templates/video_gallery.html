@@ -1,0 +1,102 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+    <style>
+        .hero { height: 500px; position: relative; }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 95%;
+            background: linear-gradient(rgba(10, 54, 65, 0.45), rgba(10, 54, 65, 0.45)), url("{% static 'images/image2.jpeg' %}");
+            background-size: cover; background-position: center; filter: blur(1px); transform: scale(1.1); z-index: -2;
+        }
+        .hero .container { position: relative; z-index: 2; background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+        .hero { display: flex; align-items: center; justify-content: center; text-align: center; }
+        .filter-btn { border-radius: 30px; padding: 10px 25px; color: black; background-color: white; }
+        .filter-btn:hover { background-color: #e6005c; }
+        .card { border-radius: 20px 20px 20px 20px; box-shadow: 0 5px 15px gray; transition: 0.3s; }
+        .card:hover { transform: scale(1.05); box-shadow: 0 10px 25px gray; }
+        .card video { width: 100%; height: 350px; object-fit: cover; border-radius: 20px; }
+        html, body { max-width: 100% !important; overflow-x: hidden !important; }
+        @media (max-width: 991px) {
+            .hero { height: 350px !important; }
+            .card { width: 100% !important; }
+            .card video { height: 300px !important; }
+        }
+        @media (max-width: 576px) {
+            .hero { height: 240px !important; }
+            .video-grid { padding-left: 4px !important; padding-right: 4px !important; }
+            .video-grid > [class*="col-"] { padding-left: 4px; padding-right: 4px; }
+            .video-grid .card { width: 100% !important; max-width: 100% !important; }
+            .card video { height: 320px !important; }
+        }
+
+        .video-controls,
+        .video-grid {
+            width: min(100%, 1240px);
+            max-width: 100%;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        .video-controls {
+            padding: 40px 8px 20px;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .video-grid { padding: 0 8px 48px; }
+        .video-grid > [class*="col-"] {
+            display: flex;
+            justify-content: center;
+        }
+        .video-grid .card {
+            width: 100% !important;
+            max-width: 520px;
+        }
+
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const videos = document.querySelectorAll("video");
+            videos.forEach(video => {
+                video.addEventListener("play", function () {
+                    videos.forEach(v => { if (v !== this) { v.pause(); v.currentTime = 0; } });
+                });
+            });
+        });
+    </script>
+
+    <section class="hero position-relative overflow-hidden" style="margin-top: -24px; height:450px;">
+        <div class="hero-bg"></div>
+        <div class="container position-relative text-center text-white py-5" style="margin-top: -20px;">
+            <h1 class="display-4 fw-bold" style="color:white;" data-en="Video" data-mr="व्हिडीओ">Video</h1>
+            <p class="lead" data-en="Real Stories, Real Impact" data-mr="खऱ्या कथा, खरा प्रभाव">Real Stories, Real Impact</p>
+        </div>
+    </section>
+
+    <div class="container video-controls">
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+            <button class="btn filter-btn" style="background-color:#0F4C5C; color:white;" data-en="All Video" data-mr="सर्व व्हिडीओ">All Video</button>
+        </div>
+
+        <div class="row gallery video-grid g-4">
+            <!-- Original videos (always shown) -->
+        
+            <!-- New videos added from the admin panel appear after the originals -->
+            {% for video in videos %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card" style="width: 18rem;">
+                    <video class="card-img-top rounded-top-4" controls>
+                        <source src="{{ video.video_file.url }}" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+{%include "footer.html"%}
+{% endblock %}

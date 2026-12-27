@@ -1,0 +1,33 @@
+{% extends "account/account_base.html" %}
+{% block nav_connections %}active{% endblock %}
+
+{% block account_content %}
+<h2>Connected Accounts</h2>
+<p class="subtitle">Third-party accounts linked to your login.</p>
+
+{% if form.accounts %}
+<form method="post" action="{% url 'socialaccount_connections' %}">
+    {% csrf_token %}
+    {% for account in form.accounts %}
+    <div class="d-flex justify-content-between align-items-center border rounded p-3 mb-2">
+        <div class="d-flex align-items-center gap-2">
+            <i class="fa-brands fa-google" style="font-size:1.3rem; color:#0A3641;"></i>
+            <div>
+                <div class="fw-semibold" style="font-size:0.92rem;">{{ account.provider|title }}</div>
+                <div class="small text-muted">{{ account }}</div>
+            </div>
+        </div>
+        <div>
+            <input type="radio" name="account" value="{{ account.id }}" id="id_account_{{ account.id }}" style="display:none;">
+            <button type="submit" name="action_remove" class="btn btn-sm btn-outline-danger"
+                onclick="document.getElementById('id_account_{{ account.id }}').checked = true;">
+                Remove
+            </button>
+        </div>
+    </div>
+    {% endfor %}
+</form>
+{% else %}
+<p class="text-muted">No third-party accounts connected yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends 'navbar.html' %}
+
+{% load static %}
+
+{% block content %}
+<style>
+    .vision-content {
+        padding: 48px 0;
+    }
+
+    .vision-content {
+        text-align: center;
+    }
+
+    .vision-content p {
+        max-width: 1050px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center !important;
+        font-size: clamp(1.1rem, 2.2vw, 1.8rem) !important;
+        line-height: 1.7;
+    }
+
+    .vision-hero-copy {
+        min-width: 0;
+    }
+
+    .vision-hero-copy > div {
+        min-width: 0;
+    }
+
+    .vision-hero-copy > div > span {
+        max-width: 100% !important;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    @media (min-width: 992px) {
+        .vision-hero {
+            overflow: hidden;
+        }
+
+        .vision-hero-copy {
+            width: 46% !important;
+            margin-left: 0 !important;
+            padding: 0 2%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .vision-content {
+            padding: 32px 12px;
+        }
+
+        .vision-content {
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .vision-content h2 {
+            font-size: 2rem !important;
+            margin-bottom: 1.25rem !important;
+        }
+
+        .vision-content p {
+            font-size: 1rem !important;
+            line-height: 1.7;
+        }
+    }
+</style>
+
+
+   
+
+    <section class="banner vision-hero" style="margin-top:-21px; height: 300px;">
+
+        <div class="banner-box text-center text-md-start mb-4 mb-md-0">
+            <h1 class="fw-bold text-dark  m-0" style="font-size:x-large; padding-top: 10%;" data-en="Vision & Mission" data-mr="दृष्टी आणि ध्येय">Vision & Mission</h1>
+            <div class="mt-3 text-white-50 small d-flex justify-content-center justify-content-md-start align-items-center"
+                style="padding-top: 10%;">
+
+                <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);"
+                    aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item text-dark"><a href="{% url 'home' %}" data-en="Home" data-mr="मुखपृष्ठ">Home</a></li>
+                        <li class="breadcrumb-item text-dark"><a href="{% url 'about_snehasadan' %}" data-en="About us" data-mr="आमच्या विषयी">About us</a></li>
+                        <li class="breadcrumb-item text-dark active" aria-current="page" data-en="Vision & Mission" data-mr="दृष्टी आणि ध्येय">Vision & Mission
+                        </li>
+                    </ol>
+                </nav>
+
+            </div>
+        </div>
+
+        <div class="banner-box vision-hero-copy text-center text-md-end">
+            <h1 class="fw-bold text-center text-white m-0" data-en="Lets Connect &amp;" data-mr="आमच्याशी जोडून जा आणि">Lets Connect &amp;</h1>
+            <h1 class="fw-bold text-center m-0" style="color: #e6005c; font-size: xx-large; text-align: center;" data-en="Build Together" data-mr="एकत्र उभारूया">Build
+                Together</h1>
+            <div class="mt-2 d-flex justify-content-center justify-content-md-center">
+                <span class="text-center text-md-center"
+                    style="color: #dee2e6; font-size: calc(12px + 0.2vw); max-width: 480px; display: block; line-height: 1.5;">
+                    <span data-en="Whether you are a Director or represent a government agency, corporate CSR team, development bank, or simply want to support rural &amp; Urban communities - we'd love to hear from you." data-mr="तुम्ही संचालक असाल, सरकारच्या संस्थेचे प्रतिनिधित्व करत असाल, कॉर्पोरेट CSR टीम असाल, विकास बँकेचे प्रतिनिधित्व करत असाल किंवा फक्त ग्रामीण आणि शहरी समुदायांना सहाय्य करण्याची इच्छा असाल तर - आम्हाला तुमचे मत ऐकायला आवडेल.">Whether you are a Director or represent a government agency, corporate CSR team, development bank,
+                    or
+                    simply want to support rural &amp; Urban communities -<br> we'd love to hear from you.</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container vision-content">
+        <h2 class="text-center mb-5 fs-1 slide-right" style="color:#D96C4A; text-decoration: underline;">
+            <span data-en="Vision :" data-mr="दृष्टी :">Vision :</span>
+        </h2>
+
+        <p class="text-start  text-primary-emphasis slide-right delay" style="font-size:30px;">
+            <span data-en="Improved quality of life and health awareness among marginalized community" data-mr="वंचित समुदायात जीवनाची गुणवत्ता आणि आरोग्य जागरूकता वाढवणे">"Improved quality of life and health awareness
+            among marginalized community"</span>
+        </p>
+
+        <h2 class="text-center mb-5 fs-1 slide-right" style="color:#D96C4A; text-decoration: underline;">
+            <span data-en="Mission :" data-mr="ध्येय :">Mission :</span>
+        </h2>
+
+        <p class="text-start  text-primary-emphasis slide-right delay" style="font-size:30px;">
+            <span data-en="Extend support to the marginalized/under-privileged community on health, education, environment and livelihood needs; by involving the community members to sustain the developmental initiatives, maximum utilisation of natural resources for strengthening community based organisations for the sustainable development of the marginalised communities." data-mr="वंचित/अल्पवयस्क समुदायांना आरोग्य, शिक्षण, पर्यावरण आणि आजीविका संबंधी आवश्यकतांवर आधार देणे; समुदायातील सदस्यांना सहभागी करून विकासात्मक उपाय टिकवून ठेवणे, सामुदायिक संघटनांना बळकटी देण्यासाठी नैसर्गिक संसाधनांचे अधिकाधिक उपयोग करणे आणि वंचित समुदायांचा दिर्घकालीन विकास करणे.">"Extend support to the marginalized/under-privileged community on health,
+            education, environment and livelihood needs; by involving the community
+            members to sustain the developmental initiatives, maximum utilisation of
+            natural resources for strengthening community based organisations for the
+            sustainable development of the marginalised communities."</span>
+        </p>
+    </div>
+
+{%include "footer.html"%}  
+{% endblock %}

@@ -1,0 +1,196 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block extra_head %}
+<style>
+    .account-shell {
+        max-width: 1080px;
+        margin: 48px auto 72px;
+        padding: 0 20px;
+    }
+
+    .account-header h1 {
+        color: #0A3641;
+        font-weight: 700;
+        font-size: clamp(1.75rem, 3vw, 2.35rem);
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+    }
+
+    .account-header p {
+        color: #6c757d;
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+
+    .account-layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 28px;
+        flex-wrap: wrap;
+    }
+
+    .account-sidebar {
+        flex: 0 0 250px;
+        background: #fff;
+        border: 1px solid #e4ecec;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(10, 54, 65, 0.08);
+        padding: 12px;
+        height: fit-content;
+    }
+
+    .account-sidebar a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 9px;
+        color: #0A3641;
+        text-decoration: none;
+        font-size: 0.94rem;
+        font-weight: 600;
+        margin-bottom: 2px;
+        transition: background-color .2s ease, color .2s ease;
+    }
+
+    .account-sidebar a:hover {
+        background: #f1f4f3;
+    }
+
+    .account-sidebar a.active {
+        background: #0A3641;
+        color: #fff;
+        box-shadow: 0 4px 10px rgba(10, 54, 65, 0.18);
+    }
+
+    .account-sidebar a.text-danger:hover {
+        background: #fde8e8;
+    }
+
+    .account-content {
+        flex: 1;
+        min-width: min(100%, 320px);
+        background: #fff;
+        border: 1px solid #e4ecec;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(10, 54, 65, 0.08);
+        padding: 32px 36px;
+    }
+
+    .account-content h2 {
+        color: #0A3641;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .account-content .subtitle {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-bottom: 22px;
+    }
+
+    .account-content .form-control {
+        border: 1px solid #cbd9da;
+        border-radius: 8px;
+        padding: 10px 12px;
+    }
+
+    .account-content .form-control:focus {
+        border-color: #0A3641;
+        box-shadow: 0 0 0 3px rgba(10, 54, 65, 0.12);
+    }
+
+    .account-content .form-label {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #0A3641;
+    }
+
+    .account-content .form-text {
+        font-size: 0.78rem;
+    }
+
+    .account-btn {
+        background-color: #0A3641;
+        border-color: #0A3641;
+        color: #fff;
+        padding: 8px 22px;
+        font-weight: 600;
+    }
+
+    .account-btn:hover {
+        background-color: #D96C4A;
+        border-color: #D96C4A;
+        color: #fff;
+    }
+
+    .account-alert {
+        border-radius: 8px;
+        font-size: 0.88rem;
+        padding: 10px 14px;
+    }
+
+    @media (max-width: 640px) {
+        .account-shell {
+            margin: 32px auto 48px;
+            padding: 0 14px;
+        }
+
+        .account-header p {
+            margin-bottom: 22px;
+        }
+
+        .account-sidebar,
+        .account-content {
+            flex-basis: 100%;
+            width: 100%;
+        }
+
+        .account-content {
+            padding: 24px 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="account-shell">
+    <div class="account-header">
+        <h1>My Account</h1>
+        <p>Manage your login details and connected accounts.</p>
+    </div>
+
+    <div class="account-layout">
+        <div class="account-sidebar">
+            <a href="{% url 'account_email' %}" class="{% block nav_email %}{% endblock %}">
+                <i class="fa-regular fa-envelope"></i> Change Email
+            </a>
+            <a href="{% if request.user.has_usable_password %}{% url 'account_change_password' %}{% else %}{% url 'account_set_password' %}{% endif %}"
+               class="{% block nav_password %}{% endblock %}">
+                <i class="fa-solid fa-lock"></i> Password
+            </a>
+            <a href="{% url 'socialaccount_connections' %}" class="{% block nav_connections %}{% endblock %}">
+                <i class="fa-brands fa-google"></i> Connected Accounts
+            </a>
+            <a href="{% url 'my_donations' %}" class="{% block nav_donations %}{% endblock %}">
+                <i class="fa-solid fa-hand-holding-heart"></i> My Donations
+            </a>
+            <hr class="my-2">
+            <a href="{% url 'account_logout' %}" class="text-danger">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </a>
+        </div>
+
+        <div class="account-content">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert account-alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% block account_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

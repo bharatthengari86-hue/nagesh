@@ -1,0 +1,49 @@
+{% extends 'navbar.html' %}
+
+{% load static %}
+
+{% block content %}
+
+
+    <section class="banner" style="margin-top:-21px; height: 300px;">
+
+        <div class="banner-box text-center text-md-start mb-4 mb-md-0">
+            <h1 class="fw-bold text-dark  m-0" style="font-size:x-large; padding-top: 10%;">Health</h1>
+            <div class="mt-3 text-white-50 small d-flex justify-content-center justify-content-md-start align-items-center"
+                style="padding-top: 10%;">
+
+                <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);"
+                    aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'health' %}">Core Activity</a></li>
+                        <li class="breadcrumb-item text-light active" aria-current="page">Health
+                        </li>
+                    </ol>
+                </nav>
+
+            </div>
+        </div>
+
+
+        <div class="banner-box text-center text-md-end" style="margin-left: 30%;">
+            <h1 class="fw-bold text-center text-white m-0">Lets Connect &amp;</h1>
+            <h1 class="fw-bold text-center m-0" style="color: #e6005c; font-size: xx-large; text-align: center;">Build
+                Together</h1>
+            <div class="mt-2 d-flex justify-content-center justify-content-md-center">
+                <span class="text-center text-md-center"
+                    style="color: #dee2e6; font-size: calc(12px + 0.2vw); max-width: 480px; display: block; line-height: 1.5;">
+                    Whether you are a Director or represent a government agency, corporate CSR team, development bank,
+                    or
+                    simply want to support rural &amp; Urban communities -<br> we'd love to hear from you.
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <div class="main">
+<h2 class="text-center mt-5 mb-5 fs-1" style="color: #D96C4A; "><b>Health</b></h2>
+    </div>
+
+{%include "footer.html"%}  
+{% endblock %}

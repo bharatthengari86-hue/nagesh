@@ -1,0 +1,471 @@
+{% load static %}
+
+<!-- Feedback Modal (included site-wide) -->
+<style>
+    /* Toast Notification Styles */
+    .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+    }
+
+    .success-toast {
+        background: linear-gradient(135deg, #d1f5df 0%, #c3e6cb 100%);
+        border-left: 4px solid #28a745;
+        color: #0f5132;
+        padding: 16px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+        animation: slideIn 0.3s ease-out;
+        min-width: 320px;
+    }
+
+    .success-toast i {
+        font-size: 20px;
+        color: #28a745;
+    }
+
+    .success-toast-text {
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+
+    .success-toast.fade-out {
+        animation: slideOut 0.3s ease-out forwards;
+    }
+
+    @media (max-width: 576px) {
+        .toast-container {
+            right: 10px;
+            left: 10px;
+        }
+
+        .success-toast {
+            min-width: auto;
+            width: 100%;
+        }
+    }
+
+    /* Global Hover Effect */
+    .custom-btn {
+        background-color: #0A3641;
+        color: white;
+        border: 1px solid #000000;
+        transition: all 0.3s ease;
+    }
+
+    .custom-btn:hover {
+        background-color: #D96C4A !important;
+        border-color: #D96C4A !important;
+        color: white !important;
+    }
+
+    .custom-btn:disabled {
+        opacity: 0.7;
+    }
+
+    #feedbackType {
+        border-bottom: 1px solid #000000;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.35rem;
+    }
+
+    .modal-content {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 12px;
+        right: 15px;
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        z-index: 1055;
+        cursor: pointer;
+    }
+
+    .fcont .form-label {
+        font-size: 0.85rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .fcont .form-control {
+        padding: 0.45rem 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .error-message {
+        color: #dc3545;
+        font-size: 0.8rem;
+        margin-top: 4px;
+        display: none;
+    }
+
+    #feedbackStatus {
+        display: none;
+        margin-top: 10px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        text-align: center;
+    }
+
+    #feedbackStatus.success {
+        display: block;
+        background: #d1f5df;
+        color: #0f5132;
+    }
+
+    #feedbackStatus.error {
+        display: block;
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    @media (max-width: 576px) {
+        .modal-dialog {
+            margin: 0.5rem;
+        }
+
+        .fcont {
+            padding: 1.25rem 0.85rem !important;
+        }
+
+        .rbtn {
+            flex-wrap: wrap;
+            gap: 0.6rem !important;
+            margin-bottom: 0.35rem;
+        }
+
+        .rbtn .form-check {
+            margin-right: 0.35rem;
+        }
+
+        .custom-btn {
+            width: 100% !important;
+        }
+
+        h2.fw-bold {
+            font-size: 1.25rem;
+        }
+    }
+</style>
+
+<div class="modal fade" id="feedbackModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-body p-0 position-relative">
+                <button type="button" class="close-btn" id="closeFeedbackModalBtn" data-bs-dismiss="modal"
+                    aria-label="Close popup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <!-- Slightly increase container padding for balanced height -->
+                <div class="fcont p-3 p-md-4 bg-light shadow-sm">
+                    <form class="row g-3" id="feedbackForm" method="POST" action="{% url 'Feedback' %}" novalidate>
+                        {% csrf_token %}
+
+                        <div class="row g-1 mx-0" id="feedbackType">
+                            <h2 class="mb-1 fw-bold px-0" style="color: #0A3641; font-size: 1.35rem;">Community Feedback</h2>
+                            <p class="px-0 mb-1" style="font-size: 0.78rem; color: #0A3641;">
+                                We value your feedback and would love to hear from you. Please share your thoughts below.
+                            </p>
+                        </div>
+
+                        <div class="rbtn d-flex gap-2 gap-md-4 my-1">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="feedbackCategory"
+                                    id="inlineRadio1" value="Comments" checked>
+                                <label class="form-check-label small" for="inlineRadio1">Comments</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="feedbackCategory"
+                                    id="inlineRadio2" value="Suggestions">
+                                <label class="form-check-label small" for="inlineRadio2">Suggestions</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="feedbackCategory"
+                                    id="inlineRadio3" value="Questions">
+                                <label class="form-check-label small" for="inlineRadio3">Questions</label>
+                            </div>
+                        </div>
+
+                        <!-- Textarea increased to 3 rows -->
+                        <div class="col-12">
+                            <label for="feedbackText" class="form-label">Describe Your Feedback *</label>
+                            <textarea class="form-control" id="feedbackText" name="feedbackText"
+                                rows="3" placeholder="Tell us how we can help..." required></textarea>
+                            <div class="error-message" id="messageError">Please enter your feedback message.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="inputFirstName" class="form-label">First Name *</label>
+                            <input type="text" id="inputFirstName" name="inputFirstName"
+                                class="form-control" placeholder="First name" required>
+                            <div class="error-message" id="firstNameError">First name must contain at least 2 alphabets.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="inputLastName" class="form-label">Last Name *</label>
+                            <input type="text" id="inputLastName" name="inputLastName"
+                                class="form-control" placeholder="Last name" required>
+                            <div class="error-message" id="lastNameError">Last name must contain at least 2 alphabets.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="inputEmail" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="inputEmail" name="inputEmail"
+                                placeholder="Enter your email" required>
+                            <div class="error-message" id="emailError">Please enter a valid email address.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">Phone Number *</label>
+                            <div class="w-100">
+                                <input type="tel" id="phone" name="phone" class="form-control"
+                                    placeholder="Enter 10-digit number" maxlength="10" required>
+                            </div>
+                            <div class="error-message" id="phoneError">Please enter a valid 10-digit phone number.</div>
+                        </div>
+
+                        <div id="feedbackStatus"></div>
+
+                        <div class="col-12 mt-3 d-flex justify-content-center">
+                            <button type="submit" id="submitBtn" class="btn w-50 py-2 fw-bold custom-btn">
+                                Send Message
+                            </button>
+                        </div>
+
+                        <p style="font-size: 0.65rem; text-align: center;" class="mt-2 mb-0">
+                            This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Toast notification function
+function showSuccessToast(message) {
+    let toastContainer = document.getElementById('toast-container');
+    if (!toastContainer) {
+        toastContainer = document.createElement('div');
+        toastContainer.id = 'toast-container';
+        toastContainer.className = 'toast-container';
+        document.body.appendChild(toastContainer);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = 'success-toast';
+    toast.innerHTML = `
+        <i class="fa-solid fa-check-circle"></i>
+        <span class="success-toast-text">${message}</span>
+    `;
+    toastContainer.appendChild(toast);
+
+    // Auto-remove after 5 seconds
+    setTimeout(function () {
+        toast.classList.add('fade-out');
+        setTimeout(function () {
+            toast.remove();
+        }, 300);
+    }, 5000);
+}
+
+(function () {
+    const form = document.getElementById("feedbackForm");
+    if (!form) return;
+
+    const feedbackText = document.getElementById("feedbackText");
+    const firstName = document.getElementById("inputFirstName");
+    const lastName = document.getElementById("inputLastName");
+    const email = document.getElementById("inputEmail");
+    const phone = document.getElementById("phone");
+    const submitBtn = document.getElementById("submitBtn");
+    const status = document.getElementById("feedbackStatus");
+
+    // Restrict phone to digits, max 10
+    phone.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
+    });
+
+    // Restrict names to alphabets and spaces
+    [firstName, lastName].forEach(function (input) {
+        input.addEventListener("input", function () {
+            this.value = this.value.replace(/[^a-zA-Z\s]/g, "");
+        });
+    });
+
+    function showError(input, errorId) {
+        input.classList.add("is-invalid");
+        document.getElementById(errorId).style.display = "block";
+    }
+
+    function hideError(input, errorId) {
+        input.classList.remove("is-invalid");
+        document.getElementById(errorId).style.display = "none";
+    }
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            document.cookie.split(";").forEach(function (cookie) {
+                cookie = cookie.trim();
+                if (cookie.substring(0, name.length + 1) === name + "=") {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                }
+            });
+        }
+        return cookieValue;
+    }
+
+    function getCSRFToken() {
+        // First try to get from hidden input field
+        let token = document.querySelector('[name="csrfmiddlewaretoken"]');
+        if (token) {
+            return token.value;
+        }
+        // Fallback to cookie
+        return getCookie("csrftoken");
+    }
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        console.log("Form submit handler triggered"); // Debug
+        let isValid = true;
+
+        if (feedbackText.value.trim() === "") {
+            showError(feedbackText, "messageError");
+            isValid = false;
+        } else {
+            hideError(feedbackText, "messageError");
+        }
+
+        if (firstName.value.trim().length < 2) {
+            showError(firstName, "firstNameError");
+            isValid = false;
+        } else {
+            hideError(firstName, "firstNameError");
+        }
+
+        if (lastName.value.trim().length < 2) {
+            showError(lastName, "lastNameError");
+            isValid = false;
+        } else {
+            hideError(lastName, "lastNameError");
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.value.trim())) {
+            showError(email, "emailError");
+            isValid = false;
+        } else {
+            hideError(email, "emailError");
+        }
+
+        if (phone.value.trim().length !== 10) {
+            showError(phone, "phoneError");
+            isValid = false;
+        } else {
+            hideError(phone, "phoneError");
+        }
+
+        if (!isValid) {
+            console.log("Form validation failed"); // Debug
+            return;
+        }
+
+        console.log("Form validation passed, sending data..."); // Debug
+        status.className = "";
+        status.style.display = "none";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+
+        const category = form.querySelector('input[name="feedbackCategory"]:checked').value;
+        const formData = new FormData();
+        formData.append("feedbackCategory", category);
+        formData.append("feedbackText", feedbackText.value.trim());
+        formData.append("inputFirstName", firstName.value.trim());
+        formData.append("inputLastName", lastName.value.trim());
+        formData.append("inputEmail", email.value.trim());
+        formData.append("phone", phone.value.trim());
+
+        const csrfToken = getCSRFToken();
+        console.log("CSRF Token:", csrfToken); // Debug
+        console.log("Fetching to:", "{% url 'Feedback' %}"); // Debug
+
+        fetch("{% url 'Feedback' %}", {
+            method: "POST",
+            headers: { "X-CSRFToken": csrfToken },
+            body: formData,
+        })
+            .then(function (response) {
+                console.log("Response status:", response.status); // Debug
+                return response.json().then(function (data) {
+                    console.log("Response data:", data); // Debug
+                    return { ok: response.ok, data: data };
+                });
+            })
+            .then(function (result) {
+                console.log("Result:", result); // Debug
+                if (result.ok && result.data.success) {
+                    status.textContent = "Thank you! Your feedback has been submitted.";
+                    status.className = "success";
+                    form.reset();
+                    
+                    // Show success toast popup
+                    showSuccessToast(result.data.message || "Thank you! Your feedback has been submitted successfully.");
+                    
+                    // Close modal after 2 seconds
+                    setTimeout(function () {
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('feedbackModal'));
+                        if (modal) modal.hide();
+                    }, 2000);
+                } else {
+                    status.textContent = "Something went wrong. Please check the form and try again.";
+                    status.className = "error";
+                }
+            })
+            .catch(function (error) {
+                console.error("Fetch error:", error); // Debug
+                status.textContent = "Could not send feedback. Please check your connection and try again.";
+                status.className = "error";
+            })
+            .finally(function () {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Send Message";
+            });
+    });
+})();
+</script>

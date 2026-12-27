@@ -1,0 +1,229 @@
+:root {
+    --admin-primary: #14532d;      /* deep green, matches NGO/social theme */
+    --admin-primary-light: #1e7a45;
+    --admin-accent: #f6a821;
+    --admin-bg: #f4f6f5;
+    --admin-sidebar-width: 250px;
+}
+
+body {
+    background: var(--admin-bg);
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.admin-shell {
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: var(--admin-sidebar-width);
+    flex-shrink: 0;
+    background: var(--admin-primary);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    align-self: stretch;
+    min-height: 100vh;
+    height: auto;
+}
+
+.admin-brand {
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    font-size: 1rem;
+}
+
+.admin-nav-section-title {
+    color: rgba(255,255,255,.55);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: 14px 12px 4px;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: .92rem;
+    margin: 2px 4px;
+}
+
+.admin-nav-link i {
+    width: 18px;
+    text-align: center;
+}
+
+.admin-nav-link:hover {
+    background: rgba(255,255,255,.1);
+    color: #fff;
+}
+
+.admin-nav-link.active {
+    background: var(--admin-accent);
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+.admin-main {
+    min-width: 0;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    border-left: 4px solid var(--admin-primary-light);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform .12s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    color: inherit;
+}
+
+.stat-card .stat-count {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--admin-primary);
+}
+
+.stat-card .stat-label {
+    color: #555;
+    font-size: .9rem;
+}
+
+.admin-topbar h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--admin-primary);
+}
+
+.login-card {
+    max-width: 380px;
+    margin: 8vh auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+
+.btn-admin-primary {
+    background: var(--admin-primary);
+    border-color: var(--admin-primary);
+    color: #fff;
+}
+
+.btn-admin-primary:hover {
+    background: var(--admin-primary-light);
+    border-color: var(--admin-primary-light);
+    color: #fff;
+}
+
+.table thead {
+    background: #eef3ef;
+}
+
+/* Responsive: admin panel on tablet/mobile */
+@media (max-width: 900px) {
+    .admin-shell {
+        flex-direction: column;
+    }
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        padding: 8px;
+    }
+    .admin-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+    .admin-nav-section-title {
+        width: 100%;
+    }
+    .admin-brand, .admin-sidebar > div.px-3 {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .stat-card { padding: 14px; }
+    .table-responsive { font-size: 0.85rem; }
+}
+
+/* User info box + logout button */
+.admin-user-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    margin: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+}
+
+.admin-user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.admin-user-info {
+    min-width: 0;
+}
+
+.admin-user-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-user-role {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.72rem;
+}
+
+.admin-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px 8px 12px;
+    padding: 10px;
+    background: rgba(217, 108, 74, 0.15);
+    color: #ffd9cc;
+    border: 1px solid rgba(217, 108, 74, 0.4);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all .15s ease;
+}
+
+.admin-logout-btn:hover {
+    background: #D96C4A;
+    color: #fff;
+    border-color: #D96C4A;
+}

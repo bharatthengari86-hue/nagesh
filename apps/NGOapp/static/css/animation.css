@@ -1,0 +1,12 @@
+/* Default state */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+/* When visible on screen */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}

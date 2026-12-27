@@ -1,0 +1,479 @@
+{% load socialaccount %}
+<style>
+  .auth-modal .modal-dialog {
+    max-width: 900px;
+}
+
+.auth-modal .modal-content {
+    border: none;
+    border-radius: 20px;
+    background: transparent;
+    max-height: 90vh;
+    overflow: hidden;
+}
+
+.auth-modal .modal-body {
+    padding: 0;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.auth-modal .login-wrapper {
+    width: min(100%, 900px);
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.auth-modal .login-card {
+    width: min(100%, 450px);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.auth-modal .left-panel {
+    background: linear-gradient(135deg, #0F4C5C, #1f6b7a);
+    min-height: 100%;
+}
+
+.auth-modal .left-panel h2,
+.auth-modal .left-panel p {
+    color: #fff;
+}
+
+.auth-modal .password-wrapper {
+    position: relative;
+}
+
+.auth-modal .password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #6c757d;
+    cursor: pointer;
+}
+
+.auth-modal .password-toggle:hover {
+    color: #0F4C5C;
+}
+
+.auth-modal .form-message {
+    display: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.auth-modal .form-message.error {
+    display: block;
+    background: #fde8e8;
+    color: #b42318;
+}
+
+.auth-modal .form-message.success {
+    display: block;
+    background: #e6f7ed;
+    color: #147d3b;
+}
+
+.auth-modal .auth-btn {
+    background-color: #0F4C5C;
+    border-color: #0F4C5C;
+    color: #fff;
+    transition: all 0.2s ease;
+}
+
+.auth-modal .auth-btn:hover,
+.auth-modal .auth-btn:focus,
+.auth-modal .auth-btn:active {
+    background-color: #D96C4A !important;
+    border-color: #D96C4A !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 0.2rem rgba(217, 108, 74, 0.25);
+}
+
+.auth-modal .outline-btn {
+    border-color: #0F4C5C;
+    color: #0F4C5C;
+    transition: all 0.2s ease;
+}
+
+.auth-modal .outline-btn:hover,
+.auth-modal .outline-btn:focus,
+.auth-modal .outline-btn:active {
+    background-color: #D96C4A !important;
+    border-color: #D96C4A !important;
+    color: #fff !important;
+}
+
+.auth-modal .auth-view {
+    display: none;
+}
+
+.auth-modal .auth-view.active {
+    display: block;
+}
+
+.auth-modal .link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #0F4C5C;
+    font-weight: 600;
+}
+
+.auth-modal .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    border: none;
+    background: #fff;
+    color: #0F4C5C;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+/* Compact spacing for register form */
+.auth-modal .login-card .form-label {
+    margin-bottom: 4px;
+}
+
+.auth-modal .login-card .form-control {
+    padding: 8px 10px;
+}
+
+.auth-modal .login-card .mt-3 {
+    margin-top: 10px !important;
+}
+
+.auth-modal .login-card .row.g-3 {
+    --bs-gutter-y: 0.75rem;
+}
+
+.auth-modal .login-card h1 {
+    margin-bottom: 0.4rem;
+}
+
+.auth-modal .login-card p.text-muted {
+    margin-bottom: 1rem !important;
+}
+
+.auth-modal .form-check {
+    margin-top: 0.75rem !important;
+}
+
+.auth-modal .auth-btn {
+    margin-top: 0.75rem;
+}
+
+@media (max-width: 576px) {
+    .auth-modal .container-fluid {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .auth-modal .login-wrapper,
+    .auth-modal .modal-content {
+        width: 100%;
+    }
+}
+</style>
+
+<div class="modal fade auth-modal" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-body p-0 position-relative">
+                <button type="button" class="close-btn" data-bs-dismiss="modal" aria-label="Close popup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="container-fluid">
+                    <div class="login-wrapper row g-0">
+                        <div class="left-panel col-12 col-md-5 d-flex align-items-center justify-content-center p-4 p-md-5 text-white">
+                            <div class="text-center">
+                                <h2 class="fw-bold mb-2 text-light">Welcome Back</h2>
+                                <p class="mb-0">Sign in to continue to your account</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-7 p-4 p-md-5 d-flex align-items-center">
+                            <div class="mx-auto login-card w-100">
+                                <div id="view-login" class="auth-view active">
+                                    <h1 class="text-center mb-2 fw-bold">Sign in</h1>
+                                    <p class="text-center text-muted mb-4">Welcome back! Please sign in to continue</p>
+                                    <form id="loginForm" method="post" action="{% url 'login' %}">
+                                        {% csrf_token %}
+                                        <div class="mb-3">
+                                            <label for="loginEmail" class="form-label">Email Address</label>
+                                            <input type="email" class="form-control" id="loginEmail" name="email" placeholder="Enter email" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="loginPassword" class="form-label">Password</label>
+                                            <div class="password-wrapper">
+                                                <input type="password" class="form-control" id="loginPassword" name="password" placeholder="Enter password" required>
+                                                <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                                                    <i class="fa-solid fa-eye"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-end mb-3">
+                                            <button type="button" class="link-btn" data-view="forgot">Forgot password?</button>
+                                        </div>
+                                        {% for message in messages %}
+                                            {% if 'authview-login' in message.tags and 'error' in message.tags %}
+                                                <div class="form-message error mb-3" role="alert">{{ message }}</div>
+                                            {% endif %}
+                                        {% endfor %}
+                                        <button type="submit" class="btn auth-btn w-100 py-2 mb-3">Log in</button>
+                                    </form>
+                                    <form method="post" action="{% provider_login_url 'google' %}" class="mb-4">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn outline-btn btn-outline-secondary w-100 py-2 d-flex align-items-center justify-content-center">
+                                            <i class="fa-brands fa-google me-2"></i> Sign in with Google
+                                        </button>
+                                    </form>
+                                    <p class="text-center mb-0 text-muted">
+                                        Don't have an account? <button type="button" class="link-btn" data-view="register">Register</button>
+                                    </p>
+                                </div>
+
+
+
+                                <div id="view-register" class="auth-view">
+    <h1 class="text-center mb-2 fw-bold">Create account</h1>
+    <p class="text-center text-muted mb-3">Fill in your details to register.</p>
+    
+    <form id="registerForm" method="post" action="{% url 'register' %}">
+        {% csrf_token %}
+        <div class="row g-2">
+            <div class="col-md-6 mb-2">
+                <label for="firstName" class="form-label mb-1">First Name</label>
+                <input type="text" class="form-control" id="firstName" name="first_name" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <label for="lastName" class="form-label mb-1">Last Name</label>
+                <input type="text" class="form-control" id="lastName" name="last_name" required>
+            </div>
+
+            <div class="col-md-6 mb-2">
+                <label for="registerEmail" class="form-label mb-1">Email Address</label>
+                <input type="email" class="form-control" id="registerEmail" name="email" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <label for="phoneNumber" class="form-label mb-1">Phone Number</label>
+                <input type="tel" class="form-control" id="phoneNumber" name="phone" placeholder="Enter phone number" required>
+            </div>
+
+            <div class="col-md-6 mb-2">
+                <label for="registerPassword" class="form-label mb-1">Password</label>
+                <input type="password" class="form-control" id="registerPassword" name="password" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <label for="confirmPassword" class="form-label mb-1">Confirm Password</label>
+                <input type="password" class="form-control" id="confirmPassword" name="confirm_password" required>
+            </div>
+        </div>
+
+        <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" id="termsCheck" required>
+            <label class="form-check-label" for="termsCheck">I agree to the terms and conditions</label>
+        </div>
+
+        {% for message in messages %}
+            {% if 'authview-register' in message.tags and 'error' in message.tags %}
+                <div class="form-message error mt-2" role="alert">{{ message }}</div>
+            {% endif %}
+        {% endfor %}
+
+        <button type="submit" class="btn auth-btn w-100 py-2 mt-3">Create account</button>
+        <p class="text-center mt-3 mb-0 text-muted">
+            Already have an account? <button type="button" class="link-btn" data-view="login">Sign in</button>
+        </p>
+    </form>
+</div>
+
+
+                                <div id="view-forgot" class="auth-view">
+                                    <h1 class="text-center mb-2 fw-bold">Forgot password</h1>
+                                    <p class="text-center text-muted mb-4">Enter your registered email or phone number to continue.</p>
+                                    <form id="forgotForm" method="post" action="{% url 'forgot_password' %}">
+                                        {% csrf_token %}
+                                        <div class="mb-3">
+                                            <label for="recoveryValue" class="form-label">Email or Phone</label>
+                                            <input type="text" class="form-control" id="recoveryValue" name="email_or_phone" placeholder="Enter email or phone" required>
+                                        </div>
+                                        {% for message in messages %}
+                                            {% if 'authview-forgot' in message.tags %}
+                                                {% if 'error' in message.tags %}
+                                                    <div class="form-message error mb-3" role="alert">{{ message }}</div>
+                                                {% elif 'success' in message.tags %}
+                                                    <div class="form-message success mb-3" role="alert">{{ message }}</div>
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endfor %}
+                                        <button type="submit" class="btn auth-btn w-100 py-2 mb-3">Verify account</button>
+                                        <p class="text-center mb-0 text-muted">
+                                            <button type="button" class="link-btn" data-view="login">Back to login</button>
+                                        </p>
+                                    </form>
+                                </div>
+                                <div id="view-otp" class="auth-view">
+                                    <h1 class="text-center mb-2 fw-bold">Enter verification code</h1>
+                                    <p class="text-center text-muted mb-4">Enter the 6-digit code sent to your email.</p>
+                                    <form id="otpForm" method="post" action="{% url 'verify_otp' %}">
+                                        {% csrf_token %}
+                                        <div class="mb-3">
+                                            <label for="otpInput" class="form-label">Verification Code</label>
+                                            <input type="text" class="form-control text-center" id="otpInput" name="otp"
+                                                   placeholder="Enter 6-digit code" maxlength="6" inputmode="numeric" required>
+                                        </div>
+                                        {% for message in messages %}
+                                            {% if 'authview-otp' in message.tags %}
+                                                {% if 'error' in message.tags %}
+                                                    <div class="form-message error mb-3" role="alert">{{ message }}</div>
+                                                {% elif 'success' in message.tags %}
+                                                    <div class="form-message success mb-3" role="alert">{{ message }}</div>
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endfor %}
+                                        <button type="submit" class="btn auth-btn w-100 py-2 mb-3">Verify Code</button>
+                                        <p class="text-center mb-0 text-muted">
+                                            Didn't get the code?
+                                            <button type="submit" form="resendOtpForm" class="link-btn">Resend</button>
+                                        </p>
+                                        <p class="text-center mb-0 text-muted">
+                                            <button type="button" class="link-btn" data-view="login">Back to login</button>
+                                        </p>
+                                    </form>
+                                    <form id="resendOtpForm" method="post" action="{% url 'resend_otp' %}" class="d-none">
+                                        {% csrf_token %}
+                                    </form>
+                                </div>
+                                <div id="view-reset" class="auth-view">
+                                    <h1 class="text-center mb-2 fw-bold">Reset password</h1>
+                                    <p class="text-center text-muted mb-4">Create a new password for your account.</p>
+                                    <form id="resetForm" method="post" action="{% url 'reset_password' %}">
+                                        {% csrf_token %}
+                                        <div class="mb-3">
+                                            <label for="newPassword" class="form-label">New Password</label>
+                                            <input type="password" class="form-control" id="newPassword" name="new_password" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="confirmNewPassword" class="form-label">Confirm Password</label>
+                                            <input type="password" class="form-control" id="confirmNewPassword" name="confirm_password" required>
+                                        </div>
+                                        {% for message in messages %}
+                                            {% if 'authview-reset' in message.tags %}
+                                                {% if 'error' in message.tags %}
+                                                    <div class="form-message error mb-3" role="alert">{{ message }}</div>
+                                                {% elif 'success' in message.tags %}
+                                                    <div class="form-message success mb-3" role="alert">{{ message }}</div>
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endfor %}
+                                        <button type="submit" class="btn auth-btn w-100 py-2 mb-3">Update password</button>
+                                        <p class="text-center mb-0 text-muted">
+                                            <button type="button" class="link-btn" data-view="login">Back to login</button>
+                                        </p>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if messages %}
+<div id="authGeneralMessages" style="display:none;">
+    {% for message in messages %}
+        {% if 'authview-none' in message.tags %}
+            <span class="general-msg">{{ message }}</span>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
+
+<script>
+    function authModalShow() {
+        const authModalEl = document.getElementById('authModal');
+        if (!authModalEl) return;
+        const authModal = new bootstrap.Modal(authModalEl, {
+            backdrop: 'static',
+            keyboard: false
+        });
+        authModal.show();
+    }
+
+    function authModalSwitchView(viewName) {
+        document.querySelectorAll('.auth-view').forEach(function (view) {
+            view.classList.toggle('active', view.id === 'view-' + viewName);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const togglePassword = document.getElementById('togglePassword');
+        const loginPassword = document.getElementById('loginPassword');
+
+        document.querySelectorAll('[data-view]').forEach(function (trigger) {
+            trigger.addEventListener('click', function () {
+                authModalSwitchView(this.getAttribute('data-view'));
+            });
+        });
+
+        if (togglePassword && loginPassword) {
+            togglePassword.addEventListener('click', function () {
+                const isPassword = loginPassword.type === 'password';
+                loginPassword.type = isPassword ? 'text' : 'password';
+                this.innerHTML = isPassword ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+                this.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+            });
+        }
+
+        // Auto-open the correct panel of the modal after a form submit,
+        // based on which Django message tag came back from the backend.
+        {% for message in messages %}
+            {% if 'authview-login' in message.tags %}
+                authModalSwitchView('login');
+                authModalShow();
+            {% elif 'authview-register' in message.tags %}
+                authModalSwitchView('register');
+                authModalShow();
+            {% elif 'authview-forgot' in message.tags %}
+                authModalSwitchView('forgot');
+                authModalShow();
+            {% elif 'authview-otp' in message.tags %}
+                authModalSwitchView('otp');
+                authModalShow();
+            {% elif 'authview-reset' in message.tags %}
+                authModalSwitchView('reset');
+                authModalShow();
+            {% endif %}
+        {% endfor %}
+
+        // Plain success toasts (login success, logout, registration success)
+        // that don't need the modal re-opened — show as a simple alert.
+        const generalMsgEl = document.getElementById('authGeneralMessages');
+        if (generalMsgEl) {
+            generalMsgEl.querySelectorAll('.general-msg').forEach(function (el) {
+                if (el.textContent.trim()) {
+                    alert(el.textContent.trim());
+                }
+            });
+        }
+
+        if (window.location.pathname === '{% url 'login' %}') {
+            authModalShow();
+        }
+    });
+</script>

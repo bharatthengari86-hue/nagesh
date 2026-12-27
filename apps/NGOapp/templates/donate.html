@@ -1,0 +1,469 @@
+
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+    <style>
+        body {
+           
+            font-family: 'Poppins',
+                sans-serif;
+        }
+
+        {% comment %} .upper {
+            width:
+                100%;
+            background:
+                linear-gradient(90deg,
+                    #f57c00,
+                    #0d47a1);
+            color:
+                #fff;
+            text-align:
+                center;
+            padding:
+                30px 15px;
+        }
+
+        .upper h3 {
+            font-size:
+                34px;
+            font-weight:
+                700;
+            margin:
+                0;
+        }
+
+        .upper h5 {
+            font-size:
+                20px;
+            margin-top:
+                10px;
+            font-weight:
+                400;
+        }
+
+        /*
+        Tablet
+        */
+        @media (max-width: 768px) {
+            .upper {
+                padding:
+                    25px 10px;
+            }
+
+            .upper h3 {
+                font-size:
+                    26px;
+            }
+
+            .upper h5 {
+                font-size:
+                    16px;
+            }
+        }
+
+        /*
+        Mobile
+        */
+        @media (max-width: 480px) {
+            .upper {
+                padding:
+                    20px 10px;
+            }
+
+            .upper h3 {
+                font-size:
+                    20px;
+                line-height:
+                    1.3;
+            }
+
+            .upper h5 {
+                font-size:
+                    14px;
+                margin-top:
+                    8px;
+            }
+        } {% endcomment %}
+
+        .payment-card {
+            max-width:
+                900px;
+            margin:
+                40px auto;
+            background:
+                #fff;
+            border-radius:
+                20px;
+            overflow:
+                hidden;
+            box-shadow:
+                0 10px 25px rgba(0,
+                    0,
+                    0,
+                    0.12);
+        }
+
+        .payment-header {
+            background:
+                linear-gradient(90deg,
+                    #f57c00,
+                    #0d47a1);
+            color:
+                #fff;
+            text-align:
+                center;
+            padding:
+                20px;
+            font-size:
+                34px;
+            font-weight:
+                700;
+        }
+
+        .bank-logo {
+            width:
+                220px;
+            margin-bottom:
+                20px;
+        }
+
+        .info-item {
+            border-left:
+                4px solid #D96C4A;
+            padding-left:
+                12px;
+            margin-bottom:
+                22px;
+        }
+
+        .info-item h6 {
+            color:
+                #0d47a1;
+            font-weight:
+                600;
+            margin-bottom:
+                6px;
+        }
+
+        .info-item p {
+            margin:
+                0;
+            font-size:
+                18px;
+            font-weight:
+                500;
+            color:
+                #333;
+        }
+
+        .copy-btn {
+            margin-top:
+                10px;
+            border:
+                1px solid #cfd8dc;
+            color:
+                #0d47a1;
+            background:
+                #fff;
+            border-radius: 12px !important;
+        }
+
+        .razorpay-btn {
+            border-radius: 12px !important;
+        }
+
+        .qr-card {
+            background:
+                #fff;
+            border:
+                1px solid #eee;
+            border-radius:
+                16px;
+            padding:
+                20px;
+            text-align:
+                center;
+            box-shadow:
+                0 4px 12px rgba(0,
+                    0,
+                    0,
+                    0.08);
+        }
+
+        .qr-box {
+            border:
+                2px dashed #f5a623;
+            border-radius:
+                12px;
+            padding:
+                12px;
+            display:
+                inline-block;
+            margin:
+                10px 0 15px;
+            background:
+                #fff;
+        }
+
+        .qr-box img {
+            width:
+                220px;
+            height:
+                220px;
+            object-fit:
+                cover;
+        }
+
+        .scan-text {
+            display:
+                inline-block;
+            background:
+                #0d47a1;
+            color:
+                #fff;
+            padding:
+                8px 12px;
+            border-radius:
+                6px;
+            font-size:
+                14px;
+            font-style:
+                italic;
+        }
+
+        .razorpay-btn {
+            background:
+                #1e88e5;
+            color:
+                #fff;
+            border:
+                none;
+            width:
+                100%;
+            padding:
+                14px;
+            font-size:
+                18px;
+            font-weight:
+                600;
+            border-radius:
+                12px;
+            margin-top:
+                18px;
+            transition:
+                0.3s;
+        }
+
+        .razorpay-btn:hover {
+            background:
+                #1565c0;
+        }
+
+        .payment-footer {
+            text-align:
+                center;
+            padding:
+                18px;
+            color:
+                #555;
+            font-weight:
+                600;
+            border-top:
+                1px solid #eee;
+            background-color:
+                #F8F9FA;
+        }
+
+        @media (max-width:768px) {
+            .payment-header {
+                font-size:
+                    28px;
+            }
+
+            .qr-box img {
+                width:
+                    180px;
+                height:
+                    180px;
+            }
+        }
+
+        .lower {
+            width: 60%;
+            margin:
+                30px auto;
+            background:
+                white;
+            border-radius:
+                20px;
+            padding:
+                25px 10px;
+            text-align:
+                center;
+            box-shadow:
+                0 5px 12px rgba(0,
+                    0,
+                    0,
+                    0.08);
+        }
+
+        .lower h2 {
+            margin-bottom:
+                20px;
+            font-size:
+                25px;
+            font-weight:
+                700;
+            color:
+                #222;
+        }
+
+        .payment-icons {
+            display:
+                flex;
+            justify-content:
+                center;
+            align-items:
+                center;
+            gap:
+                35px;
+            flex-wrap:
+                wrap;
+        }
+
+        .payment-icons img {
+            width:
+                50px;
+            height:
+                50px;
+            object-fit:
+                contain;
+        }
+    </style>
+
+
+    {% comment %} <div class="upper">
+        <h3><b>Amar Prerna Foundation NASHIK</b></h3>
+        <h5>A step for society</h5>
+    </div> {% endcomment %}
+
+    <div class="payment-card" style="margin-top:-19px;">
+
+        <div class="payment-header">
+            Payment Information
+        </div>
+
+        <div class="row g-0 p-4">
+
+            <!-- Left -->
+            <div class="col-md-6 pe-md-4">
+
+                <img src="{% static 'images/bank_baroda.png' %}" class="bank-logo" alt="bank of baroda Bank">
+
+                <div class="info-item">
+                    <h6><i class="fa-solid fa-circle-user me-2"></i>Account Name</h6>
+                    <p>Amar Prerna Foundation NASHIK</p>
+                </div>
+
+                <div class="info-item">
+                    <h6><i class="fa-regular fa-credit-card me-2"></i>Account Number</h6>
+                    <p id="accNo">27850200001121</p>
+                    <button class="btn btn-sm copy-btn" onclick="copyText('accNo')">
+                        <i class="fa-regular fa-copy me-1"></i>Copy
+                    </button>
+                </div>
+
+                <div class="info-item">
+                    <h6><i class="fa-solid fa-building-columns me-2"></i>IFSC Code</h6>
+                    <p id="ifsc">BARB0GANNAS</p>
+                    <button class="btn btn-sm copy-btn" onclick="copyText('ifsc')">
+                        <i class="fa-regular fa-copy me-1"></i>Copy
+                    </button>
+                </div>
+
+                <div class="info-item">
+                    <h6><i class="fa-solid fa-location-dot me-2"></i>Branch</h6>
+                    <p>BANK OF BARODA NASHIK (BARB0GANNAS)</p><br>
+
+                </div>
+
+            </div>
+
+            <!-- Right -->
+            <div class="col-md-6 ps-md-4 mt-4 mt-md-0">
+
+                <div class="qr-card">
+
+                    <h3 class="mb-3">QR Code</h3>
+
+                    <div class="qr-box">
+                        <img src="{% static 'images/QR.jpeg' %}" alt="QR Code">
+                    </div>
+
+                    <div class="scan-text">
+                        Scan the QR code to make the payment instantly
+                    </div>
+
+                    <a href="{% url 'donation_page' %}" class="razorpay-btn mt-4 text-decoration-none d-inline-block text-center">
+    <i class="fa-solid fa-credit-card me-2"></i>Pay Now via Razorpay
+</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="payment-footer">
+            Thank you!
+        </div>
+
+    </div>
+
+    <!-- Payment Methods Accepted Section -->
+    <div class="lower">
+        <h2>Payment Methods Accepted</h2>
+
+        <div class="payment-icons">
+            <img src="{% static 'images/patym.png' %}" alt="Paytm">
+            <img src="{% static 'images/upi.jpg' %}" alt="UPI">
+            <img src="{% static 'images/google_pay.jpg' %}" alt="Google Pay">
+            <img src="{% static 'images/phone_pay.jpg' %}" alt="PhonePe">
+        </div>
+    </div>
+
+
+<center>
+    <a href="{% url 'home' %}">
+        <button
+            type="button"
+            style="background-color: #f57c00; color:white; border:1px solid black;
+                   padding:7px; height:40px; width:100px; font-weight:bold;
+                   font-size:20px; border-radius:10px;">
+            Back
+        </button>
+    </a>
+</center>
+
+
+    <script>
+        function copyText(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied: ' + text);
+            });
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('payment') === 'success') {
+            const emailSent = params.get('email_sent') === 'true';
+            alert(emailSent
+                ? 'Aapka donation safal ho gaya hai. Receipt aapke email par bhej di gayi hai.'
+                : 'Payment successful hua, lekin receipt email nahi ja saki. Kripya website owner se contact karein.');
+        }
+    </script>
+
+{%include "footer.html"%}  
+{% endblock %}
+

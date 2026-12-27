@@ -1,0 +1,757 @@
+
+{% extends 'navbar.html' %}
+
+{% load static %}
+
+{% block content %}
+    <!-- Font Awesome CSS -->
+    
+    <!-- intl-tel-input CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css">
+
+    <style>
+        .hero {
+            position: relative;
+            z-index: 0;
+            height: 450px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 115%;
+            background:
+                linear-gradient(rgba(10, 54, 65, 0.45), rgba(10, 54, 65, 0.45)),
+                url("{% static 'images/collector_office2.jpeg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(1px);
+            transform: scale(1.1);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+        }
+
+        #office {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            border-radius: 20px;
+            background-color: whitesmoke;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            color: #0A3641;
+
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .icon-container {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            color: #587078;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .info-box:hover {
+            background-color: #D96C4A;
+            color: #f8f9fa;
+        }
+
+        .info-box:hover .icon-container {
+            background-color: #587078;
+            color: white;
+        }
+
+        .info-box p {
+            margin: 0;
+            flex: 1;
+        }
+
+        .info-box .icon-container {
+            flex: 0 0 40px;
+        }
+
+        .email-info-box a {
+            display: inline;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            line-height: 1.35;
+        }
+
+        @media (max-width: 576px) {
+            .email-info-box .icon-container {
+                margin-right: 8px;
+            }
+
+            .email-info-box p {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                line-height: 1.35;
+            }
+
+            .email-info-box p strong,
+            .email-info-box p a {
+                display: block;
+            }
+        }
+
+        .fcont {
+            border-radius: 20px;
+            text-align: left;
+            padding: 30px 30px;
+            margin-top: 5%;
+            background: #f8f9fa;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .phone-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .custom-btn {
+            background-color: #0A3641;
+            color: white;
+            border: 1px solid #0A3641;
+            transition: 0.3s ease;
+        }
+
+        .custom-btn:hover {
+            background-color: #D96C4A !important;
+            border-color: #D96C4A !important;
+            color: white !important;
+        }
+
+        .custom-btn:disabled {
+            opacity: 0.7;
+        }
+
+        .iti {
+            width: 100%;
+        }
+
+        .iti__country-list {
+            color: #333;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        /* Validation Error Messaging */
+        .error-message {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .hero .container {
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        #formStatus {
+            display: none;
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        #formStatus.success {
+            display: block;
+            background: #d1f5df;
+            color: #0f5132;
+        }
+
+        #formStatus.error {
+            display: block;
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        /* Toast Notification Styles */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .success-toast {
+            background: linear-gradient(135deg, #d1f5df 0%, #c3e6cb 100%);
+            border-left: 4px solid #28a745;
+            color: #0f5132;
+            padding: 16px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            animation: slideIn 0.3s ease-out;
+            min-width: 320px;
+        }
+
+        .success-toast i {
+            font-size: 20px;
+            color: #28a745;
+        }
+
+        .success-toast-text {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .success-toast.fade-out {
+            animation: slideOut 0.3s ease-out forwards;
+        }
+
+        @media (max-width: 576px) {
+            .toast-container {
+                right: 10px;
+                left: 10px;
+            }
+
+            .success-toast {
+                min-width: auto;
+                width: 100%;
+            }
+        }
+
+        .contact-content {
+            width: min(100%, 1240px);
+            max-width: 100%;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            padding: 0 40px;
+        }
+
+        .contact-content > .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .contact-content > .row > [class*="col-"] {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .contact-content .info-box,
+        .contact-content .fcont {
+            height: 100%;
+        }
+
+        @media (max-width: 767.98px) {
+            .hero {
+                height: 280px;
+            }
+
+            .hero .container {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+            }
+
+            .contact-content {
+                width: 100%;
+                padding: 0 12px;
+                margin-top: 1.25rem !important;
+            }
+
+            .contact-content > .row {
+                margin-top: 0 !important;
+            }
+
+            .contact-content > .row > [class*="col-"] {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .contact-content h2 {
+                font-size: 1.6rem;
+                line-height: 1.35;
+                margin-top: 0 !important;
+            }
+
+            .contact-content p {
+                line-height: 1.6;
+            }
+
+            .contact-content .info-box {
+                padding: 14px 16px;
+                margin-bottom: 12px;
+            }
+
+            .contact-content .info-box p {
+                word-break: break-word;
+                overflow-wrap: anywhere;
+            }
+
+            .contact-content .fcont {
+                padding: 20px 16px;
+                margin-top: 0.75rem;
+            }
+
+            .contact-content .phone-group {
+                flex-direction: column;
+            }
+
+            .contact-content #submitBtn {
+                width: 100% !important;
+            }
+
+            #office {
+                margin-left: 0;
+                margin-right: 0;
+                margin-top: 28px;
+                padding: 22px 16px;
+            }
+        }
+   
+    </style>
+
+    <section class="hero position-relative overflow-hidden" style="margin-top:-23px;">
+    <div class="hero-bg"></div>
+    <div class="container position-relative text-center text-white py-5 d-flex flex-column justify-content-center align-items-center h-100">
+        <h1 class="display-4 fw-bold" style="color:white;"
+            data-en="Contact Us" 
+            data-mr="आमच्याशी संपर्क साधा">
+            Contact Us
+        </h1>
+        <p class="lead" 
+           data-en="Get in touch with us" 
+           data-mr="आमच्याशी जोडले जा">
+            Get in touch with us
+        </p>
+    </div>
+</section>
+
+    <div class="container contact-content my-5">
+    <div class="row g-5">
+        <div class="col-lg-6" style="color: #0A3641;">
+            <h2 class="fw-bold mb-3" style="color: #0A3641; margin-top: 7%;"
+                data-en="Get in Touch" 
+                data-mr="संपर्क साधा">
+                Get in Touch
+            </h2>
+            <p class="mb-4" style="color: #0A3641;"
+               data-en="We'd love to hear from you. Feel free to contact us regarding volunteering, donations, partnerships, or any questions."
+               data-mr="आम्हाला तुमच्याकडून ऐकायला आवडेल. स्वयंसेवा, देणगी, भागीदारी किंवा कोणत्याही प्रश्नांसाठी आमच्याशी मोकळेपणाने संपर्क साधा.">
+                We'd love to hear from you. Feel free to contact us regarding volunteering, donations, partnerships, or any questions.
+            </p>
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="info-box">
+                        <div class="icon-container">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <p>
+                            <strong data-en="Head Office : " data-mr="मुख्य कार्यालय : ">Head Office : </strong>
+                            <span data-en="1 & 2, Ganga Niwas, Vir Savarkar Nagar, Ashok Nagar, Satpur, Nashik - 422012"
+                                  data-mr="१ आणि २, गंगा निवास, वीर सावरकर नगर, अशोक नगर, सातपूर, नाशिक - ४२२०१२">
+                                1 & 2, Ganga Niwas, Vir Savarkar Nagar, Ashok Nagar, Satpur, Nashik - 422012
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="info-box email-info-box">
+                        <div class="icon-container">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <p>
+                            <strong data-en="Email Us : " data-mr="आम्हाला ईमेल करा : ">Email Us : </strong>
+                            <a href="mailto:snehsadanfoundation@gmail.com" style="color:#0A3641;">snehsadanfoundation@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="info-box">
+                        <div class="icon-container">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <p>
+                            <strong data-en="Website : " data-mr="वेबसाईट : ">Website : </strong> snehsadanfoundation.org
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="info-box">
+                        <div class="icon-container">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <p>
+                            <strong data-en="Areas of Operations: " data-mr="कार्यक्षेत्र: ">Areas of Operations: </strong> 
+                            <span data-en="Rest of Maharashtra Area" data-mr="उरलेला महाराष्ट्र भाग">Rest of Maharashtra Area</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 needs-validation">
+            <div class="fcont h-100">
+                <form class="row g-3" id="contactForm" novalidate>
+                    {% csrf_token %}
+                    <h2 class="mb-3 fw-bold" style="color: #0A3641;"
+                        data-en="Send us a Message" 
+                        data-mr="आम्हाला संदेश पाठवा">
+                        Send us a Message
+                    </h2>
+
+                    <div class="col-md-6">
+                        <label for="inputName" class="form-label" data-en="Name *" data-mr="नाव *">Name *</label>
+                        <input type="text" id="inputName" class="form-control" placeholder="Your name" required>
+                        <div class="error-message" id="nameError" 
+                             data-en="Please enter a valid name (at least 2 letters)" 
+                             data-mr="कृपया एक वैध नाव प्रविष्ट करा (किमान २ अक्षरे)">
+                             Please enter a valid name (at least 2 letters)
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="inputEmail4" class="form-label" data-en="Email *" data-mr="ईमेल *">Email *</label>
+                        <input type="email" class="form-control" id="inputEmail4" placeholder="Enter your email" required>
+                        <div class="error-message" id="emailError" 
+                             data-en="Please enter a valid email address" 
+                             data-mr="कृपया एक वैध ईमेल पत्ता प्रविष्ट करा">
+                             Please enter a valid email address
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label for="phone" class="form-label" data-en="Phone Number *" data-mr="फोन नंबर *">Phone Number *</label>
+                        <div class="w-100">
+                            <input type="tel" id="phone" class="form-control" placeholder="Enter 10-digit number" maxlength="10" required>
+                        </div>
+                        <div class="error-message" id="phoneError" 
+                             data-en="Please enter a valid 10-digit phone number" 
+                             data-mr="कृपया वैध १०-अंकी फोन नंबर प्रविष्ट करा">
+                             Please enter a valid 10-digit phone number
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="inputState" class="form-label" data-en="Subject *" data-mr="विषय *">Subject *</label>
+                        <select id="inputState" class="form-select" required>
+                            <option value="" disabled selected data-en="Select..." data-mr="निवडा...">Select...</option>
+                            <option value="Partnership" data-en="Partnership" data-mr="भागीदारी (Partnership)">Partnership</option>
+                            <option value="CSR Collaboration" data-en="CSR Collaboration" data-mr="सीएसआर सहकार्य (CSR Collaboration)">CSR Collaboration</option>
+                            <option value="Donation Inquiry" data-en="Donation Inquiry" data-mr="देणगी चौकशी (Donation Inquiry)">Donation Inquiry</option>
+                            <option value="Volunteering" data-en="Volunteering" data-mr="स्वयंसेवा (Volunteering)">Volunteering</option>
+                            <option value="Media/Press" data-en="Media/Press" data-mr="मीडिया/प्रेस (Media/Press)">Media/Press</option>
+                            <option value="General Inquiry" data-en="General Inquiry" data-mr="सामान्य चौकशी (General Inquiry)">General Inquiry</option>
+                        </select>
+                        <div class="error-message" id="subjectError" 
+                             data-en="Please select a subject" 
+                             data-mr="कृपया एक विषय निवडा">
+                             Please select a subject
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="exampleFormControlTextarea1" class="form-label" data-en="Your Message *" data-mr="तुमचा संदेश *">Your Message *</label>
+                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="4" placeholder="Tell us how we can help..." required></textarea>
+                        <div class="error-message" id="messageError" 
+                             data-en="Please enter your message" 
+                             data-mr="कृपया तुमचा संदेश प्रविष्ट करा">
+                             Please enter your message
+                        </div>
+                    </div>
+
+                    <div id="formStatus"></div>
+
+                    <div class="col-12 mt-4 d-flex justify-content-center">
+                        <button type="submit" id="submitBtn" class="btn btn-light w-50 py-2 fw-bold custom-btn" 
+                                data-en="Send Message" 
+                                data-mr="संदेश पाठवा">
+                            Send Message
+                        </button>
+                    </div>
+                    <p style="font-size: 0.60rem; text-align: center;" 
+                       data-en="This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply." 
+                       data-mr="ही साइट reCAPTCHA द्वारे सुरक्षित आहे आणि Google चे गोपनीयता धोरण आणि सेवा अटी लागू होतात.">
+                        This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" id="office">
+        <div class="col-12" style="color: #0A3641; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+            <h3><b data-en="Amar Prerna Foundation, NASHIK" data-mr="अमर प्रेरणा फाउंडेशन, नाशिक">Amar Prerna Foundation, NASHIK</b></h3>
+            
+            <a href="https://maps.app.goo.gl/SERcEDXCMZyxFKVZ6" class="btn" style="background-color: #0A3641; color: white;"
+               data-en="View on Google Maps" 
+               data-mr="गूगल मॅपवर पहा">
+                View on Google Maps
+            </a>
+        </div>
+    </div>
+</div>
+    <!-- intl-tel-input JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+
+    <script>
+        const phoneInputField = document.querySelector("#phone");
+        const nameInput = document.querySelector("#inputName");
+        const emailInput = document.querySelector("#inputEmail4");
+        const subjectInput = document.querySelector("#inputState");
+        const messageInput = document.querySelector("#exampleFormControlTextarea1");
+        const submitBtn = document.querySelector("#submitBtn");
+        const formStatus = document.querySelector("#formStatus");
+
+        // Dynamic flags and dial code setup
+        const phoneInput = window.intlTelInput(phoneInputField, {
+            initialCountry: "in",
+            separateDialCode: true,
+            preferredCountries: ["in", "us", "ae", "gb", "ca"],
+            nationalMode: true,
+            autoPlaceholder: "off",
+            utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js",
+        });
+
+        // 1. Phone Input: Restrict input to digits only up to 10 digits
+        phoneInputField.addEventListener("input", function (e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 10) {
+                this.value = this.value.slice(0, 10);
+            }
+        });
+
+        // 2. Name Input: Restrict input to alphabets and spaces
+        nameInput.addEventListener("input", function (e) {
+            this.value = this.value.replace(/[^a-zA-Z\s]/g, '');
+        });
+
+        // Toast notification function
+        function showSuccessToast(message) {
+            let toastContainer = document.getElementById('toast-container');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toast-container';
+                toastContainer.className = 'toast-container';
+                document.body.appendChild(toastContainer);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'success-toast';
+            toast.innerHTML = `
+                <i class="fa-solid fa-check-circle"></i>
+                <span class="success-toast-text">${message}</span>
+            `;
+            toastContainer.appendChild(toast);
+
+            // Auto-remove after 5 seconds
+            setTimeout(function () {
+                toast.classList.add('fade-out');
+                setTimeout(function () {
+                    toast.remove();
+                }, 300);
+            }, 5000);
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== "") {
+                const cookies = document.cookie.split(";");
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + "=")) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        function getCSRFToken() {
+            // First try to get from hidden input field
+            let token = document.querySelector('[name="csrfmiddlewaretoken"]');
+            if (token) {
+                return token.value;
+            }
+            // Fallback to cookie
+            return getCookie("csrftoken");
+        }
+
+        // Form Submit Event Handler
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            let isValid = true;
+
+            // Name Validation
+            if (nameInput.value.trim() === "" || nameInput.value.trim().length < 2) {
+                showError(nameInput, "nameError");
+                isValid = false;
+            } else {
+                hideError(nameInput, "nameError");
+            }
+
+            // Email Validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value.trim())) {
+                showError(emailInput, "emailError");
+                isValid = false;
+            } else {
+                hideError(emailInput, "emailError");
+            }
+
+            // Phone Validation (Strict 10 digits check)
+            const phoneDigits = phoneInputField.value.trim();
+            if (phoneDigits.length !== 10) {
+                showError(phoneInputField, "phoneError");
+                isValid = false;
+            } else {
+                hideError(phoneInputField, "phoneError");
+            }
+
+            // Subject Validation
+            if (subjectInput.value === "" || subjectInput.value === null) {
+                showError(subjectInput, "subjectError");
+                isValid = false;
+            } else {
+                hideError(subjectInput, "subjectError");
+            }
+
+            // Message Validation
+            if (messageInput.value.trim() === "") {
+                showError(messageInput, "messageError");
+                isValid = false;
+            } else {
+                hideError(messageInput, "messageError");
+            }
+
+            if (!isValid) {
+                return;
+            }
+
+            // ---- Send data to Django backend ----
+            formStatus.className = "";
+            formStatus.style.display = "none";
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending...";
+
+            const formData = new FormData();
+            formData.append("name", nameInput.value.trim());
+            formData.append("email", emailInput.value.trim());
+            formData.append("phone", phoneDigits);
+            formData.append("subject", subjectInput.value);
+            formData.append("message", messageInput.value.trim());
+
+            fetch("/contact/submit/", {
+                method: "POST",
+                headers: { "X-CSRFToken": getCSRFToken() },
+                body: formData,
+            })
+                .then(function (response) {
+                    return response.json().then(function (data) {
+                        return { ok: response.ok, data: data };
+                    });
+                })
+                .then(function (result) {
+                    if (result.ok && result.data.success) {
+                        formStatus.textContent = "Thank you! Your message has been sent successfully.";
+                        formStatus.className = "success";
+                        document.getElementById("contactForm").reset();
+                        phoneInput.setCountry("in");
+                        
+                        // Show success toast popup
+                        showSuccessToast(result.data.message || "Thank you! Your message has been sent successfully.");
+                    } else {
+                        formStatus.textContent = "Something went wrong. Please check the form and try again.";
+                        formStatus.className = "error";
+                    }
+                })
+                .catch(function () {
+                    formStatus.textContent = "Could not send message. Please check your connection and try again.";
+                    formStatus.className = "error";
+                })
+                .finally(function () {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Send Message";
+                });
+        });
+
+        function showError(inputElement, errorId) {
+            inputElement.classList.add("is-invalid");
+            document.getElementById(errorId).style.display = "block";
+        }
+
+        function hideError(inputElement, errorId) {
+            inputElement.classList.remove("is-invalid");
+            document.getElementById(errorId).style.display = "none";
+        }
+    </script>
+
+{%include "footer.html"%}  
+{% endblock %}

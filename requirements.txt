@@ -1,0 +1,6 @@
+Django==6.0.7
+django-allauth==65.19.1
+groq==1.6.0
+Pillow==12.3.0
+python-dotenv==1.2.3
+razorpay==2.0.1

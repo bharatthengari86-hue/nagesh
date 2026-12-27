@@ -1,0 +1,473 @@
+{% extends 'navbar.html' %}
+
+{% load static %}
+
+{% block content %}
+
+
+<style>
+    .procurement-policy-content {
+        width: min(100%, 1240px);
+        margin: 3rem auto !important;
+        padding: 0 40px;
+    }
+
+    .procurement-policy-content > .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .procurement-policy-content .col-lg-10 {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .procurement-policy-content p,
+    .procurement-policy-content span,
+    .procurement-policy-content li,
+    .procurement-policy-content h4 {
+        overflow-wrap: anywhere;
+        line-height: 1.7;
+    }
+
+    .procurement-policy-content p {
+        margin-bottom: 1.5rem;
+        text-align: justify;
+    }
+
+    .procurement-policy-content ul {
+        padding-left: 2rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .procurement-policy-content li {
+        display: list-item;
+        margin-bottom: 0.7rem;
+        padding-left: 0.25rem;
+    }
+
+    .procurement-policy-content h2,
+    .procurement-policy-content h4 {
+        margin-top: 1.75rem;
+    }
+
+    @media (max-width: 576px) {
+        .procurement-policy-content {
+            width: 100%;
+            margin: 2rem auto !important;
+            padding: 0 20px;
+        }
+
+        .procurement-policy-content h2 {
+            font-size: 1.35rem !important;
+            line-height: 1.4;
+        }
+
+        .procurement-policy-content h4 {
+            font-size: 1rem !important;
+        }
+
+        .procurement-policy-content p,
+        .procurement-policy-content span,
+        .procurement-policy-content li {
+            font-size: 1rem !important;
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        .procurement-policy-content ul {
+            padding-left: 1.5rem;
+        }
+
+        .procurement-policy-content br {
+            display: none;
+        }
+    }
+</style>
+
+    <section class="banner" style="margin-top:-21px; height: 300px;">
+
+        <div class="banner-box text-center text-md-start mb-4 mb-md-0">
+            <h1 class="fw-bold text-dark  m-0" style="font-size:x-large; padding-top: 10%;" data-en="Procurement & Financial Policy" data-mr="खरेदी आणि आर्थिक धोरण">Procurement & Financial
+                Policy</h1>
+            <div class="mt-3 text-white-50 small d-flex justify-content-center justify-content-md-start align-items-center"
+                style="padding-top: 10%;">
+
+                <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);"
+                    aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}" data-en="Home" data-mr="मुखपृष्ठ">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'about_snehasadan' %}" data-en="About us" data-mr="आमच्या विषयी">About us</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'human_policy' %}" data-en="Policies & Guidelines" data-mr="धोरणे आणि मार्गदर्शक तत्वे">Policies & Guidelines</a></li>
+                        <li class="breadcrumb-item text-light active" aria-current="page" data-en="Procurement & Financial Policy" data-mr="खरेदी आणि आर्थिक धोरण">Procurement & Financial Policy
+                        </li>
+                    </ol>
+                </nav>
+
+            </div>
+        </div>
+
+        <div class="banner-box text-center text-md-end" style="margin-left: 30%;">
+            <h1 class="fw-bold text-center text-white m-0" data-en="Lets Connect &amp;" data-mr="आमच्याशी जोडून जा आणि">Lets Connect &amp;</h1>
+            <h1 class="fw-bold text-center m-0" style="color: #e6005c; font-size: xx-large; text-align: center;" data-en="Build Together" data-mr="एकत्र उभारूया">Build
+                Together</h1>
+            <div class="mt-2 d-flex justify-content-center justify-content-md-center">
+                <span class="text-center text-md-center"
+                    style="color: #dee2e6; font-size: calc(12px + 0.2vw); max-width: 480px; display: block; line-height: 1.5;">
+                    <span data-en="Whether you are a Director or represent a government agency, corporate CSR team, development bank, or simply want to support rural &amp; Urban communities - we'd love to hear from you." data-mr="तुम्ही संचालक असाल, सरकारच्या संस्थेचे प्रतिनिधित्व करत असाल, कॉर्पोरेट CSR टीम असाल, विकास बँकेचे प्रतिनिधित्व करत असाल किंवा फक्त ग्रामीण आणि शहरी समुदायांना सहाय्य करण्याची इच्छा असाल तर - आम्हाला तुमचे मत ऐकायला आवडेल.">Whether you are a Director or represent a government agency, corporate CSR team, development bank,
+                    or
+                    simply want to support rural &amp; Urban communities -<br> we'd love to hear from you.</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <div class="main procurement-policy-content my-5" style="height: auto;">
+    <div class="row justify-content-evenly">
+        <div class="col-lg-10">
+            <h2 class="text-center mb-5 fs-1" style="color:#B95234">
+                <b data-en="Procurement & Financial Policy" data-mr="खरेदी आणि आर्थिक धोरण">Procurement & Financial Policy</b>
+            </h2>
+            <h2 style="color:#D96C4A;">
+                <b data-en="FINANCIAL POLICY" data-mr="आर्थिक धोरण">FINANCIAL POLICY</b>
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+            
+                data-en="It is the responsibility of the management to maintain transparent financial practices in the NGO. The management has prepared a policy for this. The Secretary will oversee and control the financial matters, and may authorize project staff to carry out day-to-day duties. An accountant will be appointed separately or for a specific project, and the financial regulations of the project must be observed and implemented."
+                data-mr="संस्थेत पारदर्शक आर्थिक पद्धती राखणे हे व्यवस्थापनाचे कर्तव्य आहे. व्यवस्थापनाने यासाठी धोरण तयार केले आहे. सचिव सर्व वित्तीय कामकाजावर नजर ठेवून नियंत्रण ठेवतील आणि ते रोजच्या कामकाजासाठी प्रकल्प कर्मचाऱ्यांना अधिकार देऊ शकतात. लेखापाल स्वतंत्रपणे किंवा विशिष्ट प्रकल्पासाठी नेमला जाईल. प्रकल्पाच्या आर्थिक नियमांचे पालन करणे आणि त्यांची अंमलबजावणी करणे आवश्यक आहे.">
+                It is the responsibility of the management to maintain transparent financial practices in the NGO. The management has prepared a policy for this. The Secretary will oversee and control the financial matters, and may authorize project staff to carry out day-to-day duties. An accountant will be appointed separately or for a specific project, and the financial regulations of the project must be observed and implemented.
+            </p>
+            
+            <h4 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="Job and responsibility of Accountant" 
+                data-mr="लेखापालाचे काम आणि जबाबदारी">
+                Job and responsibility of Accountant
+            </h4>
+            <ul>
+                <li data-en="The Accountant's job is to ensure that:" data-mr="लेखापालाचे काम खालील गोष्टी सुनिश्चित करणे हे आहे:">The Accountant's job is to ensure that:</li>
+                <li data-en="The payment has been properly authorized." data-mr="देयक (Payment) योग्यरित्या अधिकृत केले गेले आहे.">The payment has been properly authorized.</li>
+                <li data-en="Ensure that it is charged to the correct expenditure head." data-mr="ते योग्य खर्च शिर्षकाखाली (Correct expenditure head) आकारले गेले आहे याची खात्री करणे.">Ensure that it is charged to the correct expenditure head.</li>
+                <li data-en="Check that payee details are correct and make the payment." data-mr="पैसे मिळणाऱ्या व्यक्तीचे (Payee) तपशील बरोबर आहेत का हे तपासून पेमेंट करणे.">Check that payee details are correct and make the payment.</li>
+                <li data-en="The person initiating the payment will ensure that the correct amount has been authorized." data-mr="पेमेंट सुरू करणारी व्यक्ती हे सुनिश्चित करेल की योग्य रक्कम अधिकृत केली गेली आहे.">The person initiating the payment will ensure that the correct amount has been authorized.</li>
+                <li data-en="And that the particular expenditure was necessary and due." data-mr="आणि तो विशिष्ट खर्च आवश्यक आणि देय होता.">And that the particular expenditure was necessary and due.</li>
+            </ul>
+
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="Generalized accounting process" 
+                data-mr="सामान्यीकृत लेखा प्रक्रिया">
+                Generalized accounting process
+            </h2>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="Every transaction must be traced back and forth because the accounts books are maintained in a structured pattern."
+                data-mr="प्रत्येक व्यवहाराचा मागोवा घेतला जाणे आवश्यक आहे कारण हिशोबाची पुस्तके एका ठराविक पद्धतीनुसार ठेवली जातात.">
+                Every transaction must be traced back and forth because the accounts books are maintained in a structured pattern.
+            </p><br>
+
+            <h4 style="color:#D96C4A;">
+                <b data-en="The trial is as follows:" data-mr="लेखा मागोवा खालीलप्रमाणे आहे:">The trial is as follows:</b>
+            </h4><br>
+            <p class="text-start fs-5 text-primary-emphasis"
+                style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">
+                <b data-en="Expenses -------- &gt; Cash Memo -------- &gt; Voucher -------- &gt; Cash Book -------- &gt; Ledger -------- &gt; Trial Balance -------- &gt; Income & Expenditure Statement, Balance Sheet."
+                   data-mr="खर्च (Expenses) -------- &gt; कॅश मेमो (Cash Memo) -------- &gt; व्हाउचर (Voucher) -------- &gt; कॅश बुक (Cash Book) -------- &gt; लेजर (Ledger) -------- &gt; ट्रायल बॅलन्स (Trial Balance) -------- &gt; उत्पन्न व खर्च पत्रक आणि ताळेबंद (Income & Expenditure Statement, Balance Sheet).">
+                   Expenses -------- &gt; Cash Memo -------- &gt; Voucher -------- &gt; Cash Book -------- &gt; Ledger -------- &gt; Trial Balance -------- &gt; Income & Expenditure Statement, Balance Sheet.
+                </b>
+            </p><br>
+
+            <p data-en="Along with the accounting trail, we can trace the program head for expenses related to the activity, carry out the activity, and maintain the relevant program records. The accounting trail is important because it helps verify expenditure and activities, thereby supporting a transparent system."
+               data-mr="लेखा मागोव्यासोबतच, आपण उपक्रमाशी संबंधित खर्चासाठी कार्यक्रम शिर्षकाचा (Program head) मागोवा घेऊ शकतो ---- &gt; उपक्रम पूर्ण करू शकतो ---- &gt; संबंधित कार्यक्रम नोंदी ठेवू शकतो. लेखा मागोवा (Accounting trail) महत्त्वाचा आहे कारण तो झालेला खर्च/केलेल्या उपक्रमांची तपासणी/पुनर्तपासणी करण्यात मदत करतो आणि त्यामुळे पारदर्शक प्रणाली राखण्यात मदत होते.">
+                Along with the accounting trail, we can trace what we can call as a program head for the expenses related to the activity ---- &gt; perform the activity ----&gt; maintain the relevant program records.<br><br>
+                The accounting trail is important as it helps to check/countercheck expenditure incurred/ activities done and thus helps in maintaining a transparent system.
+            </p><br>
+
+            <h2>
+                <b data-en="Bank Account" data-mr="बँक खाते">Bank Account</b>
+            </h2>
+            <span data-en="Conveniently every project has a separate bank account in a nationalized bank, which is to be a savings account. It is to be signed by two signatories: one authorized from the management side (i.e. Secretary) and the other from the project side. All books related to the bank will be in the custody of the accountant."
+                  data-mr="सोयीसाठी प्रत्येक प्रकल्पाचे राष्ट्रीयीकृत बँकेत स्वतंत्र बचत खाते (Savings Account) असेल. या खात्यावर दोन स्वाक्षरीकर्त्यांच्या स्वाक्षऱ्या असतील - एक व्यवस्थापनाच्या बाजूने म्हणजेच सचिव अधिकृत असतील आणि दुसरी प्रकल्प प्रमुखांच्या बाजूने. बँकेशी संबंधित सर्व पुस्तके/कागदपत्रे लेखापालाच्या ताब्यात असतील.">
+                  Conveniently every project has a separate bank account in a nationalized bank, which is to be a savings account. It is to be signed by two signatories: one authorized from the management side (i.e. Secretary) and the other from the project side. All books related to the bank will be in the custody of the accountant.
+            </span><br><br>
+
+            <h4>
+                <b data-en="Books of Accounts to be maintained:" data-mr="खालील हिशोब पुस्तके ठेवणे आवश्यक आहे:">Books of Accounts to be maintained:</b>
+            </h4><br>
+            <span data-en="1. Cash book" data-mr="१. कॅश बुक (Cash Book)">1. Cash book</span><br>
+            <span data-en="2. Ledger book" data-mr="२. लेजर बुक (Ledger Book)">2. Ledger book</span><br>
+            <span data-en="3. Voucher file" data-mr="३. व्हाउचर फाईल (Voucher File)">3. Voucher file</span><br>
+            <span data-en="4. Petty cash book" data-mr="४. पेटी कॅश बुक (Petty Cash Book)">4. Petty cash book</span><br>
+            <span data-en="5. Stock register" data-mr="५. स्टॉक रजिस्टर (Stock Register)">5. Stock register</span><br>
+            <span data-en="6. Fixed asset register" data-mr="६. निश्चित मालमत्ता नोंदवही (Fixed Asset Register)">6. Fixed asset register</span><br><br>
+
+            <h4>
+                <b data-en="Report and format" data-mr="अहवाल आणि स्वरूप">Report and format</b>
+            </h4><br>
+            <span data-en="All formats as per accounting needs and project requirements of the financial agency are to be kept. Reports are to be submitted monthly, quarterly, or annually as per need."
+                  All formats as per accounting needs and project requirements of the financial agency are to be kept. Reports are to be submitted monthly, quarterly, or annually as per need.
+            </span><br><br>
+
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="Procurement policy:-" data-mr="खरेदी धोरण:-">Procurement policy:-</b>
+            </h2>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="A) Purchasing-" 
+                data-mr="अ) खरेदी-">
+                A) Purchasing-
+            </h2>
+            <ul>
+                <h5 data-en="The purchasing function involves:" data-mr="खरेदी कार्यात खालील बाबींचा समावेश होतो:">The purchasing function involves:</h5>
+                <li data-en="Identification of needs for goods and services." data-mr="वस्तू आणि सेवांच्या गरजा ओळखणे.">Identification of needs for goods and services.</li>
+                <li data-en="Quotations to be called for purchases above Rs. 1,000/-." data-mr="रु. १,०००/- पेक्षा जास्त खरेदीसाठी कोटेशन (Quotations) मागवणे.">Quotations to be called for purchases above Rs. 1,000/-.</li>
+                <li data-en="Identification of costs to cover the needs for those goods and services." data-mr="त्या वस्तू आणि सेवांच्या गरजा पूर्ण करण्यासाठी खर्चाचा अंदाज लावणे.">Identification of costs to cover the needs for those goods and services.</li>
+                <li data-en="Identifying suppliers, procuring estimates or quotations (at least three)." data-mr="पुरवठादार ओळखणे, अंदाजपत्रक किंवा दरपत्रक (कमीत कमी तीन कोटेशन्स) मिळवणे.">Identifying suppliers, procuring estimates or quotations (at least three).</li>
+                <li data-en="Negotiating favorable trading terms with them if necessary. Approve lowest rates showing quality. No compromise with the quality of products or services." data-mr="आवश्यक असल्यास त्यांच्याशी अनुकूल व्यापारी अटींवर बोलणी करणे. गुणवत्तेशी तडजोड न करता सर्वात कमी दराला (L1) मंजुरी देणे. उत्पादन किंवा सेवांच्या गुणवत्तेशी कोणतीही तडजोड केली जाणार नाही.">Negotiating favorable trading terms with them if necessary. Approve lowest rates showing quality. No compromise with the quality of products or services.</li>
+                <li data-en="Authority i.e. Secretary will approve it." data-mr="अधिकृत व्यक्ती म्हणजेच सचिव यास मंजुरी देतील.">Authority i.e. Secretary will approve it.</li>
+                <li data-en="Placing an order." data-mr="ऑर्डर देणे (Placing an order).">Placing an order.</li>
+                <li data-en="The payment has been properly authorized." data-mr="पेमेंट योग्यरित्या अधिकृत केले जाणे.">The payment has been properly authorized.</li>
+                <li data-en="Receiving the goods and/or services and paying for them." data-mr="वस्तू आणि/किंवा सेवा प्राप्त करणे आणि त्यांचे पेमेंट करणे.">Receiving the goods and/or services and paying for them.</li>
+                <li data-en="Preparation of accounting and archiving expenditures." data-mr="लेखा तयार करणे आणि खर्चाची नोंद जतन करणे.">Preparation of accounting and archiving expenditures.</li>
+            </ul>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="B) Identifying the supplier:-" 
+                data-mr="ब) पुरवठादार ओळखणे:-">
+                B) Identifying the supplier:-
+            </h2>
+            <ul>
+                <li data-en="Credibility of the supplier in terms of being able to supply requirements in time." data-mr="वेळेत आणि आवश्यकतेनुसार पुरवठा करण्याच्या बाबतीत पुरवठादाराची विश्वासार्हता.">Credibility of the supplier in terms of being able to supply requirements in time.</li>
+                <li data-en="Cost-effectiveness of the goods supplied." data-mr="पुरवठा केलेल्या वस्तूंची किंमत-फायदेशीरता (Cost effectiveness).">Cost-effectiveness of the goods supplied.</li>
+                <li data-en="Quality of goods supplied." data-mr="पुरवठा केलेल्या वस्तूंची गुणवत्ता.">Quality of goods supplied.</li>
+                <li data-en="Supplier should meet all necessary formalities in connection with its status as per Government rules and regulations." data-mr="पुरवठादाराने सरकारी नियम आणि कायद्यांनुसार आपल्या स्थितीशी संबंधित सर्व आवश्यक औपचारिकतेची पूर्तता केली पाहिजे.">Supplier should meet all necessary formalities in connection with its status as per Government rules and regulations.</li>
+                <li data-en="Supplier must be able to supply all goods in the requisition or of the specifications prescribed in the purchase order." data-mr="पुरवठादार मागणीपत्रानुसार किंवा खरेदी आदेशात (Purchase order) नमूद केलेल्या वैशिष्ट्यांनुसार सर्व वस्तूंचा पुरवठा करण्यास सक्षम असणे आवश्यक आहे.">Supplier must be able to supply all goods in the requisition or of the specifications prescribed in the purchase order.</li>
+                <li data-en="Must be local, reliable, and known." data-mr="पुरवठादार स्थानिक, विश्वासू आणि ओळखीचा असावा.">Must be local, reliable, and known.</li>
+                <li data-en="Must be able to supply large quantities if necessary." data-mr="आवश्यक असल्यास मोठ्या प्रमाणात पुरवठा करण्यास सक्षम असणे आवश्यक आहे.">Must be able to supply large quantities if necessary.</li>
+                <li data-en="Past performance." data-mr="मागील कामगिरीचा अनुभव (Past performance).">Past performance.</li>
+                <li data-en="Availability of supplier." data-mr="पुरवठादाराची उपलब्धता.">Availability of supplier.</li>
+            </ul>
+
+            <h2 class="text-start mb-3 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="C) Control objectives:-" 
+                data-mr="क) नियंत्रण उद्दिष्टे:-">
+                C) Control objectives:-
+            </h2><br>
+            <p data-en="The control objectives here will be to ensure that:" data-mr="येथे नियंत्रण उद्दिष्टे खालील गोष्टी सुनिश्चित करण्यासाठी असतील:">The control objectives here will be to ensure that:</p>
+            <ul>
+                <li data-en="All purchases are duly authorized and approved before goods and services are ordered by the Secretary." data-mr="सचिव द्वारे वस्तू आणि सेवांची ऑर्डर देण्यापूर्वी सर्व खरेदी योग्यरित्या अधिकृत आणि मंजूर केल्या गेल्या आहेत.">All purchases are duly authorized and approved before goods and services are ordered by the Secretary.</li>
+                <li data-en="All goods received or services rendered are according to specification and in quantities requested for." data-mr="प्राप्त झालेल्या सर्व वस्तू किंवा प्रदान केलेल्या सेवा वैशिष्ट्यांनुसार आणि मागवलेल्या परिमाणानुसार आहेत.">All goods received or services rendered are according to specification and in quantities requested for.</li>
+                <li data-en="Liability for all purchases is accurately reflected in the books of account and suppliers are paid only in accordance with agreed terms." data-mr="सर्व खरेदीची दायित्वे (Liabilities) खाते पुस्तकांमध्ये अचूकपणे दर्शविली जातात आणि पुरवठादारांना केवळ मान्य केलेल्या अटींनुसारच पेमेंट केले जाते.">Liability for all purchases is accurately reflected in the books of account and suppliers are paid only in accordance with agreed terms.</li>
+                <li data-en="Goods ordered are actually received into stores as appropriate and relevant accounting records are updated accordingly." data-mr="ऑर्डर केलेल्या वस्तू खरोखरच स्टोअरमध्ये प्राप्त झाल्या आहेत आणि संबंधित लेखा नोंदी त्यानुसार अपडेट केल्या गेल्या आहेत.">Goods ordered are actually received into stores as appropriate and relevant accounting records are updated accordingly.</li>
+            </ul>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="D) General Procedures:-" 
+                data-mr="ड) सामान्य कार्यपद्धती:-">
+                D) General Procedures:-
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="For all purchases of capital goods, and goods purchased in bulk like stationery and other supplies, three quotations should be obtained. In case the lowest quote is not selected, justification must be given. Quotations should be attached with the relevant vouchers while submitting for checking."
+                data-mr="भांडवली वस्तूंच्या (Capital goods) सर्व खरेदीसाठी आणि स्टेशनरी व इतर वस्तूंच्या घाऊक खरेदीसाठी किमान तीन कोटेशन्स दिले जावेत. सर्वात कमी कोटेशन निवडले नसल्यास त्याचे कारण देणे आवश्यक आहे. तपासणीसाठी सादर करताना संबंधित व्हाउचर्ससोबत कोटेशन्स जोडलेले असावेत.">
+                For all purchases of capital goods, and goods purchased in bulk like stationery and other supplies, three quotations should be obtained. In case the lowest quote is not selected, justification must be given. Quotations should be attached with the relevant vouchers while submitting for checking.
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="E) Maintaining a stock register:-" 
+                data-mr="ई) साठा नोंदवही ठेवणे:-">
+                E) Maintaining a stock register:-
+            </h2>
+            <ul>
+                <li data-en="This is to be maintained at the office where goods are purchased or stored centrally. The stock register is kept with the accountant." data-mr="हे त्या कार्यालयात ठेवावे जिथे वस्तू खरेदी केल्या जातात किंवा मध्यवर्ती ठिकाणी साठवल्या जातात. स्टॉक रजिस्टर लेखापालाकडे ठेवले जाईल.">This is to be maintained at the office where goods are purchased or stored centrally. The stock register is kept with the accountant.</li>
+                <li data-en="This register shall be updated in the receipts column as and when fresh stocks arrive. It is important that the person responsible for the stock initials the quantity in the stock book." data-mr="नवीन साठा आल्यावर या रजिस्टरमधील 'प्राप्ती' (Receipts) कॉलममध्ये अपडेट केले जाईल. साठ्यासाठी जबाबदार व्यक्तीने स्टॉक बुकमधील प्रमाणावर स्वाक्षरी/आद्याक्षरी (Initials) करणे महत्त्वाचे आहे.">This register shall be updated in the receipts column as and when fresh stocks arrive. It is important that the person responsible for the stock initials the quantity in the stock book.</li>
+                <li data-en="All requisitions must be numbered and in duplicate. One copy has to be maintained at the central store and the duplicate given to accounts." data-mr="सर्व मागणीपत्रे (Requisitions) क्रमांकांकित आणि दोन प्रतींमध्ये असावीत. एक प्रत मध्यवर्ती स्टोअरमध्ये ठेवायची आहे आणि दुसरी प्रत खात्याला/लेखा विभागाला द्यायची आहे.">All requisitions must be numbered and in duplicate. One copy has to be maintained at the central store and the duplicate given to accounts.</li>
+                <li data-en="All issues shall be recorded immediately in the stock register and updated daily." data-mr="सर्व वितरित वस्तूंची नोंद लगेच स्टॉक रजिस्टरमध्ये केली जाईल आणि ते दररोज अपडेट केले जाणे आवश्यक आहे.">All issues shall be recorded immediately in the stock register and updated daily.</li>
+            </ul>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="Personnel Cost" 
+                data-mr="कर्मचारी खर्च (Personnel Cost)">
+                Personnel Cost
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="It includes the salary of staff members recruited for project purposes as per sanction.<br>Allowable expenses - It includes salaries of staff involved in the project.<br>Supporting Documents - Approved payroll record, note by accountant.<br>Mode of payment - By A/C payee cheque or bank transfer to individual account."
+                data-mr="यामध्ये मंजूर नियमांनुसार प्रकल्पासाठी भरती केलेल्या कर्मचाऱ्यांच्या पगाराचा समावेश होतो.<br><b>मान्य खर्च (Allowable expenses):</b> यामध्ये प्रकल्पात समाविष्ट असलेल्या कर्मचाऱ्यांच्या पगाराचा समावेश होतो.<br><b>सहाय्यक दस्तऐवज (Supporting Documents):</b> मंजूर पे-रोल नोंद आणि लेखापालाची नोंद.<br><b>पेमेंटची पद्धत (Mode of payment):</b> खातेदार धनादेशाद्वारे (A/C payee cheque) किंवा वैयक्तिक खात्यात बँक ट्रान्सफरद्वारे.">
+                It includes the salary of staff members recruited for project purposes as per sanction.<br>
+                <b>Allowable expenses:</b> It includes salaries of staff involved in the project.<br>
+                <b>Supporting Documents:</b> Approved payroll record, note by accountant.<br>
+                <b>Mode of payment:</b> By A/C payee cheque or bank transfer to individual account.
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="Travel policy:" data-mr="प्रवास धोरण (Travel policy):">Travel policy:</b>
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="Staff and project director or trustees need to travel in the field for supervision & monitoring. They also need to travel for meetings, workshops, training & other project purposes locally & outstation. NGO adopts the following policy:"
+                data-mr="कर्मचारी, प्रकल्प संचालक किंवा विश्वस्तांना पर्यवेक्षण आणि देखरेखीसाठी (Supervision & Monitoring) क्षेत्रात प्रवास करावा लागतो. त्यांना स्थानिक आणि बाहेरगावच्या बैठका, कार्यशाळा, प्रशिक्षण आणि इतर प्रकल्प उद्देशांसाठी देखील प्रवास करावा लागतो. संस्था खालील धोरणाचा अवलंब करत आहे:">
+                Staff and project director or trustees need to travel in the field for supervision & monitoring. They also need to travel for meetings, workshops, training & other project purposes locally & outstation. NGO adopts the following policy:
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="1) Project Director and trustees" data-mr="१) प्रकल्प संचालक आणि विश्वस्त">1) Project Director and trustees</b>
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="Are allowed to travel for project purposes locally or outstation by their own vehicle or rented vehicle. If using their own vehicle, per kilometer charges will be Rs. 6/km. For rented vehicles, charges will be according to market rates but within NRHM limits."
+                data-mr="प्रकल्पाच्या उद्देशासाठी स्थानिक किंवा बाहेरगावी स्वतःच्या वाहनाने किंवा भाड्याच्या वाहनाने प्रवास करण्याची परवानगी आहे. स्वतःचे वाहन वापरल्यास रु. ६ प्रति किमी दराने शुल्क आकारले जाईल. भाड्याच्या वाहनासाठी बाजारातील दरानुसार परंतु एनआरएचएम (NRHM) च्या मर्यादेत दर मंजूर केले जातील.">
+                Are allowed to travel for project purposes locally or outstation by their own vehicle or rented vehicle. If using their own vehicle, per kilometer charges will be Rs. 6/km. For rented vehicles, charges will be according to market rates but within NRHM limits.
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="2) Other Staff" data-mr="२) इतर कर्मचारी">2) Other Staff</b>
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="They can claim travel charges according to project norms & observe monthly limits allowed.<br>Local travel can be paid in cash for auto or bus. If travelled by own two-wheeler, Rs. 4/km is allowed.<br>Outstation travel including transport, boarding & lodging expenses requires bus/taxi tickets, railway tickets, or lodging bills. Supervisors are allowed to use their motorbikes and claim petrol bills.<br>If travelling charges exceed the slab ceiling, bills will be sanctioned within the slab limit. Authorities may decide to pay a fixed allowance if satisfied with the situation."
+                data-mr="ते प्रकल्प नियमानुसार प्रवास खर्च आकारू शकतात आणि त्यांना मिळालेल्या मासिक मर्यादेचे पालन करू शकतात.<br>स्थानिक प्रवासासाठी ऑटो किंवा बसचे भाडे रोख स्वरूपात दिले जाऊ शकते. स्वतःच्या दुचाकीने प्रवास केल्यास रु. ४/किमी अनुज्ञेय आहे.<br>बाहेरगावच्या प्रवासात वाहतूक, निवास आणि भोजनाच्या खर्चाचा समावेश असल्यास बस/टॅक्सी तिकिटे किंवा रेल्वे तिकीट आणि लॉजिंग बिल सादर करणे आवश्यक आहे. पर्यवेक्षकांना (Supervisors) त्यांची मोटरसायकल वापरण्याची अनुमती आहे आणि ते पेट्रोल बिलांचा दावा करू शकतात.<br>प्रवास खर्चाची एक विशिष्ट मर्यादा असल्यास आणि प्रवासाची बिले त्या मर्यादेपेक्षा जास्त गेल्यास कर्मचाऱ्यांना मर्यादेच्या आतच बिल मंजूर केले जाईल. परिस्थिती समाधानकारक असल्यास निश्चित भत्ता देण्याचा निर्णय अधिकारी घेऊ शकतात.">
+                They can claim travel charges according to project norms & observe monthly limits allowed.<br>
+                Local travel can be paid in cash for auto or bus. If travelled by own two-wheeler, Rs. 4/km is allowed.<br>
+                Outstation travel including transport, boarding & lodging expenses requires bus/taxi tickets, railway tickets, or lodging bills. Supervisors are allowed to use their motorbikes and claim petrol bills.<br>
+                If travelling charges exceed the slab ceiling, bills will be sanctioned within the slab limit. Authorities may decide to pay a fixed allowance if satisfied with the situation.
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="Cash:-" data-mr="रोख रक्कम (Cash):-">Cash:-</b>
+            </h2>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="A) Cash Account and transactions-" data-mr="अ) रोख खाते आणि व्यवहार:-">A) Cash Account and transactions-</b>
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="Cash transactions are to be resorted to only for petty expenses and where banking facilities are not available. As per Income Tax Rules, no claim exceeding Rs. 20,000/- should be settled through cash payments. These should invariably be by account payee cheques only. The NGO will observe that no amount of more than Rs. 1,000/- will be paid in cash. In exceptional situations like training, DA, honorarium, or village-level expenses, payments may be made in cash."
+                data-mr="रोख व्यवहार केवळ किरकोळ खर्चासाठी आणि जिथे/ज्यावेळी बँक सुविधा उपलब्ध नसतील तेथेच केले जावेत. प्राप्तिकर नियमांनुसार (Income Tax Rules), रु. २०,०००/- पेक्षा जास्त दाव्यांचे पेमेंट रोखीने केले जाऊ नये; ते केवळ खातेदार धनादेशाद्वारेच (Account payee cheque) केले जावे. नियंत्रण ठेवण्यासाठी रोख व्यवहारांची संख्या कमीत कमी ठेवण्याचा प्रयत्न असावा. रु. १,०००/- पेक्षा जास्त रक्कम रोखीने दिली जाणार नाही याची संस्था काळजी घेईल. अपवादात्मक परिस्थितीत जसे की प्रशिक्षण, दैनिक भत्ता (DA), मानधन आणि गाव पातळीवर झालेला खर्च आणि योग्य समर्थन असलेले इतर खर्च रोखीने दिले जाऊ शकतात.">
+                Cash transactions are to be resorted to only for petty expenses and where banking facilities are not available. As per Income Tax Rules, no claim exceeding Rs. 20,000/- should be settled through cash payments. These should invariably be by account payee cheques only. The NGO will observe that no amount of more than Rs. 1,000/- will be paid in cash. In exceptional situations like training, DA, honorarium, or village-level expenses, payments may be made in cash.
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="B) Daily Cash Balance:-" data-mr="ब) दैनंदिन रोख शिल्लक:-">B) Daily Cash Balance:-</b>
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="The denomination of the closing balance of cash should be entered and signed by the Accountant. This register is to be maintained from the beginning of every financial year.<br>Maximum and minimum cash limits have been fixed (Maximum Rs. 10,000/- and minimum Rs. 2,000/-)."
+                data-mr="दिवसाच्या शेवटी राहिलेल्या रोख शिल्लकीची (Closing balance) नोटांनुसार वर्गवारी (Denomination) खाली नोंदवून त्यावर लेखापालाची स्वाक्षरी असावी. हे रजिस्टर आर्थिक वर्षाच्या सुरुवातीपासून ठेवावे लागते.<br>कमाल आणि किमान रोख मर्यादा निश्चित करण्यात आल्या आहेत (कमाल रु. १०,०००/- आणि किमान रु. २,०००/-).">
+                The denomination of the closing balance of cash should be entered and signed by the Accountant. This register is to be maintained from the beginning of every financial year.<br>
+                Maximum and minimum cash limits have been fixed (Maximum Rs. 10,000/- and minimum Rs. 2,000/-).
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="C) Withdrawal of cash from bank-" data-mr="क) बँकेतून रोख रक्कम काढणे:-">C) Withdrawal of cash from bank-</b>
+            </h2>
+            <ul>
+                <li data-en="Authorized persons must verify requirements before signing cheques for cash withdrawal." data-mr="अधिकृत व्यक्तींनी रोख रक्कम काढण्यासाठी धनादेशावर स्वाक्षरी करण्यापूर्वी आवश्यकतांची पडताळणी करणे आवश्यक आहे.">Authorized persons must verify requirements before signing cheques for cash withdrawal.</li>
+                <li data-en="A Cash Receipt (Contra) Voucher is to be prepared and accounted for by the accountant on the same day." data-mr="त्याच दिवशी लेखापालाने कॅश पावती/कॉन्ट्रा व्हाउचर (Contra Voucher) तयार करून त्याची नोंद केली पाहिजे.">A Cash Receipt (Contra) Voucher is to be prepared and accounted for by the accountant on the same day.</li>
+            </ul>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="D) Cash Payment-" data-mr="ड) रोख पेमेंट:-">D) Cash Payment-</b>
+            </h2>
+            <ul>
+                <li data-en="Cash payments will be made only after preparing the payment voucher." data-mr="पेमेंट व्हाउचर तयार केल्यानंतरच रोख पेमेंट केले जाईल.">Cash payments will be made only after preparing the payment voucher.</li>
+                <li data-en="All vouchers should be pre-printed with machine-made serial numbers." data-mr="सर्व व्हाउचर्सवर छापील मशीन-मेड अनुक्रमांक असावेत.">All vouchers should be pre-printed with machine-made serial numbers.</li>
+                <li data-en="The payee must sign the voucher upon receiving payment." data-mr="पेमेंट मिळाल्याबद्दल प्राप्तकर्त्याची (Payee) व्हाउचरवर स्वाक्षरी असणे आवश्यक आहे.">The payee must sign the voucher upon receiving payment.</li>
+                <li data-en="As per Income Tax Rules, no cash payment over Rs. 20,000/- is permitted. Internally, we shall maintain this limit to Rs. 2,000/-." data-mr="प्राप्तिकर नियमांनुसार रु. २०,०००/- पेक्षा जास्त रोख पेमेंटला परवानगी नाही. <b><u>अंतर्गत नियमांनुसार आम्ही ही मर्यादा रु. २,०००/- पर्यंत ठेवू.</u></b>">As per Income Tax Rules, no cash payment over Rs. 20,000/- is permitted. Internally, <b><u>we shall maintain this limit to Rs. 2,000/-</u></b>.</li>
+            </ul>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="E) Cash Verification" data-mr="इ) रोख रकमेची पडताळणी:-">E) Cash Verification</b>
+            </h2>
+            <ul>
+                <li data-en="The Secretary should physically verify the cash balance occasionally and compulsorily at the end of the month." data-mr="सचिवांनी वेळोवेळी आणि महिन्याच्या शेवटी सक्तीने रोख शिल्लकीची प्रत्यक्ष (Physically) पडताळणी केली पाहिजे.">The Secretary should physically verify the cash balance occasionally and compulsorily at the end of the month.</li>
+            </ul>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="F) Controls to be exercised" data-mr="फ) पाळावयाची नियंत्रणे:-">F) Controls to be exercised</b>
+            </h2>
+            <ul>
+                <li data-en="Cash is handled by only one designated person who is responsible for it." data-mr="रोख रक्कम केवळ एकाच नियुक्त व्यक्तीद्वारे हाताळली जाते जी त्यासाठी जबाबदार आहे.">Cash is handled by only one designated person who is responsible for it.</li>
+                <li data-en="Maximum and minimum cash limits are to be strictly observed." data-mr="कमाल आणि किमान रोख मर्यादांचे काटेकोरपणे पालन केले पाहिजे.">Maximum and minimum cash limits are to be strictly observed.</li>
+                <li data-en="Accounting of cash receipts/payments is done on a daily basis." data-mr="रोख पावत्या/पेमेंटचे लेखांकन दररोज केले जाते.">Accounting of cash receipts/payments is done on a daily basis.</li>
+            </ul>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="Advances" 
+                data-mr="अगाऊ रक्कम (Advances)">
+                Advances
+            </h2>
+            <p data-en="Staff can obtain advances mainly for the following expenses:" data-mr="कर्मचारी प्रामुख्याने खालील खर्चासाठी अगाऊ रक्कम (Advance) मिळवू शकतात:">Staff can obtain advances mainly for the following expenses:</p>
+            <ul>
+                <li data-en="Travel and Subsistence." data-mr="प्रवास आणि उदरनिर्वाह (Travel and Subsistence).">Travel and Subsistence.</li>
+                <li data-en="Purchase of goods from the market." data-mr="बाजारातून वस्तूंची खरेदी.">Purchase of goods from the market.</li>
+                <li data-en="Conferences and Workshops." data-mr="परिषद आणि कार्यशाळा (Conference and Workshop).">Conferences and Workshops.</li>
+                <li data-en="Day-to-day expenses." data-mr="दैनंदिन खर्च.">Day-to-day expenses.</li>
+            </ul>
+            <p data-en="All such requests should be made in writing and duly approved by the project manager as per delegated authority limits." data-mr="असे सर्व अर्ज लेखी स्वरूपात असावेत आणि नियुक्त अधिकार मर्यादेनुसार प्रकल्प व्यवस्थापकाद्वारे (सचिव, प्रकल्प संचालक, प्रकल्प व्यवस्थापक) योग्यरित्या मंजूर केलेले असावेत.">All such requests should be made in writing and duly approved by the project manager as per delegated authority limits.</p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="A) Controls to be exercised:" data-mr="अ) पाळावयाची नियंत्रणे:">A) Controls to be exercised:</b>
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="1. Requests submitted should be complete in all respects and purpose clearly mentioned. For staff travel, period, dates, and purpose should be specified.<br>2. Outstanding amounts against staff should be settled within the month advance is taken, unless traveling on the last days of the month.<br>3. It is compulsory that no advances are outstanding as of 31st March (end of financial year)."
+                data-mr="१. सादर केलेले अर्ज सर्व बाबतीत पूर्ण असावेत आणि उद्देश स्पष्टपणे नमूद केलेला असावा. कर्मचाऱ्यांच्या प्रवासाच्या बाबतीत कालावधी, तारखा आणि उद्देश स्पष्ट केला जावा.<br>२. कर्मचाऱ्याच्या नावावर प्रलंबित असलेली रक्कम अॅडव्हान्स घेतलेल्या महिन्यातच समाविष्ट/समायोजित (Settle) केली जावी, जर कर्मचारी महिन्याच्या शेवटच्या दिवसांत प्रवास करत नसेल.<br>३. आर्थिक वर्षाच्या शेवटी म्हणजेच ३१ मार्च रोजी कोणतीही अगाऊ रक्कम शिलकीत राहणार नाही याची सक्तीने काळजी घेतली पाहिजे.">
+                1. Requests submitted should be complete in all respects and purpose clearly mentioned. For staff travel, period, dates, and purpose should be specified.<br>
+                2. Outstanding amounts against staff should be settled within the month advance is taken, unless traveling on the last days of the month.<br>
+                3. It is compulsory that no advances are outstanding as of 31st March (end of financial year).
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A">
+                <b data-en="B) Cash Advances:-" data-mr="ब) रोख अगाऊ रक्कम:-">B) Cash Advances:-</b>
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="1. Small cash advances given for routine expenditure are essential and unavoidable. However, strict control must be exercised.<br>2. All advances must be entered in the cash book and adjusted when expenses are booked.<br>3. The IOU system is not foolproof; keeping track through the cash book is advised."
+                data-mr="१. नियमित खर्चासाठी लहान रोख अॅडव्हान्स देणे आवश्यक आणि अनिवार्य आहे हे समजून घेणे आवश्यक आहे. तथापि, नोंद ठेवण्यासाठी त्यावर कडक नियंत्रण ठेवावे लागेल.<br>२. सर्व अॅडव्हान्सची नोंद कॅश बुकमध्ये केली पाहिजे आणि जेव्हा खर्च नोंदवला जातो, तेव्हा ते कॅश बुकद्वारे समायोजित केले जातील.<br>३. IOU ची (साध्या चिठ्ठीची) प्रणाली पूर्णपणे सुरक्षित नाही, म्हणून कॅश बुकद्वारे अॅडव्हान्सचा मागोवा ठेवण्याचा सल्ला दिला जातो.">
+                1. Small cash advances given for routine expenditure are essential and unavoidable. However, strict control must be exercised.<br>
+                2. All advances must be entered in the cash book and adjusted when expenses are booked.<br>
+                3. The IOU system is not foolproof; keeping track through the cash book is advised.
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="Settling of advances:-" 
+                data-mr="अॅडव्हान्सचे समायोजन:-">
+                Settling of advances:-
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="Advances have to be settled either in receipts or cash. When advances given exceed funds needed, receipts and remaining funds should be returned to accounts."
+                data-mr="अॅडव्हान्सचे समायोजन पावत्या (Receipts) किंवा रोख स्वरूपात करावे लागते. जेव्हा दिलेला अॅडव्हान्स ठरवलेल्या कामासाठी आवश्यक निधीपेक्षा जास्त असेल, तेव्हा बिलांच्या पावत्या आणि उर्वरित सर्व निधी लेखा विभागाकडे जमा केला पाहिजे.">
+                Advances have to be settled either in receipts or cash. When advances given exceed funds needed, receipts and remaining funds should be returned to accounts.
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="Obtaining a refund from Accounts:-" 
+                data-mr="खात्याकडून परतावा मिळवणे:-">
+                Obtaining a refund from Accounts:-
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="When the advance given falls short of required funds, and staff contribute to the payment, Accounts will reimburse the additional expenditure."
+                data-mr="जेव्हा दिलेला अॅडव्हान्स ठरवलेल्या कामासाठी आवश्यक निधीपेक्षा कमी पडतो आणि कर्मचाऱ्याला स्वतःकडून उर्वरित रकमेचे पेमेंट करावे लागते, तेव्हा लेखा विभाग या अतिरिक्त खर्चाचा परतावा (Reimburse) करेल.">
+                When the advance given falls short of required funds, and staff contribute to the payment, Accounts will reimburse the additional expenditure.
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="Interest Income:-" 
+                data-mr="व्याज उत्पन्न:-">
+                Interest Income:-
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="All interest income accruing from funds must be reflected in quarterly financial reports. For multi-donor partners, proportionate interest should be calculated and shown in project accounts."
+                data-mr="निधीवर मिळणारे सर्व व्याज उत्पन्न भागीदारांच्या त्रैमासिक आर्थिक अहवालात (Quarterly Financial Reports) दर्शविले जावे. ज्या भागीदारांकडे एकापेक्षा जास्त देणगीदार (Multi donors) आहेत, त्यांच्या निधीसाठी व्याजाची प्रमाणात रक्कम मोजली पाहिजे आणि प्रकल्प खात्यांमध्ये दाखवली पाहिजे.">
+                All interest income accruing from funds must be reflected in quarterly financial reports. For multi-donor partners, proportionate interest should be calculated and shown in project accounts.
+            </p>
+
+            <h2 class="text-start mb-4 fs-5 mt-4" style="color:#D96C4A" 
+                data-en="Audit" 
+                data-mr="अंकेक्षण / ऑडिट (Audit)">
+                Audit
+            </h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+            +
+                data-en="Audit is to be conducted every year by an authorized Chartered Accountant. Reports are to be prepared and submitted to various authorities. Separate audits for each project must be conducted and submitted in time for discussion and sanction in the AGM."
+                data-mr="दरवर्षी अधिकृत सनदी लेखापाल (Chartered Accountant) द्वारे ऑडिट केले जावे. ऑडिट अहवाल तयार करून विविध प्राधिकरणांकडे सादर केले जावेत. तसेच प्रत्येक प्रकल्पाचे ऑडिट स्वतंत्रपणे केले जावे आणि आवश्यक अहवाल वेळेत सादर केला जावा. चर्चेसाठी आणि मंजुरीसाठी संस्थेच्या वार्षिक सर्वसाधारण सभेत (Annual General Meeting) अहवाल सादर केले जाणे बंधनकारक आहे.">
+                Audit is to be conducted every year by an authorized Chartered Accountant. Reports are to be prepared and submitted to various authorities. Separate audits for each project must be conducted and submitted in time for discussion and sanction in the AGM.
+            </p>
+        </div>
+    </div>
+</div>
+
+{%include "footer.html"%}  
+{% endblock %}

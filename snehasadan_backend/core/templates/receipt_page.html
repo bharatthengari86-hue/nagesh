@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Receipt Details - {{ foundation_name }}</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+    color: #222;
+  }
+  .page-title {
+    max-width: 650px;
+    margin: 0 auto 15px;
+    font-size: 26px;
+    font-weight: 600;
+  }
+  .action-buttons {
+    max-width: 650px;
+    margin: 0 auto 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-pdf { background: #29b6f6; color: white; }
+  .btn-print { background: white; color: #222; border: 1px solid #ccc; }
+  .btn:hover { opacity: 0.9; }
+
+  .receipt-card {
+    max-width: 650px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .logo-section {
+    text-align: center;
+    padding: 30px 20px 15px;
+  }
+  .logo-section img { height: 60px; margin-bottom: 10px; }
+  .logo-section h2 { margin: 0; color: #1a2a5e; font-size: 22px; }
+
+  .reg-info {
+    text-align: center;
+    padding: 10px 20px;
+    background: #fdf1ee;
+    color: #1a2a5e;
+    font-size: 13px;
+    font-weight: bold;
+    border-top: 1px solid #f0e0dc;
+    border-bottom: 1px solid #f0e0dc;
+  }
+
+  .intro {
+    padding: 18px 25px 5px;
+    color: #444;
+    font-size: 14px;
+    line-height: 1.5;
+    border-bottom: 1px solid #eee;
+  }
+
+  .details-body { padding: 5px 25px 25px; }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+  }
+  .row:last-child { border-bottom: none; }
+  .label { color: #666; font-size: 14px; }
+  .value { font-weight: bold; color: #1a2a5e; font-size: 14px; text-align: right; }
+  .amount-highlight { font-size: 20px; color: #ef4136; }
+
+  .footer {
+    text-align: center;
+    padding: 22px;
+    color: #999;
+    font-size: 13px;
+    background: #fafafa;
+  }
+
+  /* Responsive: mobile */
+  @media (max-width: 500px) {
+    .page-title { font-size: 20px; padding: 0 10px; }
+    .action-buttons { padding: 0 10px; flex-direction: column; }
+    .action-buttons .btn { width: 100%; justify-content: center; }
+    .row { flex-direction: column; }
+    .value { text-align: left; margin-top: 4px; }
+  }
+
+  /* Hide buttons when actually printing / saving as PDF */
+  @media print {
+    .page-title, .action-buttons { display: none; }
+    body { background: white; padding: 0; }
+    .receipt-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="page-title">Receipt Details</div>
+
+  <div class="action-buttons">
+    <button type="button" class="btn btn-pdf" onclick="window.print()">Save as PDF</button>
+    <button type="button" class="btn btn-print" onclick="window.print()">Print</button>
+  </div>
+
+  <div class="receipt-card">
+    <div class="logo-section">
+      <img src="{{ logo_url }}" alt="{{ foundation_name }}">
+      <h2>{{ foundation_name }}</h2>
+    </div>
+
+    <div class="reg-info">12A No: {{ reg_12a }} &nbsp;|&nbsp; 80G No: {{ reg_80g }}</div>
+
+    <p class="intro">Receipt for payment of donation. This Receipt is generated from {{ foundation_name }} Portal.</p>
+
+    <div class="details-body">
+      <div class="row"><span class="label">Receipt No</span><span class="value">{{ receipt_no }}</span></div>
+      <div class="row"><span class="label">Transaction ID</span><span class="value">{{ payment_id }}</span></div>
+      <div class="row"><span class="label">Transaction Date</span><span class="value">{{ date }}</span></div>
+      <div class="row"><span class="label">Amount</span><span class="value amount-highlight">₹ {{ amount }}</span></div>
+      <div class="row"><span class="label">Account No</span><span class="value">{{ account_no }}</span></div>
+      <div class="row"><span class="label">Bank Reference No</span><span class="value">{{ bank_reference_no }}</span></div>
+      <div class="row"><span class="label">Invoice No</span><span class="value">{{ invoice_no }}</span></div>
+    </div>
+
+    <div class="footer">🙏 Thank you, {{ donor_name }}, for your generous support.<br>{{ foundation_name }}</div>
+  </div>
+
+</body>
+</html>

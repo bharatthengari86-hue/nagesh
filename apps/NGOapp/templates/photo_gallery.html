@@ -1,0 +1,100 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+    <style>
+        .hero { height: 450px; position: relative; }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(10, 54, 65, 0.45), rgba(10, 54, 65, 0.45)), url("{% static 'images/collector_office2.jpeg' %}");
+            background-size: cover; background-position: center; filter: blur(1px); transform: scale(1.1); z-index: -2;
+        }
+        .hero .container { position: relative; z-index: 2; background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+        .hero { display: flex; align-items: center; justify-content: center; text-align: center; }
+        .filter-btn { border-radius: 30px; padding: 10px 25px; color: black; background-color: white; }
+        .filter-btn:hover { background-color: #D96C4A; }
+        .gallery img { width: 100%; height: 280px; object-fit: cover; }
+        .card { border: 1px solid black; box-shadow: 0 5px 15px gray; border-radius: 40px 0 15px 15px; transition: 0.3s; }
+        .card:hover { transform: scale(1.05); box-shadow: 0 10px 25px gray; }
+        @media (max-width: 991px) { .hero { height: 320px !important; } }
+        @media (max-width: 576px) {
+            .hero { height: 250px !important; }
+            .gallery-grid { padding-left: 12px !important; padding-right: 12px !important; }
+            .gallery-grid > [class*="col-"] { padding-left: 8px; padding-right: 8px; }
+            .gallery-grid .card { width: 100% !important; max-width: 100% !important; }
+            .gallery img { height: auto !important; aspect-ratio: 4 / 3; }
+        }
+
+        .gallery-controls,
+        .gallery-grid {
+            width: min(100%, 1240px);
+            max-width: 100%;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        .gallery-controls { padding: 40px 20px 20px; }
+        .gallery-controls {
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+        .gallery-controls .filter-btn { margin-left: 0; }
+
+        .gallery-grid {
+            padding: 0 20px 48px;
+            margin-top: 0;
+        }
+
+        .gallery-grid > [class*="col-"] {
+            display: flex;
+            justify-content: center;
+        }
+
+        .gallery-grid .card {
+            width: 100% !important;
+            max-width: 360px;
+        }
+
+    </style>
+
+    <section class="hero position-relative overflow-hidden" style="margin-top: -24px;">
+        <div class="hero-bg"></div>
+        <div class="container position-relative text-center text-white py-2" style="margin-top: -20px;">
+            <h1 class="display-4 fw-bold" style="color:white;" data-en="Photo" data-mr="छायाचित्रे">Photo</h1>
+            <h2 data-en="Preserve memories and historical events." data-mr="आठवणी आणि ऐतिहासिक घटना जतन करा.">
+                Preserve memories and historical events.</h2>
+        </div>
+    </section>
+
+    <div class="container gallery-controls">
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+            <button class="btn filter-btn" style="background-color: #0F4C5C; color:white;" data-en="All photos" data-mr="सर्व छायाचित्रे">All photos</button>
+        </div>
+    </div>
+
+    <div class="row gallery gallery-grid g-4">
+        <!-- Original photos (always shown) -->
+        <div class="col-lg-4 col-md-6"><div class="card" style="width: 22rem;"><img src="{% static 'images/p1.jpeg' %}" class="card-img-top" alt="..." style="border-radius: 40px 1px 1px 1px;"></div></div>
+        <div class="col-lg-4 col-md-6"><div class="card" style="width: 22rem;"><img src="{% static 'images/p2.jpeg' %}" class="card-img-top" alt="..." style="border-radius: 40px 1px 1px 1px;"></div></div>
+        <div class="col-lg-4 col-md-6"><div class="card" style="width: 22rem;"><img src="{% static 'images/p3.jpeg' %}" class="card-img-top" alt="..." style="border-radius: 40px 1px 1px 1px;"></div></div>
+        <div class="col-lg-4 col-md-6"><div class="card" style="width: 22rem;"><img src="{% static 'images/p4.jpeg' %}" class="card-img-top" alt="..." style="border-radius: 40px 1px 1px 1px;"></div></div>
+        <div class="col-lg-4 col-md-6"><div class="card" style="width: 22rem;"><img src="{% static 'images/p5.jpeg' %}" class="card-img-top" alt="..." style="border-radius: 40px 1px 1px 1px;"></div></div>
+        <div class="col-lg-4 col-md-6"><div class="card" style="width: 22rem;"><img src="{% static 'images/p6.jpeg' %}" class="card-img-top" alt="..." style="border-radius: 40px 1px 1px 1px;"></div></div>
+        <div class="col-lg-4 col-md-6"><div class="card" style="width: 22rem;"><img src="{% static 'images/p7.jpeg' %}" class="card-img-top" alt="..." style="border-radius: 40px 1px 1px 1px;"></div></div>
+        <div class="col-lg-4 col-md-6"><div class="card" style="width: 22rem;"><img src="{% static 'images/p8.jpeg' %}" class="card-img-top" alt="..." style="border-radius: 40px 1px 1px 1px;"></div></div>
+        
+
+        <!-- New photos added from the admin panel appear after the originals -->
+        {% for photo in photos %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card" style="width: 22rem;">
+                <img src="{{ photo.image.url }}" class="card-img-top" alt="Gallery photo" style="border-radius: 40px 1px 1px 1px;">
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+{%include "footer.html"%}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "navbar.html" %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="mb-4">Search results</h1>
+        <form class="input-group mb-4" method="get" action="{% url 'site_search' %}">
+            <input class="form-control" type="search" name="q" value="{{ query }}" placeholder="Search the website" required>
+            <button class="btn btn-danger-custom" type="submit">Search</button>
+        </form>
+        {% if query %}
+            <p class="text-muted">Results for “{{ query }}”</p>
+            <div class="list-group">
+                {% for result in results %}
+                    <a class="list-group-item list-group-item-action" href="{{ result.url }}?q={{ query|urlencode }}">
+                        <strong>{{ result.title }}</strong><span class="text-muted ms-2">{{ result.category }}</span>
+                    </a>
+                {% empty %}
+                    <div class="alert alert-light border">No results found.</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% include "footer.html" %}
+{% endblock %}

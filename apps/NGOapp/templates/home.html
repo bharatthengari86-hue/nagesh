@@ -1,0 +1,660 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+#whatsapp-icon {
+    position: fixed;
+    bottom: 168px;
+    right: 24px;
+    width: 64px;
+    height: 64px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+    z-index: 9999;
+    font-size: 32px;
+    color: #fff;
+    transition: transform 0.2s;
+    text-decoration: none;
+}
+#whatsapp-icon:hover { transform: scale(1.08); color: #fff; }
+
+#call-icon {
+    position: fixed;
+    bottom: 96px;
+    right: 24px;
+    width: 64px;
+    height: 64px;
+    background: #0F4C5C;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(15, 76, 92, 0.5);
+    z-index: 9999;
+    font-size: 28px;
+    color: #fff;
+    transition: transform 0.2s;
+    text-decoration: none;
+}
+#call-icon:hover { transform: scale(1.08); color: #fff; }
+
+#chat-icon {
+    position: fixed;
+    bottom: 240px;
+    right: 24px;
+}
+
+@media (max-width: 576px) {
+    #myCarousel {
+        margin-top: -12px !important;
+        overflow: hidden;
+    }
+
+    #myCarousel .carousel-inner {
+        margin-top: 0 !important;
+    }
+
+    #myCarousel .carousel-item .row {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+    }
+
+    #myCarousel .carousel-item .col-lg-4,
+    #myCarousel .carousel-item .col-lg-8 {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    #myCarousel .carousel-item .col-lg-4 {
+        min-height: 245px;
+        height: auto !important;
+        padding: 28px 38px !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    #myCarousel .carousel-item .col-lg-4 h2 {
+        font-size: clamp(1.35rem, 6vw, 1.85rem) !important;
+        line-height: 1.2;
+        margin-bottom: 12px;
+    }
+
+    #myCarousel .carousel-item .col-lg-4 p {
+        font-size: .95rem;
+        line-height: 1.55;
+        margin-bottom: 18px;
+    }
+
+    #myCarousel .carousel-item .col-lg-4 .btn {
+        align-self: flex-start;
+        white-space: normal;
+    }
+
+    #myCarousel .carousel-item .col-lg-8 img {
+        width: 100%;
+        height: auto !important;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        display: block;
+    }
+
+    #myCarousel .carousel-control-prev,
+    #myCarousel .carousel-control-next {
+        width: 14%;
+    }
+
+    .who-we-are-section {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .who-we-are-section > .container {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 20px 12px;
+    }
+
+    .who-we-are-section .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .who-we-are-section .col-lg-6 {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .who-we-are-section .col-lg-6 img {
+        display: block;
+        margin-left: auto !important;
+        margin-right: auto;
+    }
+
+    .who-we-are-section .col-lg-6 p {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .home-programs,
+    .partners-section > .container,
+    .impact-section > .container-fluid {
+        width: calc(100% - 24px);
+        max-width: calc(100% - 24px);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .home-programs .row,
+    .impact-section .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+</style>
+
+<div id="myCarousel" class="carousel slide" data-bs-ride="carousel" style="margin-top:-23px;">
+    <div class="carousel-inner" style="margin-top:-23px;">
+        {% for slide in carousel_slides %}
+        <div class="carousel-item{% if forloop.first %} active{% endif %}">
+            <div class="row align-items-center">
+                <div class="col-lg-4 bg-dark text-white p-5" style="height:500px;">
+                    <h2 style="font-family: 'Arial', sans-serif; font-weight: bold; font-size: 2.5rem;"
+                        data-en="{{ slide.title_en }}" data-mr="{{ slide.title_mr|default:slide.title_en }}">
+                        {{ slide.title_en }}
+                    </h2>
+                    <p data-en="{{ slide.description_en }}" data-mr="{{ slide.description_mr|default:slide.description_en }}">
+                        {{ slide.description_en }}
+                    </p>
+                    <a href="{{ slide.button_link }}" class="btn btn-danger-custom rounded-pill"
+                        style="background-color: #D96C4A; color: white;"
+                        data-en="{{ slide.button_text_en }}" data-mr="{{ slide.button_text_mr|default:slide.button_text_en }}">
+                        {{ slide.button_text_en }}
+                    </a>
+                </div>
+                <div class="col-lg-8 p-0">
+                    <img src="{{ slide.image.url }}" class="d-block w-100" alt="{{ slide.title_en }}"
+                        style="height:500px; object-fit:cover; border-radius:0;">
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="carousel-item active">
+            <div class="row align-items-center">
+                <div class="col-lg-4 bg-dark text-white p-5" style="height:500px;">
+                    <h2 style="font-family: 'Arial', sans-serif; font-weight: bold; font-size: 2.5rem;"
+                        data-en="Welcome to Amar Prerna Foundation Nashik" data-mr="अमर प्रेरणा फाउंडेशन नाशिकमध्ये आपले स्वागत आहे">
+                        Welcome to Amar Prerna Foundation Nashik
+                    </h2>
+                    <p data-en="Lighting the Path of Hope, Empowering Every Life, and Creating a Future Where Compassion Knows No Boundaries."
+                       data-mr="आशेचा मार्ग प्रकाशमान करणे, प्रत्येक जीवनाला सामर्थ्य देणे आणि करुणेने कोणत्याही सीमा ओलांडणारे भविष्य निर्माण करणे.">
+                        "Lighting the Path of Hope, Empowering Every Life, and Creating a Future Where Compassion Knows No Boundaries."
+                    </p>
+                    <a href="{% url 'about_snehasadan' %}" class="btn btn-danger-custom rounded-pill"
+                        style="background-color: #D96C4A; color: white;" data-en="Know More →" data-mr="अधिक जाणून घ्या →">
+                        Know More →
+                    </a>
+                </div>
+                <div class="col-lg-8 p-0">
+                    <img src="{% static 'images/collector_office.jpeg' %}" class="d-block w-100" alt="image 1"
+                        style="height:500px; object-fit:cover; border-radius:0;">
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="row align-items-center">
+                <div class="col-lg-4 bg-dark text-white p-5" style="height:500px;">
+                    <h2 data-en="Women’s Day Celebration" data-mr="महिलांच्या दिनाचे साजरे">Womens Day Celebration</h2>
+                    <p data-en="On the occasion of Women’s Day, our organization organized a free health camp to promote women’s health and well-being."
+                        data-mr="महिलांच्या दिनाच्या निमित्ताने, आमच्या संस्थेने महिलांच्या आरोग्य आणि उत्तम जीवनासाठी मोफत आरोग्य शिबिर आयोजित केले.">
+                        On the occasion of Women's Day, our organization organized a free health camp to promote women's health and well-being.
+                    </p>
+                    <a href="{% url 'about_snehasadan' %}" class="btn btn-danger-custom rounded-pill" data-en="Know More →" data-mr="अधिक जाणून घ्या →">Know More →</a>
+                </div>
+                <div class="col-lg-8 p-0">
+                    <img src="{% static 'images/image2.jpeg' %}" class="d-block w-100" alt="image 2" style="height:500px; object-fit:cover; border-radius:0;">
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="row align-items-center">
+                <div class="col-lg-4 bg-dark text-white p-5" style="height:500px;">
+                    <h2 data-en="Free Health Camp on Women’s Day" data-mr="महिलांच्या दिनानिमित्त मोफत आरोग्य शिबिर">Free Health Camp on Women’s Day</h2>
+                    <p data-en="On the occasion of Women’s Day, our organization organized a free health camp for women in the community."
+                        data-mr="महिलांच्या दिनानिमित्त, आमच्या संस्थेने समुदायातील महिलांसाठी मोफत आरोग्य शिबिर आयोजित केले.">
+                        On the occasion of Women's Day, our organization organized a free health camp for women in the community.
+                    </p>
+                    <a href="{% url 'about_snehasadan' %}" class="btn btn-danger-custom rounded-pill" data-en="Know More →" data-mr="अधिक जाणून घ्या →">Know More →</a>
+                </div>
+                <div class="col-lg-8 p-0">
+                    <img src="{% static 'images/image3.jpeg' %}" class="d-block w-100" alt="image 3" style="height:500px; object-fit:cover; border-radius:0;">
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+
+<section class="py-5 who-we-are-section">
+    <div class="container" style="background-color: oklch(0.985 0.002 247.839); box-shadow: 5px 7px gray; border-radius: 15px; border:1px solid black;">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                {% if who_we_are.image %}
+                <img src="{{ who_we_are.image.url }}" class="img-fluid rounded-2 shadow" alt="Who We Are"
+                     style="width: 450px; height: 450px; object-fit: fill; margin-left: 30px;">
+                {% else %}
+                <img src="{% static 'images/homesir.jpeg' %}" class="img-fluid rounded-2 shadow" alt="flower image"
+                     style="width: 450px; height: 450px; object-fit: fill; margin-left: 30px;">
+                {% endif %}
+            </div>
+
+            <div class="col-lg-6">
+                <a href="{% url 'about_snehasadan' %}" class="btn" style="color:black; border:1px solid #0A3641;">
+                    <b data-en="Who We Are" data-mr="आम्ही कोण आहोत">Who We Are</b>
+                </a>
+
+                <h3 class="fw-bold mt-3">
+                    <span data-en="Empowering People Inspiring Progress &" data-mr="लोकांना सामर्थ्य देणे, प्रगतीला प्रेरणा देणे आणि">Empowering People Inspiring Progress &</span>
+                    <span style="color:#e6005c;" data-en="Together for Stronger Communities." data-mr="मजबूत समुदायांसाठी एकत्र.">Together for Stronger Communities.</span>
+                </h3>
+                <p class="text-secondary mt-4"
+                    data-en="Amar Prerna Foundation, Nashik is a registered trust established in 2014, working for the development
+                    of poor and vulnerable communities in Nashik district. The organization focuses on women, children
+                    and youth through education, health awareness, skill development and women’s empowerment. It
+                    provides vocational training and self-employment support for women, promotes quality education for
+                    children, and works against child labour, child begging and school dropouts. It also conducts
+                    awareness programmes on healthcare, TB, polio, immunization, HIV/AIDS and environmental protection
+                    through community meetings, workshops and surveys in rural and slum areas."
+                    data-mr="अमर प्रेरणा फाउंडेशन, नाशिक ही २०१४ मध्ये स्थापन झालेली नोंदणीकृत ट्रस्ट आहे, जी नाशिक जिल्ह्यातील गरीब आणि वंचित घटकांच्या विकासासाठी कार्यरत आहे. ही संस्था शिक्षण, आरोग्य जागरूकता, कौशल्य विकास आणि महिला सक्षमीकरणाच्या माध्यमातून महिला, मुले आणि तरुणांवर लक्ष केंद्रित करते. ती महिलांसाठी व्यावसायिक प्रशिक्षण आणि स्वयंरोजगारासाठी सहाय्य पुरवते, मुलांसाठी दर्जेदार शिक्षणाला प्रोत्साहन देते आणि बालमजुरी, बालभिक्षा व शाळा सोडण्याच्या समस्येविरुद्ध कार्य करते. तसेच ग्रामीण आणि झोपडपट्टी भागात समुदाय बैठका, कार्यशाळा आणि सर्वेक्षणांद्वारे आरोग्य, टीबी, पोलिओ, लसीकरण, एचआयव्ही/एड्स आणि पर्यावरण संरक्षणाबाबत जागरूकता कार्यक्रम आयोजित करते.">
+                   Amar Prerna Foundation, Nashik is a registered trust established in 2014, working for the development
+                    of poor and vulnerable communities in Nashik district. The organization focuses on women, children
+                    and youth through education, health awareness, skill development and women’s empowerment. It
+                    provides vocational training and self-employment support for women, promotes quality education for
+                    children, and works against child labour, child begging and school dropouts. It also conducts
+                    awareness programmes on healthcare, TB, polio, immunization, HIV/AIDS and environmental protection
+                    through community meetings, workshops and surveys in rural and slum areas.
+                </p>
+                <a href="{% url 'about_snehasadan' %}" class="btn mt-4 px-4 py-2">
+                    <b style="color:#0A3641;" data-en="Read Our Full Story →" data-mr="आमची संपूर्ण कथा वाचा →">Read Our Full Story →</b>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<div class="container home-programs">
+
+    <div class="text-center mb-5">
+        <button class="btn" type="button" style="color:black; border: 1px solid #0A3641;">
+            <b data-en="What We Do" data-mr="आम्ही काय करतो">What We Do</b>
+        </button>
+
+        <h1 class="mt-3" data-en="Programs that Create Lasting Change"
+            data-mr="दीर्घकाळ टिकणारे बदल निर्माण करणारे कार्यक्रम">Programs that Create Lasting Change</h1>
+
+        <p>
+            <b data-en="Amar Prerna Foundation empowers women, children and vulnerable communities in Nashik through education, health awareness, skill training and social support."
+                data-mr="अमर प्रेरणा फाउंडेशन नाशिकमध्ये शिक्षण, आरोग्य जागरूकता, कौशल्य प्रशिक्षण आणि सामाजिक आधाराद्वारे महिलांना, मुलांना आणि vulnerabale समुदायांना सक्षम करते.">
+                Amar Prerna Foundation empowers women, children and vulnerable communities
+                in Nashik through education, health awareness, skill training and social support.
+            </b>
+        </p>
+    </div>
+
+    <div class="row justify-content-center g-4 ">
+
+        <!-- Card 1 -->
+        <div class="col-lg-4 col-md-6 d-flex">
+            <div class="card w-100 h-100" style="box-shadow:3px 5px gray; border-radius:20px;">
+
+                <img src="{% static 'images/card1.jpeg' %}" class="card-img-top" alt="Social Welfare"
+                    style="height:200px; object-fit:cover; border-radius:20px 20px 0 0;">
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title" data-en="Social Welfare Pension Services"
+                        data-mr="समाज कल्याण निवृत्तीवेतन (पेंशन) सेवा">
+                        Social Welfare Pension Services
+                    </h5>
+
+                    <p class="card-text"
+                        data-en="Amar Prerna Foundation, Nashik, successfully organized a Community Pension Assistance Program to help eligible community members understand, apply for, and access the government's Sanjay Gandhi Niradhar Pension Schemes, promoting financial security and social welfare."
+                        data-mr="अमर प्रेरणा फाउंडेशन, नाशिक यांनी पात्र समुदाय सदस्यांना शासनाच्या संजय गांधी निराधार अनुदान योजनेविषयी माहिती मिळवण्यासाठी, अर्ज करण्यासाठी आणि त्याचा लाभ घेण्यासाठी मदत करण्याकरिता 'समुदाय निवृत्तीवेतन सहाय्य कार्यक्रम' यशस्वीरीत्या आयोजित केला; ज्यामुळे आर्थिक सुरक्षा आणि समाज कल्याणाला चालना मिळाली.">
+                        Amar Prerna Foundation, Nashik, successfully organized a Community Pension Assistance Program to
+                        help eligible community members understand, apply for, and access the government's Sanjay Gandhi
+                        Niradhar Pension Schemes, promoting financial security and social welfare.
+                    </p>
+
+                    <a href="{% url 'event' %}" class="btn mt-auto text-start p-0" style="color:#003b8f;"
+                        data-en="Learn More →" data-mr="अधिक जाणून घ्या →">
+                        Learn More →
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-lg-4 col-md-6 d-flex">
+            <div class="card w-100 h-100" style="box-shadow:3px 5px gray; border-radius:20px;">
+
+                <img src="{% static 'images/card2.jpeg' %}" class="card-img-top" alt="Community Awareness"
+                    style="height:200px; object-fit:cover; border-radius:20px 20px 0 0;">
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title" data-en="Community Awareness Rally" data-mr="समुदाय जागरूकता रॅली">
+                        Community Awareness Rally
+                    </h5>
+
+                    <p class="card-text"
+                        data-en="Amar Prerna Foundation Nashik organized a Community Awareness Rally to educate and inspire citizens about social responsibility, public welfare, and community participation. The initiative encouraged people to come together for a healthier, safer, and more informed society."
+                        data-mr="अमर प्रेरणा फाउंडेशन नाशिक यांनी नागरिकांना सामाजिक जबाबदारी, जनकल्याण आणि सामुदायिक सहभागाविषयी शिक्षित व प्रेरित करण्यासाठी 'समुदाय जागरूकता रॅली' आयोजित केली. या उपक्रमाने अधिक निरोगी, सुरक्षित आणि सुजाण समाजासाठी लोकांना एकत्र येण्यास प्रोत्साहित केले.">
+                        Amar Prerna Foundation Nashik organized a Community Awareness Rally to educate and inspire
+                        citizens about social responsibility, public welfare, and community participation. The
+                        initiative encouraged people to come together for a healthier, safer, and more informed society.
+                    </p>
+                    <a href="{% url 'event' %}" class="btn mt-auto text-start p-0" style="color:#003b8f;"
+                        data-en="Learn More →" data-mr="अधिक जाणून घ्या →">
+                        Learn More →
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-lg-4 col-md-6 d-flex">
+            <div class="card w-100 h-100" style="box-shadow:3px 5px gray; border-radius:20px;">
+
+                <img src="{% static 'images/card3.jpeg' %}" class="card-img-top" alt="Skill Development"
+                    style="height:200px; object-fit:cover; border-radius:20px 20px 0 0;">
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title" data-en="Skill Development & Vocational Training"
+                        data-mr="कौशल्य विकास आणि व्यावसायिक प्रशिक्षण">
+                        Skill Development & Vocational Training
+                    </h5>
+
+                    <p class="card-text"
+                        data-en="Amar Prerna Foundation Nashik is committed to empowering individuals through skill development and vocational training programs. By providing practical skills, career guidance, and hands-on learning opportunities, we help people enhance their employability, achieve financial independence, and build a brighter future."
+                        data-mr="अमर प्रेरणा फाउंडेशन नाशिक कौशल्य विकास आणि व्यावसायिक प्रशिक्षण कार्यक्रमांद्वारे व्यक्तींना सक्षम करण्यासाठी कटिबद्ध आहे. व्यावहारिक कौशल्ये, करिअर मार्गदर्शन आणि प्रत्यक्ष शिकण्याच्या संधी उपलब्ध करून देऊन, आम्ही लोकांना त्यांची रोजगारक्षमता वाढवण्यासाठी, आर्थिक स्वावलंबन मिळवण्यासाठी आणि उज्ज्वल भविष्य घडवण्यासाठी मदत करतो.">
+                        Amar Prerna Foundation Nashik is committed to empowering individuals through skill development
+                        and vocational training programs. By providing practical skills, career guidance, and hands-on
+                        learning opportunities, we help people enhance their employability, achieve financial
+                        independence, and build a brighter future.
+                    </p>
+                    <a href="{% url 'event' %}" class="btn mt-auto text-start p-0" style="color:#003b8f;"
+                        data-en="Learn More →" data-mr="अधिक जाणून घ्या →">
+                        Learn More →
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="story impact-section py-5" style="margin-top: 30px;">
+    <div class="container-fluid text-center">
+        <button class="btn btn-primary mb-3"><b data-en="Our Impact" data-mr="आमचा प्रभाव">Our Impact</b></button>
+        <h3 data-en="Numbers That Tell Our Story" data-mr="संख्या ज्या आमची कथा सांगतात">Numbers That Tell Our Story</h3>
+        <p data-en="“Each number represents the children educated, women empowered, families supported, and communities strengthened through Amar Prerna Foundation’s work.”"
+            data-mr="“प्रत्येक संख्या अमर प्रेरणा फाउंडेशनच्या कार्याद्वारे शिक्षित झालेली मुले, सशक्त झालेल्या महिला, आधार मिळालेली कुटुंबे आणि मजबूत झालेल्या समुदायांचे प्रतिनिधित्व करते.”">
+            "Each number represents the children educated, women empowered, families supported, and communities strengthened through Amar Prerna Foundation's work."
+        </p>
+        <div class="row g-4 mt-4 justify-content-center">
+            <div class="col-6 col-md-3"><div class="impact-card"><h2>5+</h2><h6 data-en="Projects" data-mr="प्रकल्प">Projects</h6></div></div>
+            <div class="col-6 col-md-3"><div class="impact-card"><h2>11+</h2><h6 data-en="Cities Covered" data-mr="समाविष्ट शहरे">Cities Covered</h6></div></div>
+            <div class="col-6 col-md-3"><div class="impact-card"><h2>12+</h2><h6 data-en="Years Of Service" data-mr="सेवेची वर्षे">Years Of Service</h6></div></div>
+            <div class="col-6 col-md-3"><div class="impact-card"><h2>48+</h2><h6 data-en="Project Staff" data-mr="प्रकल्प कर्मचारी">Project Staff</h6></div></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="story partners-section py-5" style="margin-top:50px;">
+    <div class="container text-center">
+        <button class="btn btn-primary mb-3"><b data-en="Our Partners" data-mr="आमचे भागीदार">Our Partners</b></button>
+        <h3 data-en="Working Together for Change" data-mr="बदलासाठी एकत्र काम करत आहोत">Working Together for Change</h3>
+        <p data-en="We work closely with communities, volunteers and local stakeholders to create opportunities for women, children and vulnerable families."
+            data-mr="महिला, मुले आणि असुरक्षित कुटुंबांसाठी संधी निर्माण करण्यासाठी आम्ही समुदाय, स्वयंसेवक आणि स्थानिक भागधारकांसोबत जवळून काम करतो.">
+            We work closely with communities, volunteers and local stakeholders to create opportunities for women, children and vulnerable families.
+        </p>
+        <div class="row g-4 mt-4 justify-content-center">
+            <div class="col-6 col-md-3"><div class="partner-card"><img src="{% static 'images/msacs-logo.png' %}" alt="MSACS Logo"><p><b data-en="MSACS" data-mr="एमएसएसीएस (MSACS)">MSACS</b></p></div></div>
+            <div class="col-6 col-md-3"><div class="partner-card"><img src="{% static 'images/NACO_logo.png' %}" alt="NACO Logo"><p><b data-en="NACO" data-mr="नाको (NACO)">NACO</b></p></div></div>
+            <div class="col-6 col-md-3"><div class="partner-card"><img src="{% static 'images/samaj_kalyan_logo.jpg' %}" alt="Social Welfare Logo"><p><b data-en="Assistant Commissioner Social Welfare" data-mr="सहाय्यक आयुक्त समाज कल्याण">Assistant Commissioner Social Welfare</b></p></div></div>
+            <div class="col-6 col-md-3"><div class="partner-card"><img src="{% static 'images/civil_hospital.jpg' %}" alt="Public Health Department Logo"><p><b data-en="Public Health Department, Government of Maharashtra" data-mr="सार्वजनिक आरोग्य विभाग, महाराष्ट्र शासन">Public Health Department, Government of Maharashtra</b></p></div></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ===== Chatbot Widget ===== -->
+<style>
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(15,76,92,0.5); }
+    70% { box-shadow: 0 0 0 14px rgba(15,76,92,0); }
+    100% { box-shadow: 0 0 0 0 rgba(15,76,92,0); }
+}
+#chat-icon { transition: transform 0.2s; }
+#chat-icon:hover { transform: scale(1.08); }
+#chatbox { animation: slideUp 0.3s ease; }
+
+#chat-icon,
+#chatbox {
+    z-index: 100002 !important;
+}
+
+@keyframes slideUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.chat-msg-you { background:#0F4C5C; color:#fff; padding:8px 12px; border-radius:14px 14px 0 14px; margin:6px 0; max-width:80%; margin-left:auto; font-size:14px; }
+.chat-msg-bot { background:#f1f3f5; color:#222; padding:8px 12px; border-radius:14px 14px 14px 0; margin:6px 0; max-width:80%; font-size:14px; }
+#chat-input:focus { outline:none; border-color:#0F4C5C; }
+.chat-history-item { padding:8px 10px; border-radius:8px; cursor:pointer; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#333; }
+.chat-history-item:hover { background:#eef3f4; }
+.chat-sidebar { display:none; }
+.chat-sidebar.open { display:block; }
+
+@media (max-width: 767.98px) {
+    #chatbox > div {
+        position: relative;
+    }
+
+    #chat-sidebar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(78vw, 270px) !important;
+        height: 100%;
+        display: none !important;
+        z-index: 3;
+        box-shadow: 6px 0 18px rgba(0, 0, 0, .12);
+    }
+
+    #chat-sidebar.open {
+        display: block !important;
+    }
+
+    #chatbox > div > div:last-child {
+        width: 100%;
+        min-width: 0;
+    }
+}
+</style>
+
+<div id="chat-icon" onclick="toggleChat()" style="
+    width:64px; height:64px; background:linear-gradient(135deg, #0F4C5C, #1f8a99);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 6px 20px rgba(15,76,92,0.5);
+    z-index:9999; font-size:30px; color:#fff; animation:pulse 2s infinite;">
+    💬
+</div>
+
+<div id="chatbox" style="
+    display:none; position:fixed; bottom:100px; right:24px; width:600px; max-width:95vw; height:480px;
+    border-radius:16px; background:#fff; overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,0.25); z-index:9999;">
+    <div style="display:flex; height:100%; width:100%;">
+        <div id="chat-sidebar" class="chat-sidebar" style="width:180px; background:#f7f9fa; border-right:1px solid #eee; padding:10px; overflow-y:auto;">
+            <button type="button" onclick="toggleSidebar()" style="width:100%; padding:6px; margin-bottom:8px; background:transparent; color:#0F4C5C; border:1px solid #0F4C5C; border-radius:8px; cursor:pointer; font-size:12px;">× Close</button>
+            <button onclick="newChat()" style="width:100%; padding:8px; margin-bottom:8px; background:#0F4C5C; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:13px;">+ New Chat</button>
+            <button onclick="deleteAllChats()" style="width:100%; padding:6px; margin-bottom:10px; background:#fff; color:#b42318; border:1px solid #b42318; border-radius:8px; cursor:pointer; font-size:12px;">🗑 Clear All</button>
+            <div id="history-list"></div>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column;">
+            <div style="background:linear-gradient(135deg, #0F4C5C, #1f8a99); padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span onclick="toggleSidebar()" style="cursor:pointer; font-size:18px; color:#fff;">☰</span>
+                    <div style="color:#fff;">
+                        <div style="font-weight:700; font-size:16px;">Amar Prerna Assistant</div>
+                        <div style="font-size:12px; opacity:0.85;">हिंदी • मराठी • English</div>
+                    </div>
+                </div>
+                <span onclick="toggleChat()" style="cursor:pointer; font-size:20px; color:#fff;">✖</span>
+            </div>
+            <div id="chat-messages" style="flex:1; overflow-y:auto; padding:12px; background:#fafafa;"></div>
+            <div style="display:flex; gap:6px; padding:10px; border-top:1px solid #eee;">
+                <input type="text" id="chat-input" placeholder="Type your message..."
+                    style="flex:1; padding:10px 12px; border:1px solid #ddd; border-radius:20px; font-size:14px;"
+                    onkeypress="if(event.key === 'Enter') sendMessage();">
+                <button onclick="sendMessage()" style="background:#0F4C5C; color:#fff; border:none; border-radius:50%; width:40px; height:40px; font-size:16px; cursor:pointer;">➤</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentSessionId = null;
+
+function toggleChat() {
+    const box = document.getElementById('chatbox');
+    box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'flex' : 'none';
+    if (box.style.display === 'flex') {
+        loadHistory();
+        if (document.getElementById('chat-messages').innerHTML === '') {
+            document.getElementById('chat-messages').innerHTML = '<div class="chat-msg-bot">👋 Namaste! How can I help you today?</div>';
+        }
+    }
+}
+function toggleSidebar() { document.getElementById('chat-sidebar').classList.toggle('open'); }
+function newChat() {
+    currentSessionId = null;
+    document.getElementById('chat-messages').innerHTML = '<div class="chat-msg-bot">👋 Namaste! How can I help you today?</div>';
+}
+async function loadHistory() {
+    try {
+        const res = await fetch('/chatbot/history/');
+        const data = await res.json();
+        const list = document.getElementById('history-list');
+        list.innerHTML = '';
+        data.sessions.forEach(s => {
+            const wrapper = document.createElement('div');
+            wrapper.style.display = 'flex';
+            wrapper.style.alignItems = 'center';
+            wrapper.style.justifyContent = 'space-between';
+            const div = document.createElement('div');
+            div.className = 'chat-history-item';
+            div.style.flex = '1';
+            div.textContent = s.title;
+            div.onclick = () => loadSession(s.id);
+            const delBtn = document.createElement('span');
+            delBtn.textContent = '🗑';
+            delBtn.style.cursor = 'pointer';
+            delBtn.style.fontSize = '13px';
+            delBtn.style.padding = '0 5px';
+            delBtn.onclick = (e) => { e.stopPropagation(); deleteSession(s.id); };
+            wrapper.appendChild(div);
+            wrapper.appendChild(delBtn);
+            list.appendChild(wrapper);
+        });
+    } catch (e) { console.log('history load failed', e); }
+}
+async function deleteSession(sessionId) {
+    await fetch(`/chatbot/delete/${sessionId}/`, { method: 'POST' });
+    if (currentSessionId === sessionId) newChat();
+    loadHistory();
+}
+async function deleteAllChats() {
+    if (!confirm('Delete all chat history?')) return;
+    await fetch('/chatbot/delete-all/', { method: 'POST' });
+    newChat();
+    loadHistory();
+}
+async function loadSession(sessionId) {
+    currentSessionId = sessionId;
+    const res = await fetch(`/chatbot/session/${sessionId}/`);
+    const data = await res.json();
+    const msgBox = document.getElementById('chat-messages');
+    msgBox.innerHTML = '';
+    data.messages.forEach(m => {
+        const cls = m.role === 'user' ? 'chat-msg-you' : 'chat-msg-bot';
+        msgBox.innerHTML += `<div class="${cls}">${m.content}</div>`;
+    });
+    msgBox.scrollTop = msgBox.scrollHeight;
+}
+async function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const message = input.value.trim();
+    if (!message) return;
+    const msgBox = document.getElementById('chat-messages');
+    msgBox.innerHTML += `<div class="chat-msg-you">${message}</div>`;
+    input.value = '';
+    msgBox.scrollTop = msgBox.scrollHeight;
+    msgBox.innerHTML += `<div class="chat-msg-bot" id="typing">Typing...</div>`;
+    msgBox.scrollTop = msgBox.scrollHeight;
+    const response = await fetch('/chatbot/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ message: message, session_id: currentSessionId })
+    });
+    const data = await response.json();
+    document.getElementById('typing').remove();
+    msgBox.innerHTML += `<div class="chat-msg-bot">${data.reply}</div>`;
+    msgBox.scrollTop = msgBox.scrollHeight;
+    currentSessionId = data.session_id;
+    loadHistory();
+}
+</script>
+<!-- ===== Chatbot Widget End ===== -->
+
+<a id="whatsapp-icon" href="https://wa.me/919011197777" target="_blank" rel="noopener noreferrer">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<a id="call-icon" href="tel:+919011197777">
+    <i class="fa-solid fa-phone"></i>
+</a>
+
+{%include "footer.html"%}
+{% endblock %}

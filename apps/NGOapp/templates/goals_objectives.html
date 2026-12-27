@@ -1,0 +1,187 @@
+{% extends 'navbar.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+    .goals-content {
+        padding: 48px 0;
+    }
+
+    .goals-hero-copy {
+        min-width: 0;
+    }
+
+    .goals-hero-copy > div {
+        min-width: 0;
+    }
+
+    .goals-hero-copy > div > span {
+        max-width: 100% !important;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    @media (min-width: 992px) {
+        .goals-hero {
+            overflow: hidden;
+        }
+
+        .goals-hero-copy {
+            width: 46% !important;
+            margin-left: 0 !important;
+            padding: 0 2%;
+            text-align: center !important;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .goals-content {
+            padding: 32px 12px;
+        }
+
+        .goals-content > .container {
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .goals-content .col-lg-10 {
+            width: 100%;
+        }
+
+        .goals-content h1 {
+            font-size: 1.8rem !important;
+            line-height: 1.3;
+        }
+
+        .goals-content h2 {
+            font-size: 1.35rem;
+            line-height: 1.45;
+        }
+
+        .goals-content h4 {
+            font-size: 1rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .goals-content .objective-list {
+            padding-left: 1.35rem;
+            font-size: 1rem !important;
+            line-height: 1.65 !important;
+            text-align: left;
+        }
+
+        .goals-content .objective-list li {
+            margin-bottom: 0.65rem;
+        }
+    }
+</style>
+
+    <section class="banner goals-hero" style="margin-top:-21px; min-height: 300px;">
+
+        <div class="banner-box text-center text-md-start mb-4 mb-md-0">
+            <h1 class="fw-bold text-dark  m-0" style="font-size:x-large; padding-top: 10%;" data-en="Goals & Objectives" data-mr="ध्येय आणि उद्दिष्टे">Goals & Objectives</h1>
+            <div class="mt-3 text-white-50 small d-flex justify-content-center justify-content-md-start align-items-center"
+                style="padding-top: 10%;">
+
+                <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);"
+                    aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}" data-en="Home" data-mr="मुखपृष्ठ">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'about_snehasadan' %}" data-en="About Us" data-mr="आमच्या विषयी">About Us</a></li>
+                        <li class="breadcrumb-item text-light active" aria-current="page" data-en="Goals & Objectives" data-mr="ध्येय आणि उद्दिष्टे">Goals & Objectives
+                        </li>
+                    </ol>
+                </nav>
+
+            </div>
+        </div>
+
+
+        <div class="banner-box goals-hero-copy text-center">
+            <h1 class="fw-bold text-center text-white m-0" data-en="Lets Connect &amp;" data-mr="आमच्याशी जोडून जा आणि">Lets Connect &amp;</h1>
+            <h1 class="fw-bold text-center m-0" style="color: #e6005c; font-size: xx-large; text-align: center;" data-en="Build Together" data-mr="एकत्र उभारूया">Build
+                Together</h1>
+            <div class="mt-2 d-flex justify-content-center justify-content-md-center">
+                <span class="text-center text-md-center"
+                    style="color: #dee2e6; font-size: calc(12px + 0.2vw); max-width: 480px; display: block; line-height: 1.5;">
+                    <span data-en="Whether you are a Director or represent a government agency, corporate CSR team, development bank, or simply want to support rural &amp; Urban communities - we'd love to hear from you." data-mr="तुम्ही संचालक असाल, सरकारच्या संस्थेचे प्रतिनिधित्व करत असाल, कॉर्पोरेट CSR टीम असाल, विकास बँकेचे प्रतिनिधित्व करत असाल किंवा फक्त ग्रामीण आणि शहरी समुदायांना सहाय्य करण्याची इच्छा असाल तर - आम्हाला तुमचे मत ऐकायला आवडेल.">Whether you are a Director or represent a government agency, corporate CSR team, development bank,
+                    or
+                    simply want to support rural &amp; Urban communities -<br> we'd love to hear from you.</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+         <div class="main goals-content my-5" style="overflow: visible;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+
+                    <h1 class="text-center mb-5 fs-1" style="color:#0A3641;">
+                        <b data-en="Goals and Objectives" data-mr="ध्येय आणि उद्दिष्टे">Goals and Objectives</b>
+                    </h1>
+
+                    <!-- Goal -->
+                    <h1 class="slide-right" style="color:#D96C4A;">
+                        <b><center data-en="Goal:-" data-mr="ध्येय:-">Goal:-</center></b>
+                    </h1>
+
+                    <h2 class="slide-right delay1 text-center mb-4">
+                        <span data-en="Quality of Health and Education Society" data-mr="आरोग्य आणि शिक्षणाच्या गुणवत्तेचे समाज">"Quality of Health and Education Society"</span>
+                    </h2>
+
+                    <!-- Objectives Heading -->
+                    <h4 class="slide-right delay2 mb-3">
+                        <span data-en="The following are objectives considered by the Amar Prerna Foundation, Nashik:" data-mr="अमर प्रेरणा फाउंडेशन, नाशिकने विचारात घेतलेले खालील उद्दीष्टे आहेत:">The following are objectives considered by the Amar Prerna Foundation, Nashik:</span>
+                    </h4>
+
+                    <h1 class="slide-right delay3 objective-heading mb-4" style="color:#D96C4A;">
+                        <b><center data-en="Objectives:-" data-mr="उद्दिष्टे:-">Objectives:-</center></b>
+                    </h1>
+                    <!-- Objectives List -->
+                    <ul class="objective-list fs-5 text-dark" style="line-height:1.8;">
+                        <li data-en="To provide for cultural education and implementation." data-mr="सांस्कृतिक शिक्षण आणि त्याची अंमलबजावणी उपलब्ध करून देणे.">To provide for cultural education and implementation.</li>
+                        <li data-en="To raise awareness of science, arts, crafts, and their implementation." data-mr="विज्ञान, कला, हस्तकला आणि त्यांची अंमलबजावणी याबाबत जागरूकता वाढवणे.">To raise awareness of science, arts, crafts, and their implementation.</li>
+                        <li data-en="To provide Vasti School, Shelter, Tribal School, and English Medium education for rural children." data-mr="ग्रामीण मुलांसाठी वसती शाळा, निवारा, आदिवासी शाळा आणि इंग्रजी माध्यमाची शिक्षण सुविधा उपलब्ध करणे.">To provide Vasti School, Shelter, Tribal School, and English Medium education for rural
+                            children.</li>
+                        <li data-en="To provide quality education and spread awareness about education." data-mr="दर्जेदार शिक्षण उपलब्ध करून देणे आणि शिक्षणाबाबत जागरूकता पसरवणे.">To provide quality education and spread awareness about education.</li>
+                        <li data-en="To arrange workshops, seminars, training camps, and discussions in rural areas for youth, women, and children." data-mr="तरुण, महिला आणि मुलांसाठी ग्रामीण भागात कार्यशाळा, चर्चासत्रे, प्रशिक्षण शिबिरे आणि चर्चा आयोजित करणे.">To arrange workshops, seminars, training camps, and discussions in rural areas for youth,
+                            women, and children.</li>
+                        <li data-en="To provide various types of vocational training for children and women." data-mr="मुले आणि महिलांसाठी विविध प्रकारचे व्यावसायिक प्रशिक्षण उपलब्ध करणे.">To provide various types of vocational training for children and women.</li>
+                        <li data-en="To create educational opportunities for children living in slums." data-mr="झोपडपट्टीत राहणाऱ्या मुलांसाठी शैक्षणिक संधी निर्माण करणे.">To create educational opportunities for children living in slums.</li>
+                        <li data-en="To provide scholarship facilities for educated children, create Self-Help Groups, and promote self-employment." data-mr="शिक्षित मुलांसाठी शिष्यवृत्ती सुविधा उपलब्ध करणे, स्वयंसेवी गट तयार करणे आणि स्वयंरोजगार प्रोत्साहन देणे.">To provide scholarship facilities for educated children, create Self-Help Groups, and
+                            promote self-employment.</li>
+                        <li data-en="To study social changes and employment opportunities." data-mr="सामाजिक बदल आणि रोजगाराच्या संधींचे अभ्यास करणे.">To study social changes and employment opportunities.</li>
+                        <li data-en="To provide personality development programs by various resource persons and conduct cultural activities for women and children." data-mr="विविध स्रोत व्यक्तींच्या मदतीने व्यक्तिमत्त्व विकास कार्यक्रम आयोजित करणे आणि महिलांसाठी आणि मुलांसाठी सांस्कृतिक उपक्रम राबवणे.">To provide personality development programs by various resource persons and conduct cultural
+                            activities for women and children.</li>
+                        <li data-en="To arrange health camps." data-mr="आरोग्य शिबिरे आयोजित करणे.">To arrange health camps.</li>
+                        <li data-en="To provide help regarding Government Scheme facilities." data-mr="सरकारी योजना सुविधांबाबत मदत प्रदान करणे.">To provide help regarding Government Scheme facilities.</li>
+                        <li data-en="To provide health facilities and support for HIV/AIDS, Tuberculosis, and other major ailments." data-mr="HIV/AIDS, क्षयरोग आणि इतर प्रमुख आजारांबाबत आरोग्य सुविधा आणि सहाय्य देणे.">To provide health facilities and support for HIV/AIDS, Tuberculosis, and other major
+                            ailments.</li>
+                        <li data-en="To provide dispensaries and charity dispensaries in rural and urban areas." data-mr="ग्रामीण आणि शहरी भागात डिस्पेन्सरी आणि दानदात्यांच्या डिस्पेन्सरी सुविधा उपलब्ध करणे.">To provide dispensaries and charity dispensaries in rural and urban areas.</li>
+                        <li data-en="To provide computer education in rural and urban areas." data-mr="ग्रामीण आणि शहरी भागात संगणक शिक्षण उपलब्ध करणे.">To provide computer education in rural and urban areas.</li>
+                        <li data-en="To raise awareness about information technology." data-mr="माहिती तंत्रज्ञानाबाबत जागरूकता वाढवणे.">To raise awareness about information technology.</li>
+                        <li data-en="To provide Balwadi, Anganwadi, and Primary education in rural and urban areas." data-mr="ग्रामीण आणि शहरी भागात बालवाडी, अंगणवाडी आणि प्राथमिक शिक्षण सुविधा उपलब्ध करणे.">To provide Balwadi, Anganwadi, and Primary education in rural and urban areas.</li>
+                        <li data-en="To raise awareness about the environment and its protection." data-mr="पर्यावरण आणि त्याच्या संरक्षणाबाबत जागरूकता वाढवणे.">To raise awareness about the environment and its protection.</li>
+                        <li data-en="To organize tree plantation drives and raise awareness about global warming." data-mr="वृक्षारोपण मोहीम आयोजित करणे आणि जागतिक तापमानवाढीबाबत जागरूकता वाढवणे.">To organize tree plantation drives and raise awareness about global warming.</li>
+                        <li data-en="To study and conduct research on pollution." data-mr="प्रदूषणाचा अभ्यास आणि संशोधन करणे.">To study and conduct research on pollution.</li>
+                        <li data-en="To provide shelter facilities for women, senior citizens, and orphans in rural and urban areas." data-mr="महिलांसाठी, ज्येष्ठ नागरिकांसाठी आणि अनाथांसाठी ग्रामीण आणि शहरी भागात निवारा सुविधा उपलब्ध करणे.">To provide shelter facilities for women, senior citizens, and orphans in rural and urban
+                            areas.</li>
+                        <li data-en="To provide centers for study circles and guidelines." data-mr="अभ्यास वर्तुळ आणि मार्गदर्शन केंद्रे उपलब्ध करणे.">To provide centers for study circles and guidelines.</li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+   
+
+{%include "footer.html"%}  
+{% endblock %}

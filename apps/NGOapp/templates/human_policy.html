@@ -1,0 +1,669 @@
+{% extends 'navbar.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+    .hr-policy-content {
+        width: min(100%, 1240px);
+        margin: 3rem auto !important;
+        padding: 0 40px;
+    }
+
+    .hr-policy-content > .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .hr-policy-content .col-lg-10 {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .hr-policy-content p,
+    .hr-policy-content li,
+    .hr-policy-content h4 {
+        overflow-wrap: anywhere;
+        line-height: 1.7;
+    }
+
+    .hr-policy-content p {
+        margin-bottom: 1.5rem;
+        text-align: justify;
+    }
+
+    .hr-policy-content ul {
+        padding-left: 2rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .hr-policy-content li {
+        display: list-item;
+        margin-bottom: 0.65rem;
+        padding-left: 0.25rem;
+    }
+
+    .hr-policy-content h2 {
+        margin-top: 2rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid rgba(217, 108, 74, 0.35);
+    }
+
+    .hr-policy-content pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin-bottom: 0.75rem;
+    }
+
+    @media (max-width: 576px) {
+        .hr-policy-content {
+            width: 100%;
+            margin: 2rem auto !important;
+            padding: 0 20px;
+        }
+
+        .hr-policy-content h2 {
+            font-size: 1.35rem !important;
+            line-height: 1.4;
+        }
+
+        .hr-policy-content h4 {
+            font-size: 1rem !important;
+        }
+
+        .hr-policy-content p,
+        .hr-policy-content li,
+        .hr-policy-content pre {
+            font-size: 1rem !important;
+            line-height: 1.65;
+        }
+
+        .hr-policy-content ul {
+            padding-left: 1.5rem;
+        }
+
+        .hr-policy-content p {
+            text-align: left;
+        }
+    }
+</style>
+
+
+<section class="banner" style="margin-top:-21px; height: 300px;">
+
+    <div class="banner-box text-center text-md-start mb-4 mb-md-0">
+        <h1 class="fw-bold text-dark  m-0" style="font-size:x-large; padding-top: 10%;" data-en="Human Resource Policy" data-mr="मानवी संसाधन धोरण">Human Resource Policy</h1>
+        <div class="mt-3 text-white-50 small d-flex justify-content-center justify-content-md-start align-items-center"
+            style="padding-top: 10%;">
+
+            <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);"
+                aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}" data-en="Home" data-mr="मुखपृष्ठ">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'about_snehasadan' %}" data-en="About Us" data-mr="आमच्या विषयी">About Us</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'human_policy' %}" data-en="Policies & Guidelines" data-mr="धोरणे आणि मार्गदर्शक तत्वे">Policies & Guidelines</a></li>
+                    <li class="breadcrumb-item text-light active" aria-current="page" data-en="Human Resource Policy" data-mr="मानवी संसाधन धोरण">Human Resource Policy
+                    </li>
+                </ol>
+            </nav>
+
+        </div>
+    </div>
+
+
+    <div class="banner-box text-center text-md-end" style="margin-left: 30%;">
+        <h1 class="fw-bold text-center text-white m-0" data-en="Lets Connect &amp;" data-mr="आमच्याशी जोडून जा आणि">Lets Connect &amp;</h1>
+        <h1 class="fw-bold text-center m-0" style="color: #e6005c; font-size: xx-large; text-align: center;" data-en="Build Together" data-mr="एकत्र उभारूया">Build
+            Together</h1>
+        <div class="mt-2 d-flex justify-content-center justify-content-md-center">
+            <span class="text-center text-md-center"
+                style="color: #dee2e6; font-size: calc(12px + 0.2vw); max-width: 480px; display: block; line-height: 1.5;">
+                <span data-en="Whether you are a Director or represent a government agency, corporate CSR team, development bank, or simply want to support rural &amp; Urban communities - we'd love to hear from you." data-mr="तुम्ही संचालक असाल, सरकारच्या संस्थेचे प्रतिनिधित्व करत असाल, कॉर्पोरेट CSR टीम असाल, विकास बँकेचे प्रतिनिधित्व करत असाल किंवा फक्त ग्रामीण आणि शहरी समुदायांना सहाय्य करण्याची इच्छा असाल तर - आम्हाला तुमचे मत ऐकायला आवडेल.">Whether you are a Director or represent a government agency, corporate CSR team, development bank,
+                or
+                simply want to support rural &amp; Urban communities -<br> we'd love to hear from you.</span>
+            </span>
+        </div>
+    </div>
+</section>
+
+<div class="main hr-policy-content my-5" style="height: auto;">
+    <div class="row justify-content-evenly">
+        <div class="col-lg-10">
+            <h2 class="text-center mb-5 fs-1" style="color:#B95234;" data-en="Human Resource Policy" data-mr="मानवी संसाधन धोरण">Human Resource Policy</h2>
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#003b8f" data-en="INTRODUCTION" data-mr="परिचय">INTRODUCTION</h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                
+                data-en="Human resource policies are systems of codified decisions established by an organization to support administrative functions, performance management, employee relations, and resource planning. These policies help an organization demonstrate its commitment to diversity, ethics, training, and good corporate governance while also shaping the desired organizational culture."
+                data-mr="मानवी संसाधन धोरणे म्हणजे संस्थेद्वारे निश्चित केलेल्या निर्णयांच्या प्रणाली आहेत, ज्या प्रशासकीय कार्ये, कामगिरी व्यवस्थापन, कर्मचारी संबंध आणि संसाधन नियोजन यांना आधार देतात. या धोरणांमुळे संस्था विविधता, नीतिमत्ता, प्रशिक्षण आणि सुयोग्य कॉर्पोरेट प्रशासनाबाबत आपली जबाबदारी दर्शवू शकते आणि इच्छित संस्थात्मक संस्कृतीला आकार देत असते.">
+                <b><u>मानवी संसाधन धोरणे</u></b> म्हणजे संस्थेद्वारे ठरविलेल्या नियमांच्या आणि निश्चित निर्णयांच्या प्रणाली आहेत, ज्यांमुळे प्रशासकीय कार्ये, कामगिरी व्यवस्थापन, कर्मचारी संबंध आणि संसाधन नियोजन सुसंगतपणे करता येते. या धोरणांमुळे संस्था विविधता, नीतिमत्ता, प्रशिक्षण आणि कॉर्पोरेट प्रशासनाबाबत आपली जबाबदारी प्रभावीपणे दाखवू शकते. तसेच संस्थेच्या इच्छित संस्कृतीला बळ मिळते.
+            </p>
+
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A"><u data-en="1 TITLE" data-mr="1 शीर्षक">1 TITLE</u></h2>
+            <h4 class="text- mb-5 fs-4" data-en="This policy will be named as “HUMAN RESOURCE POLICIES OF Amar Prerna Foundation, NASHIK”." data-mr="हे धोरण “अमर प्रेरणा फाउंडेशन, नाशिकचे मानवी संसाधन धोरण” असे नाव देण्यात येईल.">हे धोरण “अमर प्रेरणा फाउंडेशन, नाशिकचे मानवी संसाधन धोरण” असे नाव देण्यात येईल.
+            </h4>
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A"><u data-en="2 SHORT FORM" data-mr="2 संक्षिप्त रूप">2 SHORT FORM</u></h2>
+            <p class="text-start  text-primary-emphasis"
+                style=" font-size: 18px;">
+            <pre style="font-size: 20px; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;" data-en="Sanstha means Amar Prerna Foundation" data-mr="संस्था म्हणजे अमर प्रेरणा फाउंडेशन">संस्था म्हणजे <b>अमर प्रेरणा फाउंडेशन</b></pre>
+            <pre style="font-size: 20px; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;" data-en="Secretary means secretary of Amar Prerna Foundation" data-mr="सचिव म्हणजे अमर प्रेरणा फाउंडेशनचे सचिव">सचिव म्हणजे <b>अमर प्रेरणा फाउंडेशनचे सचिव</b></pre>
+            <pre style="font-size: 20px; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;" data-en="President means Amar Prerna Foundation" data-mr="अध्यक्ष म्हणजे अमर प्रेरणा फाउंडेशन">अध्यक्ष म्हणजे <b>अमर प्रेरणा फाउंडेशन</b></pre>
+            <pre style="font-size: 20px; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;" data-en="HR Unit means either secretary or President" data-mr="HR युनिट म्हणजे सचिव किंवा अध्यक्ष">HR युनिट म्हणजे <b>सचिव किंवा अध्यक्ष</b></pre>
+            </p>
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A"><u data-en="3 APPLYING THE POLICY" data-mr="3 धोरण लागू करणे">3 APPLYING THE POLICY</u></h2>
+            <h4 class="text- mb-5 fs-4" data-en="The policy applies to the following categories of employment." data-mr="हे धोरण खालील रोजगार प्रकारांवर लागू होईल.">The policy applies to the following categories of employment.</h4>
+            <ul class="text-start fs-5 text-primary-emphasis"
+                >
+                <li data-en="Permanent (includes full-time or part-time)." data-mr="कायम (पूर्णवेळ किंवा अर्धवेळ समाविष्ट)."> Permanent (includes full-time or part-time).</li>
+                <li data-en="Temporary (includes full-time or part-time)." data-mr="तात्पुरते (पूर्णवेळ किंवा अर्धवेळ समाविष्ट)."> Temporary (includes full-time or part-time).</li>
+                <li data-en="Apprenticeships and traineeships." data-mr="शिकवणी आणि प्रशिक्षणकालीन पदे."> Apprenticeships and traineeships.</li>
+                <li data-en="Contractual appointments in different project and sanstha including visiting medical officers." data-mr="विभिन्न प्रकल्पात आणि संस्थेत करारानुसार नेमणुका, ज्यामध्ये भेट देणारे वैद्यकीय अधिकारी समाविष्ट आहेत."> Contractual appointments in different project and sanstha including visiting medical officers.
+                </li>
+            </ul>
+
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A"><u data-en="4 Recruitment and Selection" data-mr="4 भरती आणि निवड">4 Recruitment and Selection</u></h2>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+                
+                data-en="Formation of recruitment board: The HR unit will form an interview board to conduct the interview. The board members may include staff members, outside resource persons, trustees, and project-related members as required."
+                data-mr="भरती बोर्डाची निर्मिती: मुलाखत घेण्यासाठी HR युनिटकडून एक मुलाखत बोर्ड बनविले जाईल. या बोर्डात कर्मचारी सदस्य, बाह्य संसाधन व्यक्ती, विश्वस्त आणि प्रकल्पाच्या गरजेनुसार संबंधित सदस्य असू शकतात.">
+                <b>भरती बोर्डाची निर्मिती<br>
+                    HR युनिट मुलाखत घेण्यासाठी एक मुलाखत बोर्ड गठीत करेल. या बोर्डात खालील सदस्य असू शकतात.</b>
+            <ul class="text-start fs-5 text-primary-emphasis"
+                >
+                <li data-en="Staff members" data-mr="कर्मचारी सदस्य">Staff members</li>
+                <li data-en="Resource person from outside" data-mr="बाहेरील संसाधन व्यक्ती"> Resource person from outside</li>
+                <li data-en="Resource person from outside" data-mr="बाहेरील संसाधन व्यक्ती"> Resource person from outside</li>
+                <li data-en="Board may be constituted according to requirement of project" data-mr="प्रकल्पाच्या आवश्यकतेनुसार बोर्ड गठीत केले जाऊ शकेल">Board may be constituted according to requirement of project</li>
+                <li data-en="Member from trustee" data-mr="विश्वस्तांच्या सदस्यांमध्ये"> Member from trustee</li>
+            </ul>
+            <p class="text-start fs-5 text-primary-emphasis"
+                
+                data-en="The HR unit is authorized to form the interview board according to the situation, and the President or Secretary is responsible for the complete process. For projects funded by other agencies, recruitment will follow the project guidelines."
+                data-mr="मुलाखतीच्या परिस्थितीनुसार HR युनिटला बोर्ड गठीत करण्याचे अधिकार आहेत आणि संपूर्ण प्रक्रियेची जबाबदारी अध्यक्ष किंवा सचिवांकडे असते. इतर संस्थांद्वारे वित्तपुरवठा झालेल्या प्रकल्पांसाठी भरती प्रकल्पाच्या मार्गदर्शक तत्त्वांनुसार केली जाईल.">
+                HR युनिटला मुलाखतीच्या परिस्थितीनुसार बोर्ड गठीत करण्याचे अधिकार आहेत. अध्यक्ष/सचिव हे संपूर्ण प्रक्रियेचे जबाबदार असतील. इतर संस्थांमार्फत वित्तपुरवठा झालेल्या प्रकल्पांसाठी भरती प्रकल्पाच्या मार्गदर्शक तत्त्वांनुसार केली जाईल.
+            </p>
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A" data-en="PUBLICITY OF RECRUITMENT" data-mr="भरतीची प्रसिद्धी">PUBLICITY OF RECRUITMENT</h2>
+            <ul class="text-start fs-5 text-primary-emphasis"
+               >
+                <li data-en="Details of recruitment will be published in local news paper" data-mr="भरतीची माहिती स्थानिक वृत्तपत्रात प्रकाशित केली जाईल">Details of recruitment will be published in local news paper</li>
+                <li data-en="Details will circulate to other known NGOs or organization where qualified and experienced staff is likely there." data-mr="तार्किक आणि अनुभव असलेल्या कर्मचारी असणाऱ्या इतर ज्ञात स्वयंसेवी संस्था किंवा संस्थांकडे माहिती पाठविली जाईल."> Details will circulate to other known NGOs or organization where qualified and experienced
+                    staff is likely there.</li>
+                <li data-en="Details will be put on notice board of NGO." data-mr="माहिती स्वयंसेवी संस्थेच्या नोटीस बोर्डवर लावली जाईल."> Details will be put on notice board of NGO.OR</li>
+            </ul>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="In certain situations, qualified and experienced candidates may be called directly for an interview."
+                data-mr="काही परिस्थितीत, पात्र आणि अनुभवी उमेदवारांना थेट मुलाखतीसाठी बोलावले जाऊ शकते.">
+                काही परिस्थितीत, पात्र आणि अनुभवी उमेदवारांना थेट मुलाखतीसाठी बोलावले जाऊ शकते.
+            </p>
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A" data-en="CONDUCTING INTERVIEW" data-mr="मुलाखत आयोजित करणे">CONDUCTING INTERVIEW:</h2>
+            <ul class="text-start fs-5 text-primary-emphasis"
+                >
+                <li data-en="The scrutiny of original testimonials of candidates to be carried out." data-mr="उम्मेदवारांची मूळ शैक्षणिक प्रमाणपत्रे तपासली जावीत."> The scrutiny of original testimonials of candidates to be carried out.</li>
+                <li data-en="Candidates' registration sheet to be signed by each applicant." data-mr="प्रत्येक उमेदवाराने नोंदणी पत्रावर स्वाक्षरी करावी."> Candidates' registration sheet to be signed by each applicant.</li>
+                <li data-en="The interview process may include all or any of following met Concern project incharge." data-mr="मुलाखतीत प्रकल्प प्रमुखांकडून खालीलपैकी काही किंवा सर्व पद्धतींचा समावेश केला जाऊ शकेल."> The interview process may include all or any of following met Concern project incharge.
+                </li>
+                <li data-en="Written test" data-mr="लिखित चाचणी"> Written test</li>
+                <li data-en="Computer test" data-mr="संगणक चाचणी"> Computer test</li>
+                <li data-en="Group discussion" data-mr="गट चर्चा"> Group discussion</li>
+                <li data-en="Viva-voce interview" data-mr="मौखिक मुलाखत"> Viva-voce interview</li>
+            </ul>
+            <p class="text-start fs-5 text-primary-emphasis"
+                
+                data-en="A final selection sheet will be prepared, including the interview board’s recommendation after the interview process is completed."
+                data-mr="मुलाखतीचा प्रक्रिया पूर्ण झाल्यानंतर मुलाखत बोर्डाच्या शिफारसीसह अंतिम निवड पत्रक तयार केले जाईल.">
+                <b>अंतिम निवड पत्रक तयार केले जाईल, ज्यामध्ये मुलाखत बोर्डाची शिफारस समाविष्ट असेल.</b>
+            </p>
+           <ul class="text-start fs-5 text-primary-emphasis">
+    
+    <li data-en="One interview report containing the recommendation of the board signed by each board member to be forwarded to President/secretary for further course of action."
+        data-mr="पुढील कारवाईसाठी प्रत्येक मंडळाच्या सदस्याने स्वाक्षरी केलेला आणि मंडळाची शिफारस असलेला एक मुलाखत अहवाल अध्यक्ष/सचिवांकडे पाठवला जावा.">
+        One interview report containing the recommendation of the board signed by each board member to be forwarded to President/secretary for further course of action.
+    </li>
+
+    <li data-en="The report should clearly mention the name of selected candidate and may add a list 1-2/3 candidates to be kept in the panel or waiting list."
+        data-mr="अहवालात निवडलेल्या उमेदवाराचे नाव स्पष्टपणे नमूद केले असावे आणि पॅनेल किंवा प्रतीक्षा यादीत (Waiting List) ठेवण्यासाठी १-२/३ उमेदवारांची यादी जोडली जाऊ शकते.">
+        The report should clearly mention the name of selected candidate and may add a list 1-2/3 candidates to be kept in the panel or waiting list.
+    </li>
+
+    <li data-en="All the interview documents of the selected candidate should also be attached with the report for future reference."
+        data-mr="निवडलेल्या उमेदवाराची मुलाखतीची सर्व कागदपत्रे भविष्यातील संदर्भासाठी अहवालासोबत जोडली जावीत.">
+        All the interview documents of the selected candidate should also be attached with the report for future reference.
+    </li>
+
+    <li>
+        <span data-en="The selection will be done following the entire selection procedure described above."
+              data-mr="निवड प्रक्रिया वर वर्णन केलेल्या संपूर्ण निवड पद्धतीचे अनुसरण करून केली जाईल.">
+            The selection will be done following the entire selection procedure described above.
+        </span><br><br>
+        <b data-en="In exceptional situation HR unit keep right to appoint any eligible and experienced person without following all procedure."
+           data-mr="अपवादात्मक परिस्थितीत सर्व प्रक्रियेचे पालन न करता कोणत्याही पात्र आणि अनुभवी व्यक्तीची नियुक्ती करण्याचा अधिकार एचआर (HR) युनिट राखून ठेवते.">
+            In exceptional situation HR unit keep right to appoint any eligible and experienced person without following all procedure.
+        </b>
+    </li>
+</ul>
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"><u data-en="5 ISSUE OF APPOINTMENT LETTER" data-mr="5 नेमणुकीचा पत्र जारी करणे">5 ISSUE OF APPOINTMENT LETTER:</u></h2>
+            <p class="text-start fs-5 text-primary-emphasis">
+
+            <h4 data-en="Now based on the recommendation report, the HR unit will issue the appointment letter. Upon acceptance of the offer, the HR unit will proceed to issue the appointment letter in the form of:" data-mr="शिफारस अहवालाच्या आधारे HR युनिट नियुक्तीचा पत्र जारी करेल. ऑफरची स्वीकार्यता आल्यानंतर HR युनिट नियुक्ती पत्र पुढे जारी करेल, जे खालील स्वरूपात असेल:">Now based on the recommendation report, the HR unit will issue the letter for appointment.
+                Upon acceptance
+                of the said offer letter, the HR unit will proceed to issue the appointment letter in the
+                form of</h4>
+            <ul class="text-start fs-5 text-primary-emphasis"></ul>
+                <li data-en="Assignment letter with job and responsibilities letter." data-mr="नोकरी आणि जबाबदाऱ्या असलेले नियुक्ती पत्र.">Assignment letter with job and responsibilities letter.<br>
+                <li data-en="Agreement for employment (Contract)" data-mr="रोजगार करार (कॉन्ट्रॅक्ट)">Agreement for employment (Contract)</li>
+            </ul>
+            </p>
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A" data-en="JOINING AND ORIENTATION OF NEW STAFF" data-mr="नवीन कर्मचाऱ्यांची रुजू आणि परिचयात्मक कार्यशाळा">JOINING AND ORIENTATION OF NEW STAFF:</h2>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="The selected candidate will join the service on the agreed date and will officially inform the office of their joining."
+                data-mr="निवडलेला उमेदवार निश्चित केलेल्या तारखेला सेवेत रुजू होईल आणि रुजु झाल्याची माहिती कार्यालयाला अधिकृतपणे देईल.">
+                निवडलेला उमेदवार निश्चित केलेल्या तारखेला सेवेत रुजू होईल आणि रुजू झाल्याची माहिती कार्यालयाला अधिकृतपणे देईल.
+            </p>
+            <ul class="text-start fs-5 text-primary-emphasis"></ul>
+                <li data-en="A written 'joining letter' to the office" data-mr="कार्यालयात लेखी ‘रुजू पत्र’ सादर करणे">A written 'joining letter' to the office</li>
+                <li data-en="This will have to be accepted by the HR unit." data-mr="याची मान्यताच मानवी संसाधन विभागाने द्यावी." >This will have to be accepted by the HR unit.</li>
+                <li data-en="Individual file will be created with all the relevant documents of the new appoint" data-mr="नवीन नियुक्तीच्या सर्व संबंधित कागदपत्रांसह वैयक्तिक फाइल तयार केली जाईल">Individual file will be created with all the relevant documents of the new appoint</li>
+                <li data-en="A personal record form will be prepared immediately" data-mr="त्वरित वैयक्तिक रेकॉर्ड फॉर्म तयार केला जाईल">A personal record form will be prepared immediately</li>
+                <li data-en="Staff identity card will be issued by the Sanstha." data-mr="संस्थेद्वारे कर्मचारी ओळखपत्र देण्यात येईल.">Staff identity card will be issued by the Sanstha.</li>
+                <li data-en="The new staff member will undergo an orientation program after joining the service." data-mr="नवीन कर्मचारी सेवेत रुजू झाल्यानंतर परिचयात्मक कार्यक्रमात भाग घेईल.">The new staff member will undergo an orientation program after joining the service.</li>
+            </ul>
+
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A" C><u data-en="6 PERFORMANCE REVIEW" data-mr="6 कामगिरी पुनरावलोकन">6 PERFORMANCE REVIEW-</u></h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="For all categories of staff, annual performance reviews are conducted and behavior and other criteria are fixed by the HR unit from time to time. Based on the review report, continuation, salary increment, promotion to the next level, or renewal of a contract in the same or higher grade is decided by the HR unit. The HR unit has the authority to continue or discontinue the staff, and such decisions cannot be challenged in court or by the funding agency."
+                data-mr="सर्व श्रेणीतील कर्मचाऱ्यांसाठी वार्षिक कामगिरी पुनरावलोकन केले जाते आणि वर्तन तसेच इतर निकष HR युनिटद्वारे वेळोवेळी निश्चित केले जातात. पुनरावलोकन अहवालाच्या आधारे, कामावर कायम ठेवणे, पगारवाढ, पुढील स्तरावर बढती किंवा समान किंवा उच्च श्रेणीत नव्याने करार देणे हे HR युनिटने ठरवले जाते. HR युनिटला कर्मचाऱ्यांना कायम ठेवण्याची किंवा बंद करण्याची पूर्ण अधिकारिता असते आणि अशा निर्णयांविरुद्ध न्यायालयात किंवा वित्तपुरवठा करणाऱ्या संस्थेमध्ये आव्हान देणे शक्य नाही.">
+                सर्व श्रेणीतील कर्मचाऱ्यांसाठी वार्षिक कामगिरी पुनरावलोकन केले जाते आणि वर्तन तसेच इतर निकष HR युनिटद्वारे वेळोवेळी निश्चित केले जातात. पुनरावलोकन अहवालाच्या आधारे, कामावर कायम ठेवणे, पगारवाढ, पुढील स्तरावर बढती किंवा समान किंवा उच्च श्रेणीत नव्याने करार देणे हे HR युनिटने ठरवले जाते. HR युनिटला कर्मचाऱ्यांना कायम ठेवण्याची किंवा बंद करण्याची पूर्ण अधिकारिता असते आणि अशा निर्णयांविरुद्ध न्यायालयात किंवा वित्तपुरवठा करणाऱ्या संस्थेमध्ये आव्हान देणे शक्य नाही.
+            </p>
+
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A" C><u data-en="7 OFFICE TIMING AND DAYS" data-mr="7 कार्यालय वेळ आणि दिवस">7 OFFICE TIMING AND DAYS-2</u></h2>
+            <p class="text-start fs-5 text-primary-emphasis">
+            <h4 class="text- mb-5 fs-4" style="color:black;" data-en="Monday to Saturday" data-mr="सोमवार ते शनिवार">Monday to Saturday</h4>
+            <p class="text-start fs-5 text-primary-emphasis"
+    data-en="Office timing will be from 10:00 AM to 1:30 PM and from 2:00 PM to 6:00 PM, with Sunday as a holiday. Lunch break will be from 1:30 PM to 2:00 PM. Office timings may be changed by the HR unit according to the season."
+    data-mr="कार्यालयाची वेळ सकाळी 10:00 ते दुपारी 1:30 आणि दुपारी 2:00 ते संध्याकाळी 6:00 अशी असेल, रविवारी सुट्टी असेल. भोजनाची वेळ दुपारी 1:30 ते 2:00 असेल. ऋतूनुसार HR युनिट कार्यालयाच्या वेळेत बदल करू शकते.">
+    Office timing will be from 10:00 AM to 1:30 PM and from 2:00 PM to 6:00 PM, with Sunday as a holiday. Lunch break will be from 1:30 PM to 2:00 PM. Office timings may be changed by the HR unit according to the season."
+</p>
+
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"><u data-en="8 HOLIDAYS" data-mr="8 सुट्टी">8 HOLIDAYS</u></h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="All public holidays declared by the Government of Maharashtra will be given to office staff. However, Muslim, Parsi, Jain, Christian, and Buddhist holidays will be given to staff belonging to those religions, while other staff will work on those days. Compensatory leave will be provided to them later."
+                data-mr="महाराष्ट्र सरकारने जाहीर केलेल्या सर्व सार्वजनिक सुट्ट्या कार्यालयातील कर्मचाऱ्यांना दिल्या जातील. परंतु मुस्लिम, पारशी, जैन, ख्रिश्चन आणि बौद्ध धर्मीय कर्मचाऱ्यांना त्यांच्या धर्माशी संबंधित सुट्ट्या देण्यात येतील, तर इतर कर्मचारी त्या दिवशी कार्य करतील. त्यांना नंतर भरपाईची रजा दिली जाईल.">
+                महाराष्ट्र सरकारने जाहीर केलेल्या सर्व सार्वजनिक सुट्ट्या कार्यालयातील कर्मचाऱ्यांना दिल्या जातील. परंतु मुस्लिम, पारशी, जैन, ख्रिश्चन आणि बौद्ध धर्मीय कर्मचाऱ्यांना त्यांच्या धर्माशी संबंधित सुट्ट्या देण्यात येतील, तर इतर कर्मचारी त्या दिवशी कार्य करतील. त्यांना नंतर भरपाईची रजा दिली जाईल.
+            </p>
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"><u data-en="9 MOVEMENT REGISTER" data-mr="9 हालचाल नोंदवही">9 MOVEMENT REGISTER</u></h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="All field staff must regularly fill the movement register before going on a tour."
+                data-mr="सर्व क्षेत्रीय कर्मचारी दौऱ्यावर जाण्यापूर्वी नियमितपणे हालचाल नोंदवही भरतील.">
+                सर्व क्षेत्रीय कर्मचारी दौऱ्यावर जाण्यापूर्वी नियमितपणे हालचाल नोंदवही भरतील.
+            </p>
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"><u data-en="10 MUSTER" data-mr="10 मुस्ता">10 MUSTER</u></h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="All staff must sign the muster when they arrive at the office in the morning or follow any other system introduced by the Sanstha."
+                data-mr="सर्व कर्मचारी सकाळी कार्यालयात येताच मुस्ता स्वाक्षरी करतील किंवा संस्थेद्वारे लागू केलेल्या इतर पद्धतींचे पालन करतील.">
+                सर्व कर्मचारी सकाळी कार्यालयात येताच मुस्ता स्वाक्षरी करतील किंवा संस्थेद्वारे लागू केलेल्या इतर पद्धतींचे पालन करतील.
+            </p>
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"><u data-en="11 LEAVE" data-mr="11 रजा">11 LEAVE:</u></h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="Leave cannot be claimed as a matter of right, and the Sanstha management has full discretion in this matter. The following types of leave are currently available."
+                data-mr="रजा हक्काने मिळू शकत नाही आणि संस्थेचे व्यवस्थापन या बाबतीत पूर्ण स्वायत्तता ठेवते. सध्या खालील प्रकारच्या रजा उपलब्ध आहेत.">
+                Leave cannot be claimed as a matter of right and sanstha management has absolute discretion
+                in this matter.
+                Currently the following types of leave are available.
+            </p>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="(a) Casual leave should not exceed two consecutive days. At present, all categories of staff are entitled to 12 casual leaves in a year. Unused casual leave from one year cannot be carried forward to the next year and cannot be encashed. (b) Sick leave: staff must inform the Sanstha when they fall ill and need sick leave, mentioning the illness and number of days required."
+                data-mr="(अ) आकस्मिक रजा सलग दोन दिवसांपेक्षा जास्त असू शकत नाही. सध्या सर्व श्रेणीतील कर्मचाऱ्यांना वर्षभरात 12 आकस्मिक रजा उपलब्ध असतात. एका वर्षातील वापर न झालेली आकस्मिक रजा पुढील वर्षात पुढे ढकलता येत नाही आणि ती रोखीत केली जात नाही. (ब) आजारपणाची रजा: कर्मचारी आजारी पडल्यास किंवा आजारपणाची रजा हवी असल्यास त्यांनी संस्थेला कळविले पाहिजे आणि आजार तसेच मागितलेल्या दिवसांची माहिती द्यावी.">
+                (अ) आकस्मिक रजा सलग दोन दिवसांपेक्षा जास्त असू शकत नाही. सध्या सर्व श्रेणीतील कर्मचाऱ्यांना वर्षभरात 12 आकस्मिक रजा उपलब्ध असतात. एका वर्षातील वापर न झालेली आकस्मिक रजा पुढील वर्षात पुढे ढकलता येत नाही आणि ती रोखीत केली जात नाही. (ब) आजारपणाची रजा: कर्मचारी आजारी पडल्यास किंवा आजारपणाची रजा हवी असल्यास त्यांनी संस्थेला कळविले पाहिजे आणि आजार तसेच मागितलेल्या दिवसांची माहिती द्यावी.
+            </p>
+
+
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="Applications for sick leave should be submitted on the day of resuming duty along with medical certificates of illness and fitness. A maximum of seven sick leaves is allowed per year for all categories of staff and these are not encashable. Earned leave requires prior approval and is available only to permanent staff, up to a maximum of 15 days per year and accumulated up to 240 days, and can be encashed at the end of service. Contract or temporary staff are not eligible for earned leave. Compensatory leave is allowed to all staff for work on holidays and weekly off days, subject to prior written permission from the immediate higher authority and submission of the approved application to the leave section. Staff undergoing training on institute holidays and weekly off days are not entitled to compensatory leave. Regular employees must consume such leave within the calendar year, while contract employees must consume it within the contract period."
+                data-mr="आजारपणाच्या रजेचे अर्ज कामावर परत येण्याच्या दिवशी आरोग्य आणि आजाराची वैद्यकीय प्रमाणपत्रे सोबत सादर करावे. सर्व श्रेणीतील कर्मचाऱ्यांना वर्षात सात आजारपणाच्या रजा मिळू शकतात आणि त्यांची रोखीत केली जात नाही. कमावलेली रजा मिळविण्यासाठी आधीपासून परवानगी घ्यावी लागते आणि ती केवळ कायमस्वरूपी कर्मचाऱ्यांना उपलब्ध असते, वर्षात जास्तीत जास्त 15 दिवस आणि 240 दिवसांपर्यंत जमा होऊ शकते; सेवा समाप्तीनंतर ती रोखीत करता येते. करारित किंवा तात्पुरत्या कर्मचाऱ्यांना कमावलेली रजा मिळत नाही. सुट्ट्या व आठवड्याच्या सुट्ट्यांवर काम केल्यास भरपाईची रजा सर्व कर्मचाऱ्यांना मिळते, परंतु तत्कालीन वरिष्ठ अधिकाऱ्याची लेखी परवानगी घेणे आवश्यक आहे आणि मान्य केलेला अर्ज रजा विभागाकडे सादर करावा. संस्थेच्या सुट्ट्या किंवा आठवड्याच्या सुट्ट्यांवर प्रशिक्षण घेत असलेल्या कर्मचारीांना भरपाईची रजा मिळत नाही. नियमित कर्मचाऱ्यांनी ही रजा कॅलेंडर वर्षातच घ्यावी, तर करारित कर्मचाऱ्यांनी कराराच्या कालावधीतच घ्यावी.">
+                आजारपणाच्या रजेचे अर्ज कामावर परत येण्याच्या दिवशी वैद्यकीय प्रमाणपत्रे सोबत सादर करावेत. वर्षात सर्व श्रेणीतील कर्मचाऱ्यांना सात आजारपणाच्या रजा मिळू शकतात आणि त्यांची रोखीत केली जात नाही. कमावलेली रजा मिळविण्यासाठी आधीपासून परवानगी घ्यावी लागते आणि ती केवळ कायमस्वरूपी कर्मचाऱ्यांना उपलब्ध असते. वर्षात 15 दिवस, एकूण 240 दिवसांपर्यंत जमा होऊ शकते आणि सेवापर्यंत रोखीत करता येते. करारित किंवा तात्पुरत्या कर्मचाऱ्यांना कमावलेली रजा मिळत नाही. सुट्ट्या आणि आठवड्याच्या सुट्ट्यांवर काम केल्यास भरपाईची रजा सर्व कर्मचाऱ्यांना मिळते, परंतु वरिष्ठ अधिकाऱ्याची लेखी परवानगी घेणे आवश्यक आहे. प्रशिक्षण घेत असलेल्या कर्मचाऱ्यांना भरपाईची रजा मिळत नाही. नियमित कर्मचाऱ्यांनी ही रजा कॅलेंडर वर्षात, तर करारित कर्मचाऱ्यांनी कराराच्या कालावधीत घ्यावी.
+            </p>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="If staff arrive late to the office by half an hour three times, one casual leave will be counted."
+                data-mr="जर कर्मचारी कार्यालयात अर्धा तास उशीरा तीन वेळा आले तर एक आकस्मिक रजा गणली जाईल.">
+                <b>उशीरा येणे</b> जर कर्मचारी कार्यालयात अर्धा तास उशीरा तीन वेळा आले तर एक आकस्मिक रजा गणली जाईल.
+            </p>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="Employees are expected to be punctual at work. If an employee anticipates arriving late by up to 30 minutes, they must inform their reporting officer. Three such occasions in a month will count as one day of leave or one day without pay if leave is unavailable."
+                data-mr="कर्मचाऱ्यांनी कामाच्या ठिकाणी वेळेवर हजर राहणे अपेक्षित आहे. जर कर्मचारी सामान्य कार्याच्या वेळेच्या 30 मिनिटांच्या आत उशीरा येणार असेल तर त्यांनी आपल्या रिपोर्टिंग अधिकाऱ्याला कळविले पाहिजे. एका महिन्यात अशा तीन प्रसंगांमुळे एक दिवसाची रजा किंवा रजा उपलब्ध नसल्यास एका दिवसाची पगारशिवाय रजा गणली जाईल.">
+                अ. कर्मचाऱ्यांनी कामाच्या ठिकाणी वेळेवर हजर राहणे अपेक्षित आहे.<br>
+                ब. जर कर्मचारी सामान्य कार्याच्या वेळेच्या 30 मिनिटांच्या आत उशीरा येणार असेल तर त्यांनी आपल्या रिपोर्टिंग अधिकाऱ्याला कळविले पाहिजे.<br>
+                क. एका महिन्यात अशा तीन प्रसंगांमुळे एक दिवसाची रजा किंवा रजा उपलब्ध नसल्यास एका दिवसाची पगारशिवाय रजा गणली जाईल.
+            </p>
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"><u data-en="12 OFFICE LOAN OR SALARY ADVANCE" data-mr="12 कार्यालय कर्ज किंवा पगार अगोदर">12 OFFICE LOAN OR SALARY ADVANCE</u></h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="To meet emergency requirements, staff may be allowed to take an office loan or salary advance. It will be recovered from future salary either as a lump sum or in installments, depending on the sanctioning authority’s decision."
+                data-mr="आवश्यक आपत्कालीन गरजेनुसार कर्मचाऱ्यांना कार्यालय कर्ज किंवा पगार अगोदर घेण्याची परवानगी दिली जाऊ शकते. हे भविष्यातील पगारातून एकदाच किंवा हप्त्यांमध्ये वसूल केले जाईल, हे मंजूर अधिकाऱ्याच्या निर्णयानुसार असेल.">
+                आपत्कालीन गरजेनुसार कर्मचाऱ्यांना कार्यालय कर्ज किंवा पगार अगोदर घेण्याची परवानगी दिली जाऊ शकते. हे भविष्यातील पगारातून एकदाच किंवा हप्त्यांमध्ये वसूल केले जाईल, हे मंजूर अधिकाऱ्याच्या निर्णयानुसार असेल.
+            </p>
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"><u data-en="13 SALARY PAYMENT" data-mr="13 पगार देयक">13 Salary Payment-</u></h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="Salary is paid on the last day of every month or, if that day is a holiday, on the previous working day. The payment date may change due to unavoidable circumstances, but every effort is made to follow the month-end schedule. Salary is paid by bank transfer or cheque. If someone is unable to collect it on the due date, it may be collected on a mutually convenient date. Any person may also claim salary through a properly executed authorization letter if they are unable to collect it personally. Deductions such as professional tax, income tax, loan installments, and other recoveries of the Sanstha will be made from the salary as applicable."
+                data-mr="पगार प्रत्येक महिन्याच्या शेवटच्या दिवशी दिला जातो, किंवा तो दिवस सुट्टी असल्यास त्यापूर्वीच्या कामाच्या दिवशी दिला जातो. अपरिहार्य परिस्थितीत देय दिनांक बदलू शकतो, पण शक्यतो महिन्याच्या शेवटच्या वेळेचे पालन केले जाते. पगार बँक ट्रान्सफर किंवा चेकद्वारे देण्यात येतो. जर कोणी व्यक्ती देय तारखेला पगार घेण्यास असमर्थ असेल तर तो परस्पर सहमतीने सांगितलेल्या तारखेला घेऊ शकतो. जर कोणी वैयक्तिकरित्या पगार घेण्यास असमर्थ असेल तर त्यांनी योग्य अधिकृत पत्राद्वारे पगार मिळविण्याचा दावा करू शकतो. व्यावसायिक कर, income tax, कर्ज हप्ते आणि संस्थेचे इतर वसुली योग्य असतील तर पगारातून वजा केले जातील.">
+                पगार प्रत्येक महिन्याच्या शेवटच्या दिवशी दिला जातो, किंवा तो दिवस सुट्टी असल्यास त्यापूर्वीच्या कामाच्या दिवशी दिला जातो. अपरिहार्य परिस्थितीत देय दिनांक बदलू शकतो, पण शक्यतो महिन्याच्या शेवटच्या वेळेचे पालन केले जाते. पगार बँक ट्रान्सफर किंवा चेकद्वारे देण्यात येतो. जर कोणी व्यक्ती देय तारखेला पगार घेण्यास असमर्थ असेल तर तो परस्पर सहमतीने सांगितलेल्या तारखेला घेऊ शकतो. जर कोणी वैयक्तिकरित्या पगार घेण्यास असमर्थ असेल तर त्यांनी योग्य अधिकृत पत्राद्वारे पगार मिळविण्याचा दावा करू शकतो. व्यावसायिक कर, आयकर, कर्ज हप्ते आणि संस्थेचे इतर वसुली योग्य असतील तर पगारातून वजा केले जातील.
+            </p>
+            <h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"><u data-en="14 INDUCTION TRAINING" data-mr="14 परिचयात्मक प्रशिक्षण">14 INDUCTION TRAINING</u></h2>
+            <p class="text-start fs-5 text-primary-emphasis"
+          
+                data-en="Induction training is a process through which a new employee is introduced to the organization’s goals, objectives, mission, vision, practices, policies, and strategies. It helps welcome the new entrant and make them feel recognized as a valued member of the staff."
+                data-mr="परिचयात्मक प्रशिक्षण म्हणजे नवीन कर्मचाऱ्याला संस्थेच्या उद्दिष्टे, ध्येय, मिशन, दृष्टीकोन, पद्धती, धोरणे आणि रणनीतींची ओळख करून देण्याची प्रक्रिया. या प्रक्रियेद्वारे नवीन कर्मचाऱ्याचे स्वागत केले जाते आणि तो संस्थेचा सन्मानित सदस्य म्हणून ओळखला जातो.">
+                परिचयात्मक प्रशिक्षण म्हणजे नवीन कर्मचाऱ्याला संस्थेच्या उद्दिष्टे, ध्येय, मिशन, दृष्टीकोन, पद्धती, धोरणे आणि रणनीतींची ओळख करून देण्याची प्रक्रिया. या प्रक्रियेद्वारे नवीन कर्मचाऱ्याचे स्वागत केले जाते आणि तो संस्थेचा सन्मानित सदस्य म्हणून ओळखला जातो.
+            </p>
+            <p class="text-start fs-5 text-primary-emphasis"
+       
+                data-en="The induction training is designed for the required number of days, during which participants interact with administrative staff and visit various units and divisions. Any further clarification can be taken up later during the employee’s service period."
+                data-mr="हे परिचयात्मक प्रशिक्षण आवश्यक कालावधीसाठी आयोजित केले जाते, ज्यामध्ये सहभागी प्रशासकीय कर्मचाऱ्यांशी संवाद साधतात आणि विविध विभागांची भेट घेतात. पुढील कोणतीही शंकास्पद माहिती नंतर सेवाकाळात स्पष्ट केली जाऊ शकते.">
+                हे परिचयात्मक प्रशिक्षण आवश्यक कालावधीसाठी आयोजित केले जाते, ज्यामध्ये सहभागी प्रशासकीय कर्मचाऱ्यांशी संवाद साधतात आणि विविध विभागांची भेट घेतात. पुढील कोणतीही शंकास्पद माहिती नंतर सेवाकाळात स्पष्ट केली जाऊ शकते.
+            </p>
+            <p class="text-start fs-5 text-primary-emphasis"
+           
+                data-en="Subject- or job-related training will be conducted either by the NGO or by the project financing agency."
+                data-mr="विषय- किंवा नोकरीशी संबंधित प्रशिक्षण स्वयंसेवी संस्थेद्वारे किंवा प्रकल्प वित्तपुरवठा करणाऱ्या संस्थेद्वारे आयोजित केले जाईल.">
+                विषय- किंवा नोकरीशी संबंधित प्रशिक्षण स्वयंसेवी संस्थेद्वारे किंवा प्रकल्प वित्तपुरवठा करणाऱ्या संस्थेद्वारे आयोजित केले जाईल.
+            </p>
+
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A"><u data-en="15 DISCIPLINARY PROCEDURES" data-mr="15 अनुशासनात्मक प्रक्रिया">15 DISCIPLINARY PROCEDURES</u></h2>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+  
+                data-en="All employees must follow the code of conduct and the discipline of the Sanstha. They must work according to their job chart and deliver the required output and targets."
+                data-mr="सर्व कर्मचारी आचरणनियम आणि संस्थेच्या अनुशासनाचे पालन करतील. त्यांनी त्यांच्या कामाच्या तक्त्यामध्ये दिलेल्या कामानुसार कार्य करणे आवश्यक आहे आणि अपेक्षित कामगिरी व लक्ष्ये पूर्ण करणे आवश्यक आहे.">
+                सर्व कर्मचारी आचरणनियम आणि संस्थेच्या अनुशासनाचे पालन करतील. त्यांनी त्यांच्या कामाच्या तक्त्यामध्ये दिलेल्या कामानुसार कार्य करणे आवश्यक आहे आणि अपेक्षित कामगिरी व लक्ष्ये पूर्ण करणे आवश्यक आहे.
+            </p>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+ 
+                data-en="The Sanstha will issue a show-cause notice to staff for mistakes, misconduct, or misbehavior and seek an explanation. In serious and proven cases of fault, a memo may be issued directing the employee to improve their conduct. If the explanation is not satisfactory, disciplinary action may be taken as follows:"
+                data-mr="कर्मचाऱ्याच्या चुक, अयोग्य वर्तन किंवा अनुचित वर्तनाबद्दल संस्थेकडून कारणे दाखवा नोटीस जारी केली जाईल आणि स्पष्टीकरण मागितले जाईल. गंभीर व सिद्ध चुक झाल्यास कर्मचाऱ्याला आपले वर्तन सुधारण्याचे निर्देश देऊन मेमो जारी केला जाऊ शकतो. जर स्पष्टीकरण समाधानकारक नसेल तर खालीलप्रमाणे अनुशासनात्मक कारवाई केली जाऊ शकते:">
+                संस्थेकडून कर्मचाऱ्याच्या चुक, अनुचित वर्तन किंवा अयोग्य वर्तनाबद्दल कारणे दाखवा नोटीस जारी केली जाईल आणि स्पष्टीकरण मागितले जाईल. गंभीर व सिद्ध चुक झाल्यास कर्मचाऱ्याला आपले वर्तन सुधारण्याचे निर्देश देऊन मेमो जारी केला जाऊ शकतो. जर स्पष्टीकरण समाधानकारक नसेल तर खालीलप्रमाणे अनुशासनात्मक कारवाई केली जाऊ शकते:
+            </p>
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="A. Memo asking for improvement. B. Fine in cash. C. Termination in serious cases. No appeal is allowed against disciplinary action."
+                data-mr="अ. सुधारणा करण्यासाठी मेमो. ब. रोख रक्कमेत दंड. क. गंभीर प्रकरणांत बडतर्फी. अनुशासनात्मक कारवाईविरुद्ध अपील स्वीकारले जाणार नाही.">
+                अ. सुधारणा करण्यासाठी मेमो.<br>
+                ब. रोख रक्कमेत दंड.<br>
+                क. गंभीर प्रकरणांत बडतर्फी.<br>
+                अनुशासनात्मक कारवाईविरुद्ध अपील स्वीकारले जाणार नाही.
+            </p>
+
+
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A"><u data-en="16 NON-PAYMENT OF SALARY" data-mr="16 पगार न देणे">16 NON PAYMENT OF SALARY</u></h2>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+                data-en="If staff remain absent without the permission of the HR unit, no salary will be paid for the period of absence."
+                data-mr="जर कर्मचारी HR युनिटची परवानगी न घेतता अनुपस्थित राहिला तर अनुपस्थितीच्या कालावधीसाठी पगार देण्यात येणार नाही.">
+                जर कर्मचारी HR युनिटची परवानगी न घेतता अनुपस्थित राहिला तर अनुपस्थितीच्या कालावधीसाठी पगार देण्यात येणार नाही.
+            </p>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+
+                data-en="If staff are assigned work and fail to complete it, they will be marked absent and no salary will be paid for that period. Appropriate action may be taken."
+                data-mr="जर कर्मचाऱ्यांना काम दिले गेले आणि त्यांनी ते पूर्ण केले नाही तर त्यांना अनुपस्थित म्हणून नोंदवले जाईल आणि त्या कालावधीसाठी पगार देण्यात येणार नाही. योग्य कारवाई केली जाऊ शकते.">
+                जर कर्मचाऱ्यांना काम दिले गेले आणि त्यांनी ते पूर्ण केले नाही तर त्यांना अनुपस्थित म्हणून नोंदवले जाईल आणि त्या कालावधीसाठी पगार देण्यात येणार नाही. योग्य कारवाई केली जाऊ शकते.
+            </p>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+
+                data-en="If leave exceeds the eligible number of days, salary for the excess days will not be paid."
+                data-mr="जर रजा मंजूर दिवसांच्या मर्यादेपेक्षा जास्त असेल तर अतिरिक्त दिवसांसाठी पगार देण्यात येणार नाही.">
+                जर रजा मंजूर दिवसांच्या मर्यादेपेक्षा जास्त असेल तर अतिरिक्त दिवसांसाठी पगार देण्यात येणार नाही.
+            </p><br>
+
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A"><u data-en="17 STAFF DEVELOPMENT POLICY AND WELFARE" data-mr="17 कर्मचारी विकास धोरण आणि कल्याण">17 STAFF DEVELOPMENT POLICY AND WELFARE</u>
+            </h2>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+
+                data-en="Efficient staff will be honored periodically and annually by the Sanstha through appreciation letters, certificates, or cash awards."
+                data-mr="कार्यक्षम कर्मचाऱ्यांचा संस्थेद्वारे वेळोवेळी आणि वार्षिकरीत्या सत्कार केला जाईल, ज्यामध्ये प्रशंसा पत्र, प्रमाणपत्र किंवा रोख बक्षिस समाविष्ट असते.">
+                कार्यक्षम कर्मचाऱ्यांचा संस्थेद्वारे वेळोवेळी आणि वार्षिकरीत्या सत्कार केला जाईल, ज्यामध्ये प्रशंसा पत्र, प्रमाणपत्र किंवा रोख बक्षिस समाविष्ट असते.
+            </p>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+
+                data-en="Cultural programs and picnics will be organized for recreation and entertainment."
+                data-mr="मनोरंजन आणि सहलीसाठी सांस्कृतिक कार्यक्रम आणि पिकनिक आयोजित केली जातील.">
+                मनोरंजन आणि सहलीसाठी सांस्कृतिक कार्यक्रम आणि पिकनिक आयोजित केली जातील.
+            </p>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+               
+                data-en="Cultural trips will be arranged for staff to perform street plays, cultural events, and dramas, and remuneration will be paid for such performances."
+                data-mr="कर्मचाऱ्यांसाठी रस्त्यावरील नाटक, सांस्कृतिक कार्यक्रम आणि नाटक सादर करण्यासाठी सांस्कृतिक सहली आयोजित केल्या जातील आणि अशा प्रदर्शनासाठी मानधन देण्यात येईल.">
+                कर्मचाऱ्यांसाठी रस्त्यावरील नाटक, सांस्कृतिक कार्यक्रम आणि नाटक सादर करण्यासाठी सांस्कृतिक सहली आयोजित केल्या जातील आणि अशा प्रदर्शनासाठी मानधन देण्यात येईल.
+            </p>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+  
+                data-en="The Sanstha will try to provide insurance coverage for employees."
+                data-mr="संस्थेने कर्मचाऱ्यांसाठी विमा संरक्षण उपलब्ध करण्याचा प्रयत्न केला जाईल.">
+                संस्थेने कर्मचाऱ्यांसाठी विमा संरक्षण उपलब्ध करण्याचा प्रयत्न केला जाईल.
+            </p>
+
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A"><u data-en="18 UNIFORM AND DRESS CODE" data-mr="18 गणवेश आणि पोशाख नियम">18 Uniform and dress code</u></h2>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+
+                data-en="To ensure the safety of employees, promote uniformity, and create a sense of belongingness to the Sanstha. Scope: all employees, including trainees."
+                data-mr="कर्मचाऱ्यांच्या सुरक्षेसाठी, एकसारखेपणा वाढवण्यासाठी आणि संस्थेबद्दल belongingness वाढवण्यासाठी. व्याप्ती: प्रशिक्षुंसह सर्व कर्मचारी.">
+                कर्मचाऱ्यांच्या सुरक्षिततेसाठी, एकसारखेपणा वाढवण्यासाठी आणि संस्थेबद्दल belongingness वाढवण्यासाठी. व्याप्ती: प्रशिक्षुंसह सर्व कर्मचारी.
+            </p>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+  
+                data-en="Sanstha staff are expected to wear business-casual attire from Monday to Friday. During business meetings with clients, formal attire is recommended. Clothing such as jeans, kurtas, T-shirts, sports shoes, shorts, and skirts/slacks are considered inappropriate. The Sanstha may decide to introduce a uniform code for all employees."
+                data-mr="अमर प्रेरणा फाउंडेशनचे कर्मचारी सोमवार ते शुक्रवार दरम्यान व्यवसाय-प्रकारचे Casual पोशाख परिधान करतील. ग्राहकांशी व्यवसायाच्या बैठकीत औपचारिक पोशाख शिफारसित आहे. जीन्स, कुर्ता, टी-शर्ट, स्पोर्ट्स शूज, शॉर्ट्स, स्कर्ट/स्लॅक्स यासारखे पोशाख अनुचित मानले जातात. संस्थेने सर्व कर्मचाऱ्यांसाठी गणवेश नियम लागू करण्याचा निर्णय घेतला जाऊ शकतो.">
+                अ. संस्थेचे कर्मचारी सोमवार ते शुक्रवार दरम्यान व्यवसाय-प्रकारचे Casual पोशाख परिधान करतील.<br>
+                ब. ग्राहकांशी व्यवसायाच्या बैठकीत औपचारिक पोशाख शिफारसित आहे.<br>
+                क. जीन्स, कुर्ता, टी-शर्ट, स्पोर्ट्स शूज, शॉर्ट्स, स्कर्ट/स्लॅक्स यासारखे पोशाख अनुचित मानले जातात.<br>
+                ड. संस्थेने सर्व कर्मचाऱ्यांसाठी गणवेश नियम लागू करण्याचा निर्णय घेतला जाऊ शकतो.
+            </p>
+            <h2 class="text- mb-5 fs-4" style="color:#D96C4A"
+    data-en="DISCIPLINE MANAGEMENT AND CODE OF CONDUCT" 
+    data-mr="शिस्त व्यवस्थापन आणि आचारसंहिता">
+    DISCIPLINE MANAGEMENT AND CODE OF CONDUCT
+</h2>
+            <h4 data-en="Key points of the Code of Conduct for employees are as follows:"
+    data-mr="कर्मचाऱ्यांसाठी आचरणनियमाचे महत्त्वाचे मुद्दे खालीलप्रमाणे आहेत">
+    कर्मचाऱ्यांसाठी आचरणनियमाचे महत्त्वाचे मुद्दे खालीलप्रमाणे आहेत
+</h4>
+            <p class="text-start fs-5 text-primary-emphasis"
+             
+                data-en="All employees shall display complete loyalty to the organization. They shall follow the Sanstha’s rules and regulations framed from time to time. They shall strictly observe the prescribed working hours. They shall follow the job instructions given by their superiors and achieve the mutually agreed targets. They shall maintain high moral and ethical standards in both work and personal life. They shall not criticize the Sanstha or its policies either inside or outside the organization; any suggestions should be routed through the proper channel. They shall follow the organizational hierarchy while accepting orders and giving instructions. Refusal to obey the instructions of a superior shall be treated as serious misconduct. They shall work with personal integrity. They shall protect Sanstha property and keep information confidential wherever required. No employee shall accept any part-time or full-time paid job outside the organization without the approval of the appropriate authority."
+                data-mr="सर्व कर्मचारी संस्थेविरुद्ध पूर्ण निष्ठा दाखवतील. त्यांनी संस्थेने वेळोवेळी बनविलेल्या नियम व नियमावलींचे पालन करणे आवश्यक आहे. त्यांनी निश्चित केलेल्या कामाच्या वेळा काटेकोरपणे पाळाव्यात. त्यांनी वरिष्ठांकडून दिलेल्या कामाच्या सूचनांचे पालन करावे आणि परस्पर मान्य केलेल्या उद्दिष्टांपर्यंत पोहोचावे. त्यांनी कामात आणि वैयक्तिक जीवनात उच्च नैतिक आणि आचारशुद्धता पाळावी. त्यांनी संस्थेचा किंवा संस्थेच्या धोरणांचा आंतरिक किंवा बाह्यरित्या तिरस्कार करू नये; कोणतीही सूचना योग्य मार्गांनी सादर करावी. त्यांनी आदेश स्वीकारताना आणि सूचनांचा पुरवठा करताना संस्थेची पदानुक्रम पद्धत पाळावी. वरिष्ठाच्या सूचनेचे पालन न केल्यास तो गंभीर अनुशासनबाह्य कामगिरी मानला जाईल. त्यांनी वैयक्तिक सत्यनिष्ठा राखली पाहिजे. त्यांनी संस्थेची मालमत्ता जपली पाहिजे आणि आवश्यकतेनुसार माहिती गोपनीय ठेवली पाहिजे. कोणत्याही कर्मचाऱ्याने संस्थेबाहेरील भागवयाच्या किंवा पूर्णवेळ नोकरी स्वीकारू नये, مگر योग्य अधिकाऱ्याची परवानगी घेतलेली असेल.">
+                i. सर्व कर्मचारी संस्थेविरुद्ध पूर्ण निष्ठा दाखवतील.<br>
+                ii. त्यांनी संस्थेने वेळोवेळी बनविलेल्या नियम व नियमावलींचे पालन करणे आवश्यक आहे.<br>
+                iii. त्यांनी निश्चित केलेल्या कामाच्या वेळा काटेकोरपणे पाळाव्यात.<br>
+                iv. त्यांनी वरिष्ठांकडून दिलेल्या कामाच्या सूचनांचे पालन करावे आणि परस्पर मान्य केलेल्या उद्दिष्टांपर्यंत पोहोचावे.<br>
+                v. त्यांनी कामात आणि वैयक्तिक जीवनात उच्च नैतिक आणि आचारशुद्धता पाळावी.<br>
+                vi. त्यांनी संस्थेचा किंवा संस्थेच्या धोरणांचा आंतरिक किंवा बाह्यरित्या तिरस्कार करू नये; कोणतीही सूचना योग्य मार्गांनी सादर करावी.<br>
+                vii. त्यांनी आदेश स्वीकारताना आणि सूचनांचा पुरवठा करताना संस्थेची पदानुक्रम पद्धत पाळावी.<br>
+                viii. त्यांनी वैयक्तिक सत्यनिष्ठा राखली पाहिजे.<br>
+                ix. त्यांनी संस्थेची मालमत्ता जपली पाहिजे आणि आवश्यकतेनुसार माहिती गोपनीय ठेवली पाहिजे.<br>
+                x. कोणत्याही कर्मचाऱ्याने संस्थेबाहेरील भागवयाच्या किंवा पूर्णवेळ नोकरी स्वीकारू नये, مگر योग्य अधिकाऱ्याची परवानगी घेतलेली असेल.<br>
+            </p>
+
+              <p class="text-start fs-5 text-primary-emphasis"
+                
+                data-en="No employee shall publish or cause to be published an article written by him or her on any matter relating to the sanstha in any local, national or overseas newspaper, journal or any other publication without the written permission of the management. Such permission shall not be necessary for publication of articles that has no bearing on the affairs of the sanstha and which do not directly or indirectly affect the sanstha and for which no remuneration is given. No employee shall neither consume nor bring alcohol inside the office premises/workplace nor shall he or she enter the office premises/ workplace in an alcoholic state after consuming any alcohol. Office premises are no smoking zone."
+                data-mr="कोणत्याही कर्मचाऱ्याने व्यवस्थापनाच्या लेखी परवानगीशिवाय स्थानिक, राष्ट्रीय किंवा परदेशी वृत्तपत्र, नियतकालिक किंवा इतर कोणत्याही प्रकाशनात संस्थेशी संबंधित कोणत्याही विषयावर स्वतः लिहिलेला लेख प्रकाशित करू नये किंवा प्रकाशित करू नये. संस्थेच्या कारभाराशी कोणताही संबंध नसलेल्या आणि संस्थेवर प्रत्यक्ष किंवा अप्रत्यक्षपणे परिणाम न करणाऱ्या आणि ज्यासाठी कोणतेही मानधन दिले जात नाही अशा लेखांच्या प्रसिद्धीसाठी अशी परवानगी आवश्यक असणार नाही. कोणत्याही कर्मचाऱ्याने कार्यालयीन आवारात/कामाच्या ठिकाणी मद्यपान करू नये किंवा दारू आणू नये, तसेच दारू प्राशन केल्यानंतर मद्यार्क अवस्थेत कार्यालयीन आवारात/कामाच्या ठिकाणी प्रवेश करू नये. कार्यालय परिसर हे धूम्रपानमुक्त क्षेत्र आहे.">
+                xi. कोणत्याही कर्मचाऱ्याने व्यवस्थापनाच्या लेखी परवानगीशिवाय संस्थेशी संबंधित कोणत्याही विषयावर स्वतः लिहिलेला लेख कोणत्याही स्थानिक, राष्ट्रीय किंवा परदेशी वर्तमानपत्रात, नियतकालिकात किंवा इतर कोणत्याही प्रकाशनात प्रकाशित करू नये किंवा करवून घेऊ नये.<br>
+                xii. संस्थेच्या कारभाराशी कोणताही संबंध नसलेल्या आणि संस्थेवर प्रत्यक्ष किंवा अप्रत्यक्षपणे परिणाम न करणाऱ्या तसेच ज्यासाठी कोणतेही मानधन दिले जात नाही अशा लेखांच्या प्रकाशनासाठी अशा परवानगीची आवश्यकता असणार नाही.<br>
+                xiii. कोणत्याही कर्मचाऱ्याने कार्यालयीन आवारात/कामाच्या ठिकाणी मद्यपान करू नये किंवा दारू आणू नये, तसेच मद्यप्राशन केल्यानंतर मद्यार्क अवस्थेत कार्यालयीन आवारात प्रवेश करू नये. कार्यालय परिसर हे धूम्रपानमुक्त क्षेत्र आहे.<br>
+            </p>
+<h2 class="text- mb-5 fs-4" style="color:#D96C4A"
+    data-en="MISCONDUCTS"
+    data-mr="अनुशासनभंग / गैरवर्तन (MISCONDUCTS)">
+    अनुशासनभंग / गैरवर्तन (MISCONDUCTS)
+</h2>
+
+            <p class="text-start fs-5 text-primary-emphasis"
+                
+                data-en="Following is a list of misconducts for which an employee may be charged. This list is illustrative and not exhaustive and depending of the act of omission. Commission the nature would be included for issue of Show Cause/Charge sheet."
+                data-mr="खाली अशा गैरवर्तनांची (अनुशासनभंगाची) यादी दिली आहे ज्यासाठी कर्मचाऱ्यावर आरोप ठेवले जाऊ शकतात. ही यादी केवळ उदाहरणादाखल आहे आणि पूर्ण नाही; कृत्य किंवा चुकीच्या स्वरूपावर अवलंबून कारण दाखवा नोटीस/आरोपपत्र जारी करण्यासाठी याचा समावेश केला जाईल.">
+                खाली अशा गैरवर्तनांची यादी दिली आहे ज्यासाठी कर्मचाऱ्यावर आरोप ठेवले जाऊ शकतात. ही यादी उदाहरणादाखल आहे आणि पूर्ण नाही. कृत्याच्या स्वरूपावर अवलंबून कारण दाखवा नोटीस / आरोपपत्र जारी करण्यासाठी याचा समावेश केला जाईल.
+            </p>
+
+           <p class="text-start fs-5 text-primary-emphasis">
+    <span data-en="a ) Willful insubordination or disobedience, whether alone or in combination with others, to any lawful and reasonable order of a superior." data-mr="a ) वरिष्ठांच्या कोणत्याही कायदेशीर आणि वाजवी आदेशाची जाणीवपूर्वक अवमानना किंवा आज्ञाभंग करणे (इतरांच्या साथीने किंवा एकट्याने).">a ) वरिष्ठांच्या कोणत्याही कायदेशीर आणि वाजवी आदेशाची जाणीवपूर्वक अवमानना किंवा आज्ञाभंग करणे (इतरांच्या साथीने किंवा एकट्याने).</span><br>
+    <span data-en="b ) Striking work or inciting, instigating, or encouraging an illegal strike." data-mr="b ) बेकायदेशीर संप करणे किंवा त्यास प्रवृत्त करणे, चिथावणी देणे किंवा प्रोत्साहन देणे.">b ) बेकायदेशीर संप करणे किंवा त्यास प्रवृत्त करणे, चिथावणी देणे किंवा प्रोत्साहन देणे.</span><br>
+    <span data-en="c ) Willful slowing-down in work or encouragement to do so." data-mr="c ) कामाच्या गतीमध्ये जाणीवपूर्वक मंदावणे (स्लो-डाऊन) किंवा त्यास प्रोत्साहन देणे.">c ) कामाच्या गतीमध्ये जाणीवपूर्वक मंदावणे (स्लो-डाऊन) किंवा त्यास प्रोत्साहन देणे.</span><br>
+    <span data-en="d ) Theft, fraud, or dishonesty in connection with the employer's business or property or theft of another employee's property within the establishment premises." data-mr="d ) मालकाच्या व्यवसायाशी किंवा मालमत्तेशी संबंधित चोरी, फसवणूक किंवा अप्रामाणिकपणा करणे किंवा आस्थापनेच्या आवारात इतर कोणत्याही कर्मचाऱ्याच्या मालमत्तेची चोरी करणे.">d ) मालकाच्या व्यवसायाशी किंवा मालमत्तेशी संबंधित चोरी, फसवणूक किंवा अप्रामाणिकपणा करणे किंवा आस्थापनेच्या आवारात इतर कोणत्याही कर्मचाऱ्याच्या मालमत्तेची चोरी करणे.</span><br>
+    <span data-en="e ) Taking or giving bribes or any illegal gratification." data-mr="e ) लाच किंवा कोणतेही बेकायदेशीर पारितोषिक घेणे किंवा देणे.">e ) लाच किंवा कोणतेही बेकायदेशीर पारितोषिक घेणे किंवा देणे.</span><br>
+    <span data-en="f ) Habitual absence without prior leave, or absence without leave for more than ten consecutive days, or overstaying sanctioned leave without sufficient cause or satisfactory explanation." data-mr="f ) पूर्वपरवानगीशिवाय सवयपूर्वक गैरहजर राहणे, किंवा सलग दहा दिवसांपेक्षा जास्त दिवस रजेशिवाय गैरहजर राहणे, किंवा पुरेशा कारणाशिवाय किंवा समाधानकारक स्पष्टीकरणाशिवाय मंजूर रजेपेक्षा जास्त काळ गैरहजर राहणे.">f ) पूर्वपरवानगीशिवाय सवयपूर्वक गैरहजर राहणे, किंवा सलग दहा दिवसांपेक्षा जास्त दिवस रजेशिवाय गैरहजर राहणे, किंवा पुरेशा कारणाशिवाय किंवा समाधानकारक स्पष्टीकरणाशिवाय मंजूर रजेपेक्षा जास्त काळ गैरहजर राहणे.</span><br>
+    <span data-en="g ) Habitual late attendance on four or more occasions in a calendar month." data-mr="g ) एका महिन्यात चार किंवा त्याहून अधिक प्रसंगी उशिरा उपस्थित राहणे.">g ) एका महिन्यात चार किंवा त्याहून अधिक प्रसंगी उशिरा उपस्थित राहणे.</span><br>
+    <span data-en="h ) Non-swiping of card, non-signing on muster, or failure to give biometric attendance while reporting for work and/or leaving the workplace." data-mr="h ) कामावर येताना आणि/किंवा कामाचे ठिकाण सोडताना कार्ड स्वाइप न करणे, मस्टरवर सही न करणे किंवा बायोमेट्रिक हजेरी न देणे.">h ) कामावर येताना आणि/किंवा कामाचे ठिकाण सोडताना कार्ड स्वाइप न करणे, मस्टरवर सही न करणे किंवा बायोमेट्रिक हजेरी न देणे.</span><br>
+    <span data-en="i ) Habitual breach of any Standing Orders or rules applicable to the establishment." data-mr="i ) आस्थापनेला लागू असलेल्या कोणत्याही स्थायी आदेशाचे (Standing Orders) किंवा नियमांचे सवयपूर्वक उल्लंघन करणे.">i ) आस्थापनेला लागू असलेल्या कोणत्याही स्थायी आदेशाचे (Standing Orders) किंवा नियमांचे सवयपूर्वक उल्लंघन करणे.</span><br>
+    <span data-en="j ) Collection of any money within the establishment premises without permission from the HR Unit, except as allowed by law." data-mr="j ) कायदेशीर परवानगीशिवाय आस्थापनेच्या आवारात एचआर (HR) युनिटच्या परवानगीशिवाय कोणत्याही पैशांची वसुली करणे.">j ) कायदेशीर परवानगीशिवाय आस्थापनेच्या आवारात एचआर (HR) युनिटच्या परवानगीशिवाय कोणत्याही पैशांची वसुली करणे.</span><br>
+    <span data-en="k ) Engaging in any private trade or business within the establishment premises." data-mr="k ) आस्थापनेच्या आवारात कोणताही खाजगी व्यापार किंवा व्यवसाय करणे.">k ) आस्थापनेच्या आवारात कोणताही खाजगी व्यापार किंवा व्यवसाय करणे.</span><br>
+    <span data-en="l ) Drunkenness, riotous, disorderly, or indecent behavior on the premises of the establishment." data-mr="l ) आस्थापनेच्या आवारात मद्यधुंद अवस्था, दंगलखोर, गोंधळ घालणारे किंवा अयोग्य वर्तन करणे.">l ) आस्थापनेच्या आवारात मद्यधुंद अवस्था, दंगलखोर, गोंधळ घालणारे किंवा अयोग्य वर्तन करणे.</span><br>
+    <span data-en="m ) Commission of any act subversive of discipline or good behavior on the premises of the establishment." data-mr="m ) आस्थापनेच्या आवारात शिस्त किंवा चांगल्या वर्तनाला बाधा आणणारे कोणतेही कृत्य करणे.">m ) आस्थापनेच्या आवारात शिस्त किंवा चांगल्या वर्तनाला बाधा आणणारे कोणतेही कृत्य करणे.</span><br>
+    <span data-en="n ) Habitual neglect of work or gross negligence." data-mr="n ) कामात सवयपूर्वक दुर्लक्ष करणे किंवा गंभीर निष्काळजीपणा करणे.">n ) कामात सवयपूर्वक दुर्लक्ष करणे किंवा गंभीर निष्काळजीपणा करणे.</span><br>
+    <span data-en="o ) Habitual breach of any rules or instructions for the maintenance and running of any department or for the maintenance of cleanliness of any portion of the establishment." data-mr="o ) कोणत्याही विभागाचे व्यवस्थापन चालवण्याच्या किंवा आस्थापनेच्या कोणत्याही भागाच्या स्वच्छतेच्या नियमांचे किंवा सूचनांचे सवयपूर्वक उल्लंघन करणे.">o ) कोणत्याही विभागाचे व्यवस्थापन चालवण्याच्या किंवा आस्थापनेच्या कोणत्याही भागाच्या स्वच्छतेच्या नियमांचे किंवा सूचनांचे सवयपूर्वक उल्लंघन करणे.</span><br>
+    <span data-en="p ) Habitual commission of any act for which a fine may be imposed." data-mr="p ) ज्या कृत्यासाठी दंड आकारला जाऊ शकतो असे कृत्य सवयपूर्वक करणे.">p ) ज्या कृत्यासाठी दंड आकारला जाऊ शकतो असे कृत्य सवयपूर्वक करणे.</span><br>
+    <span data-en="q ) Canvassing for union membership or collection of union dues on the premises of the establishment except in accordance with rules or permission of the HR Unit." data-mr="q ) नियमानुसार किंवा एचआर युनिटच्या परवानगीशिवाय आस्थापनेच्या आवारात युनियनच्या सदस्यत्वाचा प्रचार करणे किंवा युनियनचे शुल्क वसूल करणे.">q ) नियमानुसार किंवा एचआर युनिटच्या परवानगीशिवाय आस्थापनेच्या आवारात युनियनच्या सदस्यत्वाचा प्रचार करणे किंवा युनियनचे शुल्क वसूल करणे.</span><br>
+    <span data-en="r ) Willful damage to work in process or to any property of the establishment." data-mr="r ) प्रक्रियेतील कामाचे किंवा आस्थापनेच्या कोणत्याही मालमत्तेचे जाणीवपूर्वक नुकसान करणे.">r ) प्रक्रियेतील कामाचे किंवा आस्थापनेच्या कोणत्याही मालमत्तेचे जाणीवपूर्वक नुकसान करणे.</span><br>
+    <span data-en="s ) Gambling within the premises of the establishment." data-mr="s ) आस्थापनेच्या आवारात जुगार खेळणे.">s ) आस्थापनेच्या आवारात जुगार खेळणे.</span><br>
+    <span data-en="t ) Smoking or spitting in prohibited areas within the premises of the establishment." data-mr="t ) मालकाने बंदी घातलेल्या आस्थापनेच्या आवारात धूम्रपान करणे किंवा थुंकणे.">t ) मालकाने बंदी घातलेल्या आस्थापनेच्या आवारात धूम्रपान करणे किंवा थुंकणे.</span><br>
+    <span data-en="u ) Non-compliance with safety instructions or tampering with safety devices installed in the establishment." data-mr="u ) मालकाने दिलेल्या सुरक्षा सूचनांचे पालन न करणे किंवा आस्थापनेत बसवलेल्या सुरक्षा उपकरणांमध्ये हस्तक्षेप करणे.">u ) मालकाने दिलेल्या सुरक्षा सूचनांचे पालन न करणे किंवा आस्थापनेत बसवलेल्या सुरक्षा उपकरणांमध्ये हस्तक्षेप करणे.</span><br>
+    <span data-en="v ) Distribution or exhibition of handbills, pamphlets, or posters within the premises of the establishment without prior permission of the HR Unit." data-mr="v ) एचआर युनिटच्या पूर्वपरवानगीशिवाय आस्थापनेच्या आवारात हँडबिल, पत्रके, पोस्टर वाटणे किंवा प्रदर्शित करणे.">v ) एचआर युनिटच्या पूर्वपरवानगीशिवाय आस्थापनेच्या आवारात हँडबिल, पत्रके, पोस्टर वाटणे किंवा प्रदर्शित करणे.</span><br>
+    <span data-en="w ) Refusal to accept a charge sheet, order, or other document served in accordance with these Standing Orders." data-mr="w ) या स्थायी आदेशांनुसार दिलेले आरोपपत्र, आदेश किंवा इतर दस्तऐवज स्वीकारण्यास नकार देणे.">w ) या स्थायी आदेशांनुसार दिलेले आरोपपत्र, आदेश किंवा इतर दस्तऐवज स्वीकारण्यास नकार देणे.</span><br>
+    <span data-en="x ) Unauthorized possession of any lethal weapon within the establishment." data-mr="x ) आस्थापनेत कोणत्याही प्राणघातक शस्त्राचा अनधिकृत ताबा ठेवणे.">x ) आस्थापनेत कोणत्याही प्राणघातक शस्त्राचा अनधिकृत ताबा ठेवणे.</span><br>
+</p>
+
+<h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"
+    data-en="PROCESS OF HANDLING CASES OF MISCONDUCT"
+    data-mr="गैरवर्तनाच्या प्रकरणांवर कारवाईची प्रक्रिया (PROCESS OF HANDLING CASES OF MISCONDUCT)">
+    गैरवर्तनाच्या प्रकरणांवर कारवाईची प्रक्रिया (PROCESS OF HANDLING CASES OF MISCONDUCT)
+</h2>
+
+<p class="text-start fs-5 text-primary-emphasis"
+    data-en="In the event of any employee committing one or more of the misconduct(s) mentioned above at (a) to (x), the following procedure shall be followed:"
+    data-mr="कोणत्याही कर्मचाऱ्याने वरील (a) ते (x) मध्ये नमूद केलेल्या गैरवर्तनांपैकी एक किंवा अधिक कृत्ये केल्यास, खालील प्रक्रियेचे पालन केले जाईल:">
+    कोणत्याही कर्मचाऱ्याने वरील (a) ते (x) मध्ये नमूद केलेल्या गैरवर्तनांपैकी एक किंवा अधिक कृत्य केल्यास, खालील प्रक्रियेचे पालन केले जाईल:
+</p>
+
+<p class="text-start fs-5 text-primary-emphasis">
+    <span data-en="1. The aggrieved person or witness to misconduct shall submit a written complaint to the HR Unit." data-mr="1. बाधित व्यक्तीने किंवा गैरवर्तनाच्या साक्षीदाराने एचआर युनिटकडे लेखी तक्रार सादर करावी.">1. बाधित व्यक्तीने किंवा गैरवर्तनाच्या साक्षीदाराने एचआर युनिटकडे लेखी तक्रार सादर करावी.</span><br>
+    <span data-en="2. Taking observations regarding issuance of Warning / Show Cause Notice / Charge Sheet." data-mr="2. ताकीद / कारण दाखवा नोटीस / आरोपपत्र जारी करण्याबाबत निरीक्षणे घेणे.">2. ताकीद / कारण दाखवा नोटीस / आरोपपत्र जारी करण्याबाबत निरीक्षणे घेणे.</span><br>
+    <span data-en="3. The concerned project or unit will draft the Warning Letter/Show Cause Notice/Charge Sheet, obtain the signature of the HR Unit as the Disciplinary Authority, and serve it to the concerned employee." data-mr="3. संबंधित प्रकल्प किंवा युनिट वॉर्निंग लेटर/कारण दाखवा नोटीस/आरोपपत्र तयार करेल, त्यावर शिस्तभंग प्राधिकरण म्हणून एचआर युनिटची स्वाक्षरी घेईल आणि संबंधित कर्मचाऱ्याला बजावेल.">3. संबंधित प्रकल्प किंवा युनिट वॉर्निंग लेटर/कारण दाखवा नोटीस/आरोपपत्र तयार करेल, त्यावर शिस्तभंग प्राधिकरण म्हणून एचआर युनिटची स्वाक्षरी घेईल आणि संबंधित कर्मचाऱ्याला बजावेल.</span><br>
+    <span data-en="4. The concerned employee must submit their defense/explanation to the Concern Project Incharge within the stipulated time mentioned in the Show Cause Notice/Charge Sheet." data-mr="4. संबंधित कर्मचाऱ्याने कारण दाखवा नोटीस/आरोपपत्रात नमूद केलेल्या विहित मुदतीत संबंधित प्रकल्प प्रमुखाकडे (CONCERN PROJECT INCHARGE) आपला बचाव पक्ष/स्पष्टीकरण सादर करणे आवश्यक आहे.">4. संबंधित कर्मचाऱ्याने कारण दाखवा नोटीस/आरोपपत्रात नमूद केलेल्या विहित मुदतीत संबंधित प्रकल्प प्रमुखाकडे (CONCERN PROJECT INCHARGE) आपला बचाव पक्ष/स्पष्टीकरण सादर करणे आवश्यक आहे.</span>
+</p>
+
+<h4 data-en="Warning Letter Issued with Counseling" data-mr="Counseling सह चेतावणी पत्र (Warning Letter Issued with Counseling)">
+    Counseling सह चेतावणी पत्र (Warning Letter Issued with Counseling)
+</h4>
+
+<p class="text-start fs-4 text-primary-emphasis">
+    <span data-en="5. If no reply/defense is received, it will be assumed that the employee has nothing to say in defense, and the concerned Project Incharge will propose further action to HR." data-mr="5. उत्तर/बचाव पक्ष प्राप्त न झाल्यास, कर्मचाऱ्याला बचावासाठी काहीही सांगायचे नाही असे गृहीत धरले जाईल आणि संबंधित प्रकल्प प्रमुख एचआरला पुढील कारवाई प्रस्तावित करतील.">5. उत्तर/बचाव पक्ष प्राप्त न झाल्यास, कर्मचाऱ्याला बचावासाठी काहीही सांगायचे नाही असे गृहीत धरले जाईल आणि संबंधित प्रकल्प प्रमुख एचआरला पुढील कारवाई प्रस्तावित करतील.</span><br>
+    <span data-en="6. If the employee submits an explanation/defense, it will be examined by the concerned Project Incharge. If the explanation with evidence is found satisfactory, recommendation will be made to drop the charges; if unsatisfactory, a Domestic Enquiry will be initiated." data-mr="6. कर्मचाऱ्याने स्पष्टीकरण/बचाव पत्र सादर केल्यास, त्याचे संबंधित प्रकल्प प्रमुखांकडून परीक्षण केले जाईल. पुराव्यांसह उत्तर समाधानकारक आढळल्यास आरोप मागे घेण्याची किंवा उत्तर समाधानकारक नसल्यास अंतर्गत चौकशी (Domestic Enquiry) सुरू करण्याची शिफारस केली जाईल.">6. कर्मचाऱ्याने स्पष्टीकरण/बचाव पत्र सादर केल्यास, त्याचे संबंधित प्रकल्प प्रमुखांकडून परीक्षण केले जाईल. पुराव्यांसह उत्तर समाधानकारक आढळल्यास आरोप मागे घेण्याची किंवा उत्तर समाधानकारक नसल्यास अंतर्गत चौकशी (Domestic Enquiry) सुरू करण्याची शिफारस केली जाईल.</span><br>
+    <span data-en="7. If the Project Incharge recommends dropping charges, a letter to that effect will be prepared by HR, signed by the Project Incharge, and given to the employee." data-mr="7. जर प्रकल्प प्रमुखांची शिफारस आरोप मागे घेण्याची असेल, तर एचआरद्वारे तसे पत्र तयार केले जाईल, त्यावर प्रकल्प प्रमुखांची स्वाक्षरी असेल आणि ते संबंधित कर्मचाऱ्यास दिले जाईल.">7. जर प्रकल्प प्रमुखांची शिफारस आरोप मागे घेण्याची असेल, तर एचआरद्वारे तसे पत्र तयार केले जाईल, त्यावर प्रकल्प प्रमुखांची स्वाक्षरी असेल आणि ते संबंधित कर्मचाऱ्यास दिले जाईल.</span><br>
+    <span data-en="8. In cases where the Project Incharge advises conducting an enquiry, they will propose names of Inquiry Committee members comprising representatives from the concerned department and HR Unit." data-mr="8. ज्या प्रकरणांमध्ये प्रकल्प प्रमुखांनी अंतर्गत चौकशी करण्याचा सल्ला दिला आहे, तेथे प्रकल्प प्रमुख संबंधित विभाग आणि एचआर युनिटच्या प्रतिनिधींचा समावेश असलेल्या चौकशी समितीच्या सदस्यांची नावे प्रस्तावित करतील.">8. ज्या प्रकरणांमध्ये प्रकल्प प्रमुखांनी अंतर्गत चौकशी करण्याचा सल्ला दिला आहे, तेथे प्रकल्प प्रमुख संबंधित विभाग आणि एचआर युनिटच्या प्रतिनिधींचा समावेश असलेल्या चौकशी समितीच्या सदस्यांची नावे प्रस्तावित करतील.</span><br>
+    <span data-en="9. Thereafter, the HR Unit will issue an Enquiry Notice stating the date, time, and venue of the enquiry." data-mr="9. त्यानंतर एचआर युनिट चौकशीची तारीख, वेळ आणि ठिकाण दर्शवणारी चौकशी नोटीस (Enquiry Notice) जारी करेल.">9. त्यानंतर एचआर युनिट चौकशीची तारीख, वेळ आणि ठिकाण दर्शवणारी चौकशी नोटीस (Enquiry Notice) जारी करेल.</span><br>
+    <span data-en="10. The charge-sheeted employee shall be given liberty to defend themselves or seek assistance from a co-worker in regular service of the organization." data-mr="10. आरोपपत्र प्राप्त कर्मचाऱ्याला स्वतःचा बचाव करण्याचा किंवा संस्थेच्या नियमित सेवेतील सहकाऱ्याची मदत घेण्याचे स्वातंत्र्य दिले जाईल.">10. आरोपपत्र प्राप्त कर्मचाऱ्याला स्वतःचा बचाव करण्याचा किंवा संस्थेच्या नियमित सेवेतील सहकाऱ्याची मदत घेण्याचे स्वातंत्र्य दिले जाईल.</span><br>
+    <span data-en="11. The committee will examine every detail of the incident, facts, witnesses, and evidence, conclude whether charges are proved, and submit an enquiry report to the Project Incharge." data-mr="11. समिती घटनेच्या प्रत्येक तपशीलात जाईल, तथ्ये, साक्षीदार आणि पुराव्यांची तपासणी करेल, आरोप सिद्ध झाले आहेत की नाही याचा निष्कर्ष काढेल आणि संबंधित प्रकल्प प्रमुखांकडे चौकशी अहवाल सादर करेल.">11. समिती घटनेच्या प्रत्येक तपशीलात जाईल, तथ्ये, साक्षीदार आणि पुराव्यांची तपासणी करेल, आरोप सिद्ध झाले आहेत की नाही याचा निष्कर्ष काढेल आणि संबंधित प्रकल्प प्रमुखांकडे चौकशी अहवाल सादर करेल.</span><br>
+    <span data-en="12. Under no circumstances can the enquiry committee recommend imposing a penalty." data-mr="12. चौकशी समिती कोणत्याही परिस्थितीत दंड लादण्याची शिफारस करू शकत नाही.">12. चौकशी समिती कोणत्याही परिस्थितीत दंड लादण्याची शिफारस करू शकत नाही.</span><br>
+    <span data-en="13. The concerned Project Incharge will review the enquiry report and decide the severity of punishment based on the committee's findings and gravity of charges as follows:" data-mr="13. संबंधित प्रकल्प प्रमुख चौकशी अहवालाची पाहणी करतील आणि समितीचे निष्कर्ष व आरोपांचे गांभीर्य याच्या आधारे कर्मचाऱ्यावर खालीलप्रमाणे शिक्षेचे प्रमाण ठरवतील:">13. संबंधित प्रकल्प प्रमुख चौकशी अहवालाची पाहणी करतील आणि समितीचे निष्कर्ष व आरोपांचे गांभीर्य याच्या आधारे कर्मचाऱ्यावर खालीलप्रमाणे शिक्षेचे प्रमाण ठरवतील:</span><br>
+    <span data-en="I. Warning" data-mr="I. ताकीद (Warning)">I. ताकीद (Warning)</span><br>
+    <span data-en="i. Censure (Eligibility for promotion consideration extended by one year)." data-mr="i. ठपका ठेवणे / परिनिंदा (Censure - पदोन्नतीच्या विचारासाठी पात्रता एक वर्षाने वाढवली जाईल).">i. ठपका ठेवणे / परिनिंदा (Censure - पदोन्नतीच्या विचारासाठी पात्रता एक वर्षाने वाढवली जाईल).</span><br>
+    <span data-en="ii. 20% salary deduction." data-mr="ii. पगारात 20% कपात.">ii. पगारात 20% कपात.</span><br>
+    <span data-en="iv. Withholding increment for one or two consecutive years." data-mr="iv. एक किंवा दोन सलग वर्षांसाठी वेतनवाढ रोखणे.">iv. एक किंवा दोन सलग वर्षांसाठी वेतनवाढ रोखणे.</span><br>
+    <span data-en="V. Dismissal from service." data-mr="V. संस्थेच्या सेवेतून हकालपट्टी (Dismissal).">V. संस्थेच्या सेवेतून हकालपट्टी (Dismissal).</span><br>
+    <span data-en="14. HR will draft the required order, obtain the signature of the Project Incharge (Disciplinary Authority), and serve it to the employee." data-mr="14. एचआर आवश्यक आदेश तयार करेल, त्यावर प्रकल्प प्रमुखांची (शिस्तभंग प्राधिकरण) स्वाक्षरी घेईल आणि कर्मचाऱ्याला बजावेल.">14. एचआर आवश्यक आदेश तयार करेल, त्यावर प्रकल्प प्रमुखांची (शिस्तभंग प्राधिकरण) स्वाक्षरी घेईल आणि कर्मचाऱ्याला बजावेल.</span>
+</p>
+
+<h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"
+    data-en="COMMON POLICY"
+    data-mr="सामान्य धोरण (COMMON POLICY)">
+    सामान्य धोरण (COMMON POLICY)
+</h2>
+
+<p class="text-start fs-5 text-primary-emphasis">
+    <b data-en="a. An employee or trainee gets separated from the service of the organization due to following reasons:" data-mr="a. खालील कारणांमुळे कर्मचारी किंवा प्रशिक्षणार्थी संस्थेच्या सेवेतून वेगळा होतो:">a. खालील कारणांमुळे कर्मचारी किंवा प्रशिक्षणार्थी संस्थेच्या सेवेतून वेगळा होतो:</b>
+</p>
+
+<p class="text-start fs-5 text-primary-emphasis">
+    <span data-en="i. Resignation" data-mr="i. राजीनामा (Resignation)">i. राजीनामा (Resignation)</span><br>
+    <span data-en="ii. Termination" data-mr="ii. सेवा समाप्ती (Termination)">ii. सेवा समाप्ती (Termination)</span><br>
+    <span data-en="iii. Superannuation" data-mr="iii. सेवानिवृत्ती (Superannuation)">iii. सेवानिवृत्ती (Superannuation)</span><br>
+    <span data-en="iv. Death" data-mr="iv. मृत्यू (Death)">iv. मृत्यू (Death)</span><br>
+</p>
+
+<h4 data-en="RESIGNATION" data-mr="राजीनामा (RESIGNATION)">राजीनामा (RESIGNATION)</h4>
+
+<p class="text-start fs-5 text-primary-emphasis">
+    <span data-en="a ) An employee wishing to resign from the service of the organization shall give 1 month prior notice of resignation as per terms of appointment or subsequent amendments." data-mr="a ) संस्थेच्या सेवेचा राजीनामा देऊ इच्छिणाऱ्या कर्मचाऱ्याला त्याच्या नियुक्तीच्या अटींनुसार किंवा त्यानंतरच्या सुधारणांनुसार १ महिना आधी राजीनाम्याची नोटीस देणे आवश्यक असेल.">a ) संस्थेच्या सेवेचा राजीनामा देऊ इच्छिणाऱ्या कर्मचाऱ्याला त्याच्या नियुक्तीच्या अटींनुसार किंवा त्यानंतरच्या सुधारणांनुसार १ महिना आधी राजीनाम्याची नोटीस देणे आवश्यक असेल.</span><br>
+    <span data-en="b ) When resignation is accepted by Department/Functional/Unit Head, but final discussion is required, Corporate HR/Site HR will conduct the final discussion." data-mr="b ) जेव्हा राजीनामा विभाग/कार्यात्मक/युनिट प्रमुखांनी स्वीकारला असेल, परंतु अंतिम चर्चेची आवश्यकता असेल, तेव्हा कॉर्पोरेट एचआर/साइट एचआर अंतिम चर्चा करतील.">b ) जेव्हा राजीनामा विभाग/कार्यात्मक/युनिट प्रमुखांनी स्वीकारला असेल, परंतु अंतिम चर्चेची आवश्यकता असेल, तेव्हा कॉर्पोरेट एचआर/साइट एचआर अंतिम चर्चा करतील.</span><br>
+    <span data-en="c ) Corporate HR/Site HR will conduct an Exit Interview to gather feedback from the resigning employee." data-mr="c ) राजीनामा दिलेल्या कर्मचाऱ्याकडून फीडबॅक घेण्याच्या उद्देशाने, कॉर्पोरेट एचआर/साइट एचआर एक्झिट इंटरव्यू (Exit Interview) घेतील.">c ) राजीनामा दिलेल्या कर्मचाऱ्याकडून फीडबॅक घेण्याच्या उद्देशाने, कॉर्पोरेट एचआर/साइट एचआर एक्झिट इंटरव्यू (Exit Interview) घेतील.</span><br>
+    <span data-en="d ) The resignation acceptance letter will indicate the relief date and advise handing over organizational property or documents, if any." data-mr="d ) राजीनामा स्वीकृती पत्रात कार्यमुक्त करण्याची तारीख दर्शविली जाईल आणि संस्थेची मालमत्ता किंवा कागदपत्रे असल्यास ती परत सोपवण्याचा सल्ला दिला जाईल.">d ) राजीनामा स्वीकृती पत्रात कार्यमुक्त करण्याची तारीख दर्शविली जाईल आणि संस्थेची मालमत्ता किंवा कागदपत्रे असल्यास ती परत सोपवण्याचा सल्ला दिला जाईल.</span><br>
+    <span data-en="e ) Full &amp; Final settlement will be subject to submission of 'NO DUES CERTIFICATE' signed by concerned Project Incharge." data-mr="e ) अंतिम हिशोब (Full &amp; Final settlement) हा संबंधित प्रकल्प प्रमुखांनी स्वाक्षरी केलेल्या 'ना-हरकत प्रमाणपत्राच्या' (NO DUES CERTIFICATE) सबमिशनच्या अधीन असेल.">e ) अंतिम हिशोब (Full &amp; Final settlement) हा संबंधित प्रकल्प प्रमुखांनी स्वाक्षरी केलेल्या 'ना-हरकत प्रमाणपत्राच्या' (NO DUES CERTIFICATE) सबमिशनच्या अधीन असेल.</span>
+</p>
+
+<h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"
+    data-en="TERMINATION"
+    data-mr="सेवा समाप्ती (TERMINATION)">
+    सेवा समाप्ती (TERMINATION)
+</h2>
+
+<p class="text-start fs-5 text-primary-emphasis">
+    <span data-en="a ) Termination of a regular employee or trainee is initiated due to prolonged absence and/or severe disciplinary action." data-mr="a ) नियमित कर्मचारी किंवा प्रशिक्षणार्थी यांची सेवा समाप्ती ही दीर्घ गैरहजेरी आणि/किंवा गंभीर शिस्तभंगाच्या कारवाईच्या कारणास्तव केली जाते.">a ) नियमित कर्मचारी किंवा प्रशिक्षणार्थी यांची सेवा समाप्ती ही दीर्घ गैरहजेरी आणि/किंवा गंभीर शिस्तभंगाच्या कारवाईच्या कारणास्तव केली जाते.</span><br>
+    <span data-en="b ) In case of termination due to disciplinary action, the employee concerned is relieved on the same day." data-mr="b ) शिस्तभंगाच्या कारवाईमुळे सेवा समाप्त झाल्यास, संबंधित कर्मचाऱ्याला त्याच दिवशी कार्यमुक्त केले जाते.">b ) शिस्तभंगाच्या कारवाईमुळे सेवा समाप्त झाल्यास, संबंधित कर्मचाऱ्याला त्याच दिवशी कार्यमुक्त केले जाते.</span>
+</p>
+
+<h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"
+    data-en="HIV AIDS POLICY"
+    data-mr="एचआयव्ही एड्स धोरण (HIV AIDS POLICY)">
+    एचआयव्ही एड्स धोरण (HIV AIDS POLICY)
+</h2>
+
+<h3 data-en="OBJECTIVE" data-mr="उद्दिष्ट (OBJECTIVE)">
+    <b data-en="OBJECTIVE" data-mr="उद्दिष्ट (OBJECTIVE)">उद्दिष्ट (OBJECTIVE)</b>
+</h3>
+
+<p class="text-start fs-5 text-primary-emphasis"
+    data-en="To create a positive and supportive attitude towards affected individuals and promote health and safety among employees."
+    data-mr="बाधित व्यक्तींप्रती सकारात्मक व सहकार्याची भावना निर्माण करणे आणि कर्मचाऱ्यांमध्ये आरोग्य व सुरक्षेला प्रोत्साहन देणे.">
+    बाधित व्यक्तींप्रती सकारात्मक व सहकार्याची भावना निर्माण करणे आणि कर्मचाऱ्यांमध्ये आरोग्य व सुरक्षेला प्रोत्साहन देणे.
+</p>
+
+<h2 class="text-start mb-5 fs-5 mt-4" style="color:#D96C4A"
+    data-en="KEY POLICY-CLAUSE"
+    data-mr="मुख्य धोरण-कलम (KEY POLICY-CLAUSE)">
+    मुख्य धोरण-कलम (KEY POLICY-CLAUSE)
+</h2>
+
+<p class="text-start fs-5 text-primary-emphasis">
+    <span data-en="a ) The organization will provide a safe and healthy working environment for employees." data-mr="a ) संस्था कर्मचाऱ्यांसाठी सुरक्षित आणि निरोगी कार्य वातावरण प्रदान करेल.">a ) संस्था कर्मचाऱ्यांसाठी सुरक्षित आणि निरोगी कार्य वातावरण प्रदान करेल.</span><br>
+    <span data-en="b ) The organization will educate employees and their families about HIV/AIDS prevention, care, and counseling." data-mr="b ) संस्था आपल्या कर्मचाऱ्यांना आणि त्यांच्या कुटुंबाला एचआयव्ही/एड्सच्या प्रतिबंध, काळजी आणि समुपदेशनाविषयी शिक्षित करेल.">b ) संस्था आपल्या कर्मचाऱ्यांना आणि त्यांच्या कुटुंबाला एचआयव्ही/एड्सच्या प्रतिबंध, काळजी आणि समुपदेशनाविषयी शिक्षित करेल.</span><br>
+    <span data-en="c ) The organization will educate employees on safe blood, blood donation, and transfusion." data-mr="c ) संस्था आपल्या कर्मचाऱ्यांना सुरक्षित रक्त, रक्तदान आणि रक्तसंक्रमणाविषयी शिक्षित करेल.">c ) संस्था आपल्या कर्मचाऱ्यांना सुरक्षित रक्त, रक्तदान आणि रक्तसंक्रमणाविषयी शिक्षित करेल.</span><br>
+    <span data-en="d ) If an employee is infected, the organization will keep the illness information confidential. Only immediate superiors will be informed to avoid medical emergencies." data-mr="d ) एखादा कर्मचारी बाधित असल्यास, संस्था आजाराविषयीची माहिती गोपनीय ठेवेल. कोणतीही वैद्यकीय आपत्कालीन परिस्थिती टाळण्यासाठी फक्त त्याच्या थेट वरिष्ठांनाच सूचित केले जाईल.">d ) एखादा कर्मचारी बाधित असल्यास, संस्था आजाराविषयीची माहिती गोपनीय ठेवेल. कोणतीही वैद्यकीय आपत्कालीन परिस्थिती टाळण्यासाठी फक्त त्याच्या थेट वरिष्ठांनाच सूचित केले जाईल.</span><br>
+    <span data-en="e ) HIV positive employees will be allowed to continue working as long as medical condition does not hinder specific work. Only if required, the employee will be shifted to another suitable position." data-mr="e ) एचआयव्ही पॉझिटिव्ह कर्मचाऱ्याला काम चालू ठेवण्याची परवानगी दिली जाईल, जोपर्यंत वैद्यकीय परिस्थिती त्याच्या विशिष्ट कामात अडथळा आणत नाही. केवळ आवश्यक असल्यास, कर्मचाऱ्याला दुसऱ्या सोयीस्कर पदावर हलवले जाईल.">e ) एचआयव्ही पॉझिटिव्ह कर्मचाऱ्याला काम चालू ठेवण्याची परवानगी दिली जाईल, जोपर्यंत वैद्यकीय परिस्थिती त्याच्या विशिष्ट कामात अडथळा आणत नाही. केवळ आवश्यक असल्यास, कर्मचाऱ्याला दुसऱ्या सोयीस्कर पदावर हलवले जाईल.</span><br>
+    <span data-en="f ) If an employee voluntarily discloses their HIV positive status, other employees will not be allowed to refuse working with them. The organization expects all employees to make them feel like family." data-mr="f ) जर एखाद्या कर्मचाऱ्याने स्वतःहून त्याचे एचआयव्ही पॉझिटिव्ह स्टेटस उघड केले, तर इतर कर्मचाऱ्यांना त्याच्यासोबत काम करण्यास नकार देण्याची परवानगी दिली जाणार नाही. संस्था अपेक्षा करते की सर्व कर्मचारी त्याला कुटुंबाचा भाग असल्याची जाणीव करून देतील.">f ) जर एखाद्या कर्मचाऱ्याने स्वतःहून त्याचे एचआयव्ही पॉझिटिव्ह स्टेटस उघड केले, तर इतर कर्मचाऱ्यांना त्याच्यासोबत काम करण्यास नकार देण्याची परवानगी दिली जाणार नाही. संस्था अपेक्षा करते की सर्व कर्मचारी त्याला कुटुंबाचा भाग असल्याची जाणीव करून देतील.</span><br>
+    <span data-en="g ) The organization will not discriminate against any employee affected by HIV/AIDS regarding promotion, training, or other benefits." data-mr="g ) संस्था एचआयव्ही/एड्स बाधित कोणत्याही कर्मचाऱ्यासोबत पदोन्नती, प्रशिक्षण किंवा इतर कोणत्याही सवलतींबाबत कोणताही भेदभाव करणार नाही.">g ) संस्था एचआयव्ही/एड्स बाधित कोणत्याही कर्मचाऱ्यासोबत पदोन्नती, प्रशिक्षण किंवा इतर कोणत्याही सवलतींबाबत कोणताही भेदभाव करणार नाही.</span><br>
+    <span data-en="h ) A person offered employment may be asked to undergo general medical examination prior to issuing appointment letter, but this will not include HIV/AIDS testing without candidate's consent." data-mr="h ) नोकरीची ऑफर मिळालेल्या व्यक्तीला नियुक्ती पत्र देण्यापूर्वी सामान्य वैद्यकीय तपासणी करण्यास सांगितले जाऊ शकते, परंतु उमेदवाराच्या संमतीशिवाय यात एचआयव्ही/एड्स चाचणीचा समावेश नसेल.">h ) नोकरीची ऑफर मिळालेल्या व्यक्तीला नियुक्ती पत्र देण्यापूर्वी सामान्य वैद्यकीय तपासणी करण्यास सांगितले जाऊ शकते, परंतु उमेदवाराच्या संमतीशिवाय यात एचआयव्ही/एड्स चाचणीचा समावेश नसेल.</span><br>
+    <span data-en="i ) The organization will encourage employees to undergo voluntary counseling and testing. However, HIV/AIDS testing will not be part of routine health checkups without employee consent." data-mr="i ) संस्था कर्मचाऱ्यांना ऐच्छिक समुपदेशन आणि चाचणीत सहभागी होण्यास प्रोत्साहित करेल. तथापि, कर्मचाऱ्याच्या संमतीशिवाय एचआयव्ही/एड्स चाचणी नियमित आरोग्य तपासणीचा भाग असणार नाही.">i ) संस्था कर्मचाऱ्यांना ऐच्छिक समुपदेशन आणि चाचणीत सहभागी होण्यास प्रोत्साहित करेल. तथापि, कर्मचाऱ्याच्या संमतीशिवाय एचआयव्ही/एड्स चाचणी नियमित आरोग्य तपासणीचा भाग असणार नाही.</span>
+</p>
+
+<p class="text-start fs-5 text-primary-emphasis"
+    data-en="(Note: The organization or HR Unit reserves the right to modify the HR Policy rules at any time as required.)"
+    data-mr="(टीप: संस्था किंवा एचआर युनिट आवश्यकतेनुसार कोणत्याही वेळी एचआर धोरणांच्या नियमांमध्ये बदल करण्याचे अधिकार राखून ठेवते.)">
+    (टीप: संस्था किंवा एचआर युनिट आवश्यकतेनुसार कोणत्याही वेळी एचआर धोरणांच्या नियमांमध्ये बदल करण्याचे अधिकार राखून ठेवते.)
+</p><br>
+
+<h2 data-en="APPROVED BY EXECUTIVE COUNCIL" data-mr="कार्यकारी परिषदेद्वारा मंजूर (APPROVED BY EXECUTIVE COUNCIL)">
+    कार्यकारी परिषदेद्वारे मंजूर (APPROVED BY EXECUTIVE COUNCIL)
+</h2><br>
+        </div>
+    </div>
+</div>
+
+{%include "footer.html"%}
+{% endblock %}

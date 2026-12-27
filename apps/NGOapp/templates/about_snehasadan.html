@@ -1,0 +1,420 @@
+{% extends 'navbar.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+    /* :root {
+            --pink: #e6005c;
+            --navy: #07162f;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: (90deg, #e6005c 20%, #e6005c 50%, #003b8f 90%);
+        } */
+
+    .topbar .nav-link {
+        color: #fff;
+        padding: .35rem .55rem;
+    }
+
+    .brand-logo {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+    }
+
+    .main-menu .nav-link {
+        color: #152238;
+        font-weight: 500;
+    }
+
+    .main-menu .nav-link:hover {
+        color: var(--pink);
+    }
+
+    .about {
+        padding: 70px 0;
+        background: #f8f9fa;
+    }
+
+    .about-container {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        box-shadow: 0 8px 20px gray;
+    }
+
+
+    .about-content {
+        flex: 1;
+    }
+
+
+    .about-img img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .about-hero-image {
+        width: 100%;
+        max-width: 100%;
+        height: 400px;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .about-content p {
+        color: #555;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .about-content li {
+        margin: 10px 0;
+        list-style: none;
+    }
+
+    .card {
+        border: 1 px solid purple;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px pink;
+        transition: 0.3s;
+    }
+
+    .circle {
+        width: 80px;
+        height: 80px;
+        margin: 20px auto;
+        border-radius: 50%;
+        background: #b8f3f5;
+        display: grid;
+        place-items: center;
+        
+    }
+
+    .profile-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 0 auto 15px;
+        
+    }
+
+    .profile-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .role {
+        color: #1aa3a3;
+        font-weight: 600;
+
+    }
+
+    .footer {
+        background: var(--navy);
+        color: #b8c2d2;
+        margin-top: 80px;
+    }
+
+    .card a:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px blue;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 10px 10px 25px rgb(18, 18, 18);
+
+    }
+
+
+    .connect-box {
+        width: min(75%, 850px);
+        min-height: 100px;
+        margin: -80px auto 0;
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #3c00ff;
+        box-shadow: 3px 2px var(--pink);
+    }
+
+    .card-content {
+        box-shadow: 0 8px 20px blue;
+    }
+
+    .footer p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 991.98px) {
+        .about-container {
+            flex-direction: column;
+        }
+
+        .about-img,
+        .about-content {
+            width: 100%;
+        }
+
+
+        @media (max-width: 575.98px) {
+            .brand-logo {
+                width: 90px;
+                height: 90px;
+            }
+
+            .about-hero-image {
+                height: 220px;
+            }
+
+            .connect-box {
+                width: calc(100% - 2rem);
+            }
+        }
+    }
+
+    @media (max-width: 576px) {
+        .about-intro {
+            padding: 36px 12px !important;
+        }
+
+        .about-intro > .container,
+        .leadership-section {
+            width: calc(100% - 24px);
+            max-width: calc(100% - 24px);
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .about-intro .about-content {
+            padding: 0 !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+        .about-intro .about-content h2 {
+            font-size: 1.45rem;
+            line-height: 1.3;
+        }
+
+        .about-intro .about-content p {
+            font-size: 1rem;
+            line-height: 1.7;
+            text-align: left;
+        }
+
+        .about-hero-section {
+            width: 100%;
+            max-width: 100%;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .about-hero-section .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .about-hero-section .col-12 {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .about-hero-image {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .leadership-section .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .leadership-section > span {
+            display: block;
+            font-size: 1.8rem !important;
+            line-height: 1.25;
+        }
+
+        .leadership-section > p {
+            margin-bottom: 1.5rem !important;
+            line-height: 1.6;
+        }
+    }
+</style>
+
+<main>
+    <div class="container my-5 about-hero-section">
+        <div class="row" style="margin-top: -45px;">
+            <div class="col-12 col-md-10 mx-auto">
+                <img src="{% static 'images/collector_office.jpeg' %}" class="about-hero-image" alt="About Amar Prerna Foundation">
+            </div>
+        </div>
+    </div>
+
+    <section class="about about-intro">
+        <div class="container">
+            <div class="about-content" style="padding: 3% 5%; margin-top: -5%; margin-bottom: -6%; ">
+
+                <h2 class="fw-bold mb-3  mt-0" style="color:#B95234;" data-en="About Amar Prerna Foundation"
+                    data-mr="अमर प्रेरणा फाउंडेशन बद्दल">About Amar Prerna Foundation </h2>
+                <p class="fs-5"
+                    data-en="As a one of the part of organization to develop unorganized woman, youth and community children. Amar Prerna Foundation, Nashik is a registered organization reg .no.MH/2817/2014/ Nashik .Trust Reg. No. F-15235 /Nashik .Date on 06 Sep 2014 .Working in Nashik District , Maharashtra .It was incepted in the year 2014 and since its inception the organization working with the people towards the economic , social ,environment ,Heath ,Social Awareness and education promotion of the woman and children .Over the last year Amar Prerna Foundation ,Nashik worked to identify the need and meet the aspiration of the rural & urban poor and weaker section through participatory approaches .The organization conducted survey in slum area . The organization take decision Awareness raising ,Community healthcare, child labour, child begging, elimination and rehabilitation, environment protection, tuberculosis, Pulse polio, Immunization Swine Flu, HIV/AIDS awareness, income generation activities, like that training for woman and skill development activities, personality Development Activities in rural and slum people, mainly the organization concentrate Woman heath, Youth and Children Education Activities, natural resources management, poverty alleviation, small family concept, woman and children development activities are the major thirst areas of the organization activities. The organization take focus to quality education to rural and urban"
+                    data-mr="संघटनेचा भाग म्हणून असंघटित महिला, तरुण आणि समुदायातील मुलांचा विकास करणे. नाशिकचे अमर प्रेरणा फाउंडेशन हे MH/2817/2014/Nashik नोंदणीकृत संस्थान आहे. ट्रस्ट नोंदणी क्रमांक F-15235/Nashik, दिनांक 06 सप्टेंबर 2014. महाराष्ट्रातील नाशिक जिल्ह्यात कार्यरत. हे संस्थान 2014 मध्ये स्थापन झाले आणि तेव्हापासून महिला आणि मुलांच्या आर्थिक, सामाजिक, पर्यावरण, आरोग्य, सामाजिक जागरूकता आणि शिक्षण संवर्धनाच्या दिशेने कार्य करत आहे. गेल्या वर्षात अमर प्रेरणा फाउंडेशन, नाशिकने ग्रामीण व शहरी गरीब व दुर्बल घटकांच्या गरजा ओळखून त्यांच्या aspirations पूर्ण करण्यासाठी सहभागी दृष्टीकोणातून काम केले. संस्थेने झोपडपट्टी क्षेत्रात सर्वेक्षण केले. संस्थेने जागरूकता वाढवणे, समुदाय आरोग्य, बालश्रम, बालभिक्षा, निर्मूलन आणि पुनर्वसन, पर्यावरण संरक्षण, tuberculosis, पोलिओ, लसीकरण, स्वाइन फ्लू, HIV/AIDS जागरूकता, उत्पन्न निर्मिती उपक्रम, महिला आणि कौशल्य विकासाच्या प्रशिक्षण, ग्रामीण आणि झोपडपट्टीतील लोकांसाठी व्यक्तिमत्त्व विकास उपक्रम यासारखे कार्य केले. मुख्यतः संस्थेचा fokus महिला आरोग्य, तरुण आणि मुले शिक्षण, नैसर्गिक संसाधन व्यवस्थापन, दारिद्र्य निर्मूलन, लहान कुटुंब संकल्पना, महिला आणि मुलांच्या विकासावर आहे. संस्थेचा मुख्य लक्ष ग्रामीण आणि शहरी भागातील दर्जेदार शिक्षणावर आहे">
+                    As a one
+                    of the part of organization to develop unorganized woman, youth and community
+                    children.
+                    Amar Prerna Foundation, Nashik is a registered organization reg .no.MH/2817/2014/ Nashik
+                    .Trust Reg. No. F-15235 /Nashik .Date on 06 Sep 2014 .Working in Nashik District ,
+                    Maharashtra .It was incepted in the year 2014 and since its inception the organization
+                    working with the people towards the economic , social ,environment ,Heath ,Social Awareness
+                    and education promotion of the woman and children .Over the last year Amar Prerna Foundation
+                    ,Nashik worked to identify the need and meet the aspiration of the rural & urban poor and
+                    weaker section through participatory approaches .The organization conducted survey in slum
+                    area . The organization take decision Awareness raising ,Community healthcare, child labour,
+                    child begging, elimination and rehabilitation, environment protection, tuberculosis, Pulse
+                    polio, Immunization Swine Flu, HIV/AIDS awareness, income generation activities, like that
+                    training for woman and skill development activities, personality Development Activities in
+                    rural and slum people, mainly the organization concentrate Woman heath, Youth and Children
+                    Education Activities, natural resources management, poverty alleviation, small family
+                    concept, woman and children development activities are the major thirst areas of the
+                    organization activities. The organization take focus to quality education to rural and urban
+                    children, the organization conducted skill development activities to Children, youth and
+                    Woman .
+                    The organization was also working with woman empowerment give vocational training and
+                    creates self-employment to woman during last year Amar Prerna Foundation , Nashik has
+                    initiated a lot of activities on Child labour ,community child , collecting scrap child
+                    ,child Begging ,child Education issues .It has mobile public opinion against child labour
+                    .child begging ,child Education by organizing various workshop, parents meeting and
+                    signature champions at local level.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5 text-center leadership-section">
+        <span class="fw-bold fs-1" style="color:#B95234;" data-en="OUR LEADERSHIP" data-mr="आमचे नेतृत्व">OUR
+            LEADERSHIP</span>
+
+        <h1 class="fw-bold fs-3" style="color: #003b8f;" data-en="Board of Trustees" data-mr="विश्वस्त मंडळ">Board of
+            Trustees</h1>
+
+        <p class="text-muted mb-5"
+            data-en="A professional body of 7 members with experience in agriculture, rural development and community empowerment."
+            data-mr="कृषी, ग्रामीण विकास आणि समुदाय सक्षमीकरणाचा अनुभव असलेल्या ७ सदस्यांची एक व्यावसायिक संस्था.">
+            A professional body of 7 members with experience in agriculture, rural development and community
+            empowerment.
+        </p>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <article class="card h-100 p-4 border-0 shadow-lg rounded-4"
+                    style="border:1px solid black; transition: 0.3s;">
+
+                    <!-- <div class="profile-circle d-flex justify-content-center align-items-center"
+                        style="overflow: hidden;">
+                        <img src="{% static 'images/homesir.jpeg' %}" alt="Profile Image"
+                            style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+ -->
+                    <div class="profile-circle" style="overflow: hidden;">
+                        <img src="{% static 'images/homesir.jpeg' %}" alt="Profile Image"
+                            style="width: 100%; height: 100%; object-fit: cover; object-position: center top;">
+                    </div>
+                    <h4 data-en="Mr. Prashant Shelar" data-mr="श्री. प्रशांत शेलार">Mr. Prashant Shelar</h4>
+                    <p class="role" data-en="Founder Chairman & Secretary" data-mr="संस्थापक अध्यक्ष आणि सचिव">Founder
+                        Chairman & Secretary</p>
+                    <p class="text-muted" data-en="Educational Qualification: B.COM" data-mr="शैक्षणिक पात्रता: बी.कॉम">
+                        Educational Qualification: B.COM</p>
+                </article>
+            </div>
+
+            <div class="col-md-4">
+                <article class="card h-100 p-4 border-0 shadow-lg rounded-4" style="border:1px solid black;">
+                    <div class="profile-circle">
+                        <img src="{% static 'images/maam1.jpeg' %}" style="object-fit:cover;">
+                    </div>
+                    <h4 data-en="Mrs. Madhuri Bhamare" data-mr="सौ. माधुरी भामरे">Mrs. Madhuri Bhamare</h4>
+                    <p class="role" data-en="President" data-mr="अध्यक्ष">President</p>
+                    <p class="text-muted" data-en="Educational Qualification: B.Ed, M.S.W"
+                        data-mr="शैक्षणिक पात्रता: बी.एड, एम.एस.डब्ल्यू">Educational Qualification: B.Ed, M.S.W</p>
+                </article>
+            </div>
+
+            <div class="col-md-4">
+                <article class="card h-100 p-4 border-0 shadow-lg rounded-4" style="border:1px solid black;">
+                    <div class="circle">M</div>
+                    <h4 data-en="Mrs. Meena Shelar" data-mr="सौ. मीना शेलार">Mrs. Meena Shelar</h4>
+                    <p class="role" data-en="Vice President" data-mr="उपाध्यक्ष">Vice President</p>
+                    <p class="text-muted" data-en="Educational Qualification: SSC" data-mr="शैक्षणिक पात्रता: एस.एस.सी">
+                        Educational Qualification: SSC</p>
+                </article>
+            </div>
+
+            <div class="col-md-4">
+                <article class="card h-100 p-4 border-0 shadow-lg rounded-4" style="border:1px solid black;">
+                    <div class="profile-circle">
+                        <img src="{% static 'images/sandip.jpeg' %}" style="object-fit: cover;">
+                    </div>
+                    <h4 data-en="Mr. Sandip Shelar" data-mr="श्री. संदीप शेलार">Mr. Sandip Shelar</h4>
+                    <p class="role" data-en="Trustee" data-mr="विश्वस्त">Trustee</p>
+                    <p class="text-muted" data-en="Educational Qualification: MBA" data-mr="शैक्षणिक पात्रता: एम.बी.ए">
+                        Educational Qualification: MBA</p>
+                </article>
+            </div>
+
+            <div class="col-md-4">
+                <article class="card h-100 p-4 border-0 shadow-lg rounded-4" style="border:1px solid black;">
+                    <div class="circle">S</div>
+                    <h4 data-en="Mrs. Snehal Deole" data-mr="सौ. स्नेहल देवळे">Mrs. Snehal Deole</h4>
+                    <p class="role" data-en="Trustee" data-mr="विश्वस्त">Trustee</p>
+                    <p class="text-muted" data-en="Educational Qualification: Graduation"
+                        data-mr="शैक्षणिक पात्रता: पदवीधर">Educational Qualification: Graduation</p>
+                </article>
+            </div>
+
+            <div class="col-md-4">
+                <article class="card h-100 p-4 border-0 shadow-lg rounded-4" style="border:1px solid black;">
+                    <div class="circle">R</div>
+                    <h4 data-en="Mr. Ramchandra Shelar" data-mr="श्री. रामचंद्र शेलार">Mr. Ramchandra Shelar</h4>
+                    <p class="role" data-en="Trustee" data-mr="विश्वस्त">Trustee</p>
+                    <p class="text-muted" data-en="Educational Qualification: HSC" data-mr="शैक्षणिक पात्रता: एच.एस.सी">
+                        Educational Qualification: HSC</p>
+                </article>
+            </div>
+
+            <div class="col-md-4">
+                <article class="card h-100 p-4 border-0 shadow-lg rounded-4" style="border:1px solid black;">
+                    <div class="circle">S</div>
+                    <h4 data-en="Mr. Sanjay Kalambe" data-mr="श्री. संजय कळंबे">Mr. Sanjay Kalambe</h4>
+                    <p class="role" data-en="Trustee" data-mr="विश्वस्त">Trustee</p>
+                    <p class="text-muted" data-en="Educational Qualification: M.A. Psychology"
+                        data-mr="शैक्षणिक पात्रता: एम.ए. मानसोपचारशास्त्र">Educational Qualification: M.A. Psychology
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+{%include "footer.html"%}
+{% endblock %}

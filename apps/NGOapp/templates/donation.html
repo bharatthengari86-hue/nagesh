@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - Amar Prerna Foundation Nashik</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .modal-overlay {
+            display: flex;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .modal-box h3 { margin-top: 0; color: #1a2a5e; text-align: center; }
+        .modal-box label { display: block; margin: 12px 0 5px; font-size: 14px; color: #444; }
+        .modal-box input {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px;
+        }
+        .razorpay-btn {
+            background: linear-gradient(90deg, #1a2a5e, #29b6f6);
+            color: white; padding: 14px 24px; border: none; border-radius: 8px;
+            font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; font-size: 15px;
+        }
+        .razorpay-btn:hover { opacity: 0.92; }
+        .razorpay-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .error-text { color: #ef4136; font-size: 13px; margin-top: 8px; display: none; }
+        .login-banner {
+            display: none;
+            background: #fff4e5;
+            color: #8a5300;
+            border: 1px solid #ffd699;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+        .login-banner a {
+            color: #1a2a5e;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Enter Your Details</h3>
+
+            {% if not request.user.is_authenticated %}
+            <div class="login-banner" id="loginBanner" style="display:block;">
+                You can fill in the details below freely. You'll be asked to
+                <a href="/login/">sign in</a> only when you proceed to pay.
+            </div>
+            {% endif %}
+
+            <label for="donorName">Full Name</label>
+            <input type="text" id="donorName" placeholder="Your name">
+
+            <label for="donorEmail">Email (receipt will be sent here)</label>
+            <input type="email" id="donorEmail" placeholder="you@example.com">
+
+            <label for="donationAmount">Amount (₹)</label>
+            <input type="number" id="donationAmount" placeholder="Enter amount" min="1">
+
+            <p class="error-text" id="errorText">Please fill all fields correctly.</p>
+            <p class="error-text" id="loginErrorText">Please login first to proceed with your donation.</p>
+
+            <button id="proceedPayBtn" class="razorpay-btn">Proceed to Pay</button>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ Change these before going live
+        const BACKEND_URL = window.location.origin;
+        const RAZORPAY_KEY_ID = "{{ razorpay_key_id|escapejs }}";
+
+        const errorText = document.getElementById('errorText');
+        const loginErrorText = document.getElementById('loginErrorText');
+        const proceedBtn = document.getElementById('proceedPayBtn');
+
+        function getCookie(name) {
+            let v = null;
+            document.cookie.split(";").forEach(function (c) {
+                c = c.trim();
+                if (c.startsWith(name + "=")) v = decodeURIComponent(c.substring(name.length + 1));
+            });
+            return v;
+        }
+
+        proceedBtn.addEventListener('click', async function () {
+            const donorName = document.getElementById('donorName').value.trim();
+            const donorEmail = document.getElementById('donorEmail').value.trim();
+            const amount = document.getElementById('donationAmount').value;
+
+            errorText.style.display = 'none';
+            loginErrorText.style.display = 'none';
+
+            if (!donorName || !donorEmail || !amount || amount <= 0) {
+                errorText.style.display = 'block';
+                return;
+            }
+
+            proceedBtn.disabled = true;
+            proceedBtn.textContent = 'Please wait...';
+
+            try {
+                const orderRes = await fetch(`${BACKEND_URL}/api/create-order/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify({ amount, donor_name: donorName, donor_email: donorEmail })
+                });
+                const order = await orderRes.json();
+
+                if (orderRes.status === 401 || order.error === 'login_required') {
+                    loginErrorText.style.display = 'block';
+                    proceedBtn.disabled = false;
+                    proceedBtn.textContent = 'Proceed to Pay';
+                    setTimeout(function () {
+                        window.location.href = '/login/?next=' + encodeURIComponent(window.location.pathname);
+                    }, 1400);
+                    return;
+                }
+
+                if (order.error) {
+                    alert("Could not create order: " + order.error);
+                    proceedBtn.disabled = false;
+                    proceedBtn.textContent = 'Proceed to Pay';
+                    return;
+                }
+
+                const options = {
+                    key: RAZORPAY_KEY_ID,
+                    amount: order.amount,
+                    currency: "INR",
+                    name: "Amar Prerna Foundation Nashik",
+                    description: "Donation",
+                    order_id: order.id,
+                    prefill: { name: donorName, email: donorEmail },
+                    theme: { color: "#1a2a5e" },
+                    handler: async function (response) {
+                        const verifyRes = await fetch(`${BACKEND_URL}/api/verify-payment/`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRFToken': getCookie('csrftoken'),
+                            },
+                            body: JSON.stringify({ ...response, donor_name: donorName, donor_email: donorEmail })
+                        });
+                        const result = await verifyRes.json();
+
+                        if (result.status === "success") {
+                            const successMessage = result.email_sent
+                                ? "Aapka donation safal ho gaya hai. Receipt aapke email par bhej di gayi hai."
+                                : "Payment successful hua, lekin receipt email nahi ja saki. Kripya website owner se contact karein.";
+                            if (result.receipt_url) {
+                                window.location.href = '/donate/?payment=success&email_sent=' + result.email_sent;
+                                return;
+                            }
+                            alert(successMessage);
+                            window.location.href = '/donate/';
+                        } else if (result.error === 'login_required') {
+                            alert("Please login to complete your donation.");
+                            window.location.href = '/login/?next=' + encodeURIComponent(window.location.pathname);
+                        } else {
+                            alert("Payment verification failed. Agar paise kat gaye hain to hume contact karo.");
+                        }
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            proceedBtn.disabled = false;
+                            proceedBtn.textContent = 'Proceed to Pay';
+                        }
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.on('payment.failed', function (response) {
+                    alert("Payment failed: " + response.error.description);
+                });
+                rzp.open();
+
+            } catch (err) {
+                alert("Kuch gadbad ho gayi: " + err.message);
+                proceedBtn.disabled = false;
+                proceedBtn.textContent = 'Proceed to Pay';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

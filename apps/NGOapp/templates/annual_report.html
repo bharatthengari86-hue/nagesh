@@ -1,0 +1,108 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+     <style>
+        .pagination { justify-content: flex-end; margin-top: 15px; margin-bottom: 0; }
+        thead { background: #0F4C5C; color: #F7F3EB; }
+        .tender-link { text-decoration: none; color: #0F4C5C; font-weight: 500; }
+        .tender-link:hover { text-decoration: underline; color:#D96C4A; }
+        .btn-danger-custom { background-color: #0F4C5C; color: #F7F3EB; border: none; transition: all 0.2s ease-in-out; }
+        .btn-danger-custom:hover { background-color: #D96C4A; color: #F7F3EB; box-shadow: 0 4px 12px #F7F3EB; }
+        .btn-danger-custom:active { transform: scale(0.95); background-color: #0F4C5C; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important; }
+        @media (max-width: 576px) {
+
+    .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+}
+    </style>
+
+    <section class="banner" style="margin-top:-21px; min-height: 300px;">
+        <div class="banner-box text-center text-md-start mb-4 mb-md-0">
+            <h1 class="fw-bold text-dark m-0" style="font-size:x-large; padding-top: 10%;" data-en="Annual Report" data-mr="वार्षिक अहवाल">Annual Report</h1>
+            <div class="mt-3 text-white-50 small d-flex justify-content-center justify-content-md-start align-items-center" style="padding-top: 10%;">
+                <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}" data-en="Home" data-mr="मुखपृष्ठ">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'about_snehasadan' %}" data-en="About Us" data-mr="आमच्या विषयी">About Us</a></li>
+                        <li class="breadcrumb-item text-light active" aria-current="page" data-en="Annual Report" data-mr="वार्षिक अहवाल">Annual Report</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <div class="banner-box text-center text-md-end" style="margin-left: 30%;">
+            <h1 class="fw-bold text-center text-white m-0" data-en="Lets Connect &amp;" data-mr="आमच्याशी जोडून जा आणि">Lets Connect &amp;</h1>
+            <h1 class="fw-bold text-center m-0" style="color: #e6005c; font-size: xx-large; text-align: center;" data-en="Build Together" data-mr="एकत्र उभारूया">Build Together</h1>
+            <div class="mt-2 d-flex justify-content-center justify-content-md-center">
+                <span class="text-center text-md-center" style="color: #dee2e6; font-size: calc(12px + 0.2vw); max-width: 480px; display: block; line-height: 1.5;">
+                    <span data-en="Whether you are a Director or represent a government agency, corporate CSR team, development bank, or simply want to support rural &amp; Urban communities - we'd love to hear from you." data-mr="तुम्ही संचालक असाल, सरकारच्या संस्थेचे प्रतिनिधित्व करत असाल, कॉर्पोरेट CSR टीम असाल, विकास बँकेचे प्रतिनिधित्व करत असाल किंवा फक्त ग्रामीण आणि शहरी समुदायांना सहाय्य करण्याची इच्छा असाल तर - आम्हाला तुमचे मत ऐकायला आवडेल.">Whether you are a Director or represent a government agency, corporate CSR team, development bank, or simply want to support rural &amp; Urban communities -<br> we'd love to hear from you.</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" style="margin-top:-40px;">
+        <div class="container">
+            <div class="d-flex justify-content-end mb-4">
+                <a href="#" class="btn btn-danger-custom rounded-pill px-4 py-2 fw-bold shadow-sm">
+                    <span data-en="Annual Report" data-mr="वार्षिक अहवाल">Annual Report</span>
+                </a>
+            </div>
+
+            <div class="bg-white p-4 border rounded shadow-sm mb-4">
+                <form style="max-width: 400px;" method="get" action="{% url 'annual_report' %}">
+                    <label for="titleSearch" class="form-label fw-bold text-secondary" data-en="Title" data-mr="शीर्षक">Title</label>
+                    <div class="input-group">
+                            <input type="search" id="titleSearch" name="q" value="{{ search_query }}" class="form-control" placeholder="Search..." data-en="Search..." data-mr="शोधा...">
+                            <button class="btn btn-danger-custom px-4" type="submit" data-en="Search" data-mr="शोधा">Search</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bg-white border rounded shadow-sm p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle m-0">
+                        <thead>
+                            <tr>
+                                <th data-en="Sr.No." data-mr="क्र.">Sr.No.</th>
+                                <th data-en="Title" data-mr="शीर्षक">Title</th>
+                                <th data-en="Description" data-mr="वर्णन">Description</th>
+                                <th data-en="Date" data-mr="तारीख">Date</th>
+                                <th data-en="Link" data-mr="लिंक">Link</th>
+                                <th data-en="Document" data-mr="दस्तऐवज">Document</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for report in reports %}
+                            <tr>
+                                <td class="text-center">{{ reports.start_index|add:forloop.counter0 }}</td>
+                                <td><a href="{% url 'view_file' 'annual_reports' report.id %}" target="_blank" class="tender-link"
+                                       data-en="{{ report.title_en }}" data-mr="{{ report.title_mr|default:report.title_en }}">{{ report.title_en }}</a></td>
+                                <td class="text-center" data-en="{{ report.description_en|default:'-' }}" data-mr="{{ report.description_mr|default:report.description_en|default:'-' }}">
+                                    {{ report.description_en|default:"-" }}</td>
+                                <td class="text-center">{{ report.published_date|date:"d/m/Y" }}</td>
+                                <td class="text-center"><a href="{% url 'view_file' 'annual_reports' report.id %}" target="_blank" class="tender-link" data-en="View" data-mr="पहा">View</a></td>
+                                <td class="text-center"><a href="{% url 'download_file' 'annual_reports' report.id %}" class="tender-link" data-en="Download" data-mr="डाउनलोड करा">Download</a></td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="6" class="text-center text-muted py-4">No annual reports published yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% include "includes/pagination.html" with page_obj=reports %}
+            </div>
+        </div>
+    </section>
+
+{%include "footer.html"%}
+{% endblock %}

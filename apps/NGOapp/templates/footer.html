@@ -1,0 +1,494 @@
+<style>
+    /* =========================
+   FOOTER RESPONSIVE CSS
+   ========================= */
+
+/* Large Desktop */
+@media (min-width: 1200px) {
+    .bd-footer > .container:first-child {
+        width: 75% !important;
+    }
+
+    .bd-footer > .container:nth-child(2) {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+
+/* Laptop / Medium Desktop */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .bd-footer > .container:first-child {
+        width: 85% !important;
+    }
+
+    .bd-footer > .container:nth-child(2) {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 991px) {
+    .bd-footer > .container:first-child {
+        width: 90% !important;
+        margin-top: -60px !important;
+    }
+
+    .bd-footer > .container:nth-child(2) {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+    }
+
+    .bd-footer .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .bd-footer .col-lg-4,
+    .bd-footer .col-lg-2 {
+        margin-bottom: 25px;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 767px) {
+
+    /* Stay Connected Box */
+    .bd-footer > .container:first-child {
+        width: 92% !important;
+        min-height: auto !important;
+        margin-top: -50px !important;
+        padding: 18px 12px !important;
+
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    .bd-footer > .container:first-child h4 {
+        margin-right: 0 !important;
+        margin-bottom: 10px !important;
+        white-space: normal !important;
+    }
+
+    .bd-footer > .container:first-child > div {
+        flex-wrap: wrap;
+    }
+
+
+    /* Main Footer Container */
+    .bd-footer > .container:nth-child(2) {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 30px 0 0 0 !important;
+        padding: 0 !important;
+    }
+
+    .bd-footer > .container:nth-child(2) .row,
+    .bd-footer > .container:nth-child(2) .container-fluid {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+
+    /* Footer Columns */
+    .bd-footer .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .bd-footer .col-lg-4,
+    .bd-footer .col-lg-2,
+    .bd-footer .col-md-6,
+    .bd-footer .col-md-8,
+    .bd-footer .col-md-4 {
+        width: 100% !important;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+
+    /* Empty first column */
+    .bd-footer .col-lg-2.col-md-12 {
+        display: none;
+    }
+
+
+    /* Address */
+    .bd-footer .col-lg-4 p {
+        margin-bottom: 10px;
+        word-break: break-word;
+    }
+
+
+    /* Footer headings */
+    .bd-footer h5 {
+        margin-bottom: 15px;
+    }
+
+
+    /* Footer links */
+    .bd-footer .footer-menu {
+        padding-left: 0;
+        margin-bottom: 20px;
+    }
+
+    .bd-footer .footer-menu li {
+        margin-bottom: 7px;
+    }
+
+
+    /* Bottom links */
+    .bd-footer .container-fluid {
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .bd-footer .container-fluid .col-12 {
+        line-height: 2;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+
+    /* Copyright */
+    .bd-footer .col-md-8,
+    .bd-footer .col-md-4 {
+        text-align: center !important;
+    }
+
+
+    /* Prevent long text from overflowing */
+    .bd-footer a,
+    .bd-footer span,
+    .bd-footer small,
+    .bd-footer p {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+
+
+    /* Horizontal line */
+    .bd-footer hr {
+        width: 100% !important;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+}
+
+
+/* Very Small Mobile */
+@media (max-width: 400px) {
+
+    .bd-footer > .container:first-child {
+        width: 94% !important;
+        padding: 15px 10px !important;
+    }
+
+    .bd-footer > .container:first-child h4 {
+        font-size: 20px;
+    }
+
+    .bd-footer > .container:first-child i {
+        font-size: 26px !important;
+    }
+
+    .bd-footer {
+        font-size: 14px;
+    }
+
+    .bd-footer h5 {
+        font-size: 16px !important;
+    }
+
+    .bd-footer .container-fluid .col-12 {
+        font-size: 13px;
+    }
+}
+</style>
+
+<footer class="bd-footer pt-5 mt-5" style="background-color:oklch(0.21 0.034 264.665); margin-bottom: 0; margin-left: 0 !important; margin-right: 0 !important; width: 100%; max-width: 100%;">
+
+        <div class="container rounded d-flex flex-column flex-sm-row
+                align-items-center justify-content-center gap-3" style="width:75%; min-height:100px; border:1px solid #e6005c;
+                margin-top:-80px; background-color:#ffffff;
+                box-shadow:3px 2px #e6005c; padding:20px;">
+
+            <h4 class="mb-0 me-sm-3" style="white-space:nowrap;" data-en="Stay Connected" data-mr="आमच्याशी जोडले रहा">
+                Stay Connected
+            </h4>
+
+            <div class="d-flex align-items-center justify-content-center gap-3">
+
+                <a href="https://www.facebook.com/share/18uRgwk7yz/" target="_blank" aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook" style="font-size:30px;"></i>
+
+                </a>
+
+
+                <a href="https://www.instagram.com/snehsadan_foundation?igsh=MWk1b2gzODIwNHloMQ==" target="_blank"
+                    aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram" style="font-size:30px;"></i>
+
+                </a>
+
+
+                <a href="https://www.linkedin.com/in/snehsadan-foundation-4b0bb2424?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                    target="_blank" aria-label="LinkedIn">
+
+                    <i class="fa-brands fa-linkedin-in" style="font-size:30px;"></i>
+
+                </a>
+
+
+                <a href="https://x.com/SNEHSADAN2014" target="_blank" aria-label="Twitter">
+<i class="fa-brands fa-x-twitter" style="font-size:30px;"></i>
+                   
+
+                </a>
+
+            </div>
+        </div>
+
+        <div class="container" style="margin: 30px 0 0 0; padding: 0; width: 100%;">
+            <div class="row" style="margin: 0;">
+
+
+                <div class="col-lg-2 col-md-12 mb-4">
+
+                </div>
+
+                <!-- Address -->
+                <div class="col-lg-4 col-md-6 mb-4"
+                    style="font:16px poppins sans-serif; color:oklch(0.707 0.022 261.325);">
+
+                    <h5 style="color:white;"><b data-en="Amar Prerna Foundation, NASHIK" data-mr="अमर प्रेरणा फाउंडेशन, नाशिक">Amar Prerna Foundation, NASHIK</b></h5>
+
+                    <p>
+                        Office Add: 1 & 2, Ganga Niwas,
+                        Vir Savarkar Nagar,
+                        Ashok Nagar, Satpur,
+                        Nashik - 422012
+                    </p>
+
+                    <p>
+                        <i class="fa fa-phone"></i>
+                        +91 9011197777 / 9011230555
+                    </p>
+
+                    <p>
+                        <i class="fa fa-envelope"></i>
+                        snehsadanfoundation@gmail.com
+                    </p>
+
+                    <p>
+                        <i class="fa fa-globe"></i>
+                        www.snehsadanfoundation.org
+                    </p>
+
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 mb-4">
+
+                    <h5 style="font:18px poppins sans-serif;color:white;"><b data-en="QUICK LINKS" data-mr="त्वरित दुवे">QUICK LINKS</b></h5>
+
+                    <ul class="list-unstyled footer-menu">
+
+                        <li>
+                            <a href="{% url 'home' %}">
+                                <span data-en="Home" data-mr="मुखपृष्ठ">Home</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'about_snehasadan' %}">
+                                <span data-en="About Us" data-mr="आमच्या विषयी">About Us</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'directory' %}">
+                                <span data-en="Admin" data-mr="प्रशासन">Admin</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'tenders' %}">
+                                <span data-en="Procurement" data-mr="खरेदी">Procurement</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'photo_gallery' %}">
+                                <span data-en="Media" data-mr="मिडिया">Media</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'hiv_aids_prevention' %}">
+                                <span data-en="Area Of Works" data-mr="कामाच्या क्षेत्रे">Area Of Works</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'health' %}">
+                                <span data-en="Core Activity" data-mr="मूलभूत कार्य">Core Activity</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'contact' %}">
+                                <span data-en="Contact Us" data-mr="आमच्याशी संपर्क साधा">Contact Us</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'news' %}">
+                                <span data-en="Latest Updates" data-mr="नवीन अपडेट">Latest Updates</span>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Social Benefit -->
+                <div class="col-lg-2 col-md-6 mb-4">
+
+                    <h5 style="font:18px poppins sans-serif; color:white;"><b data-en="SOCIAL BENEFIT" data-mr="सामाजिक फायदा">SOCIAL BENEFIT</b></h5>
+
+                    <ul class="list-unstyled footer-menu">
+
+                        <li>
+                            <a href="{% url 'womens_child_welfare' %}">
+                                <span data-en="Women Empowerment" data-mr="महिला सक्षमीकरण">Women Empowerment</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'womens_child_welfare' %}">
+                                <span data-en="Child Welfare" data-mr="मुलांचे कल्याण">Child Welfare</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'health' %}">
+                                <span data-en="Health Programs" data-mr="आरोग्य कार्यक्रम">Health Programs</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'education' %}">
+                                <span data-en="Education Promotion" data-mr="शिक्षण संवर्धन">Education Promotion</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'community_outreach' %}">
+                                <span data-en="Community Support" data-mr="समुदाय सहाय्य">Community Support</span>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Awareness -->
+                <div class="col-lg-2 col-md-6 mb-4">
+
+                    <h5 style="font:18px poppins sans-serif; color:white;"><b data-en="AWARENESS" data-mr="जागरूकता">AWARENESS</b></h5>
+
+                    <ul class="list-unstyled footer-menu">
+
+                        <li>
+                            <a href="{% url 'hiv_aids_prevention' %}">
+                                <span data-en="HIV/AIDS" data-mr="एचआयव्ही/एड्स">HIV/AIDS</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'hiv_aids_prevention' %}">
+                                <span data-en="Drug Awareness" data-mr="मादक पदार्थाविषयी जागरूकता">Drug Awareness</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'health' %}">
+                                <span data-en="Blood Donation" data-mr="रक्तदान">Blood Donation</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'womens_child_welfare' %}">
+                                <span data-en="Women Safety" data-mr="महिला सुरक्षितता">Women Safety</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'womens_child_welfare' %}">
+                                <span data-en="Child Labor" data-mr="बालश्रम">Child Labor</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'health' %}">
+                                <span data-en="Hepatitis B Immunization" data-mr="हिपॅटायटीस बी लसीकरण">Hepatitis B Immunization</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'care_support_service' %}">
+                                <span data-en="Elimination and Rehabilitation" data-mr="निराकरण आणि पुनर्वसन">Elimination and Rehabilitation</span>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+
+
+            <div class="container-fluid" style="padding: 0; margin: 0; width: 100%;">
+
+                <!-- Top Links -->
+                <div class="row" style="margin: 0;">
+                    <div class="col-12 text-center">
+                        <a href="#" class="text-white text-decoration-none" data-en="Privacy Policy" data-mr="गोपनीयता धोरण">Privacy Policy</a> |
+                        <a href="#" class="text-white text-decoration-none" data-en="Terms & Conditions" data-mr="अटी आणि शर्ती">Terms & Conditions</a> |
+                        <a href="#" class="text-white text-decoration-none" data-en="Disclaimer" data-mr="अस्वीकरण">Disclaimer</a> |
+                        <a href="#" class="text-white text-decoration-none" data-en="Campus Mail" data-mr="कॅम्पस मेल">Campus Mail</a> |
+                        <a href="#" class="text-white text-decoration-none" data-en="User Management" data-mr="वापरकर्ता व्यवस्थापन">User Management</a>
+                    </div>
+                </div>
+
+                <hr style="color:oklch(0.707 0.022 261.325); width:100%; margin: 0;">
+
+                <!-- Bottom -->
+                <div class="row align-items-center" style="color:oklch(0.707 0.022 261.325); padding: 10px 0 0 0; margin: 0;">
+                    <div class="col-md-8 text-center text-md-start">
+                        <span data-en="Copyright © 2026 Snehasadan Foundation Nashik. All Rights Reserved." data-mr="कॉपिराइट © 2026 स्नेहसदन फाउंडेशन नाशिक. सर्व हक्क राखीव.">Copyright © 2026 Snehasadan Foundation Nashik. All Rights Reserved.</span>
+                    </div>
+
+                    <div class="col-md-4 text-center text-md-end">
+                        <small data-en="Last Updated : {{ footer_last_updated|date:'d/m/Y' }}" data-mr="अंतिम अद्यतन : {{ footer_last_updated|date:'d/m/Y' }}">Last Updated : {{ footer_last_updated|date:'d/m/Y' }}</small><br>
+                        <small data-en="Visitors : {{ visitor_count }}" data-mr="भेट देणारे : {{ visitor_count }}">Visitors : {{ visitor_count }}</small>
+                    </div>
+                </div>
+
+            </div>
+    </footer>

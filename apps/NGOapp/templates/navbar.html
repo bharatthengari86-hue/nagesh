@@ -1,0 +1,2363 @@
+{% load static %}
+{% load i18n %}
+
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+        crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer">
+
+    <title>{% block title %}Home{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=20260824">
+    <link rel="stylesheet" href="{% static 'css/home-theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animation.css' %}">
+
+    <script src="{% static 'js/animation.js' %}"></script>
+    <script src="{% static 'js/font-size.js' %}"></script>
+    <script src="{% static 'js/translation.js' %}"></script>
+
+
+    <!-- =====================================================
+         MOBILE NAVBAR CSS
+         ===================================================== -->
+
+    <style>
+
+       /* =========================================================
+   MOBILE NAVBAR - DEFAULT HIDDEN
+   ========================================================= */
+
+.mnav-mobile-only {
+    display: none;
+}
+
+
+/* =========================================================
+   MOBILE ONLY
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .modal-backdrop {
+        z-index: 100000 !important;
+    }
+
+    .modal {
+        z-index: 100001 !important;
+    }
+
+    .modal-dialog {
+        width: calc(100% - 1rem);
+        max-width: none;
+        min-height: calc(100% - 1rem);
+        margin: 0.5rem auto;
+    }
+
+    .modal-dialog-centered {
+        display: flex;
+        align-items: center;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-height: calc(100vh - 1rem);
+        overflow-y: auto;
+    }
+
+    .mnav-mobile-only {
+        display: block !important;
+        width: 100%;
+        position: relative;
+        z-index: 99999;
+    }
+
+    .mnav-top-bar {
+        background-color: #0F4C5C !important;
+        width: 100%;
+        min-height: 72px;
+
+        padding: 7px 10px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mnav-top-bar .mnav-left {
+        width: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        white-space: nowrap;
+    }
+
+    .mnav-top-bar .mnav-right {
+        width: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        white-space: nowrap;
+
+        margin-top: 7px;
+    }
+
+    .mnav-top-bar a,
+    .mnav-top-bar button {
+        color: white !important;
+        background: transparent !important;
+        border: none !important;
+
+        font-size: 0.8125rem;
+
+        padding: 2px 5px;
+
+        text-decoration: none;
+    }
+
+
+    /* LOGO */
+
+    .mnav-logo-row {
+        background: white !important;
+
+        width: 100%;
+
+        padding: 10px 10px 8px;
+
+        display: flex;
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 4px;
+    }
+
+    .mnav-logo-row img:first-child {
+        width: 64px !important;
+        height: auto !important;
+    }
+
+    .mnav-logo-row img:last-child {
+        width: min(250px, 78%) !important;
+        height: auto !important;
+    }
+
+
+    /* DONATE + SEARCH */
+
+    .mnav-action-row {
+        background: white !important;
+
+        width: 100%;
+
+        padding: 8px 16px 12px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 10px;
+    }
+
+    .mnav-pill-btn {
+        background: #0F4C5C !important;
+        color: white !important;
+
+        border-radius: 30px;
+
+        padding: 10px 18px;
+
+        text-decoration: none;
+
+        flex: 1;
+
+        text-align: center;
+
+        font-size: 0.95rem;
+    }
+
+    .mnav-search-circle {
+        width: 46px !important;
+        height: 46px !important;
+
+        min-width: 46px !important;
+
+        border-radius: 50%;
+
+        background: white !important;
+
+        border: 1px solid #ddd;
+
+        color: black !important;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    /* BLACK MENU */
+
+    .mnav-menu-bar {
+        width: 100%;
+
+        min-height: 76px;
+
+        background: #000 !important;
+
+        color: white !important;
+
+        border: none !important;
+
+        border-radius: 0 !important;
+
+        padding: 0 24px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: space-between;
+
+        font-size: 1.6875rem;
+
+        position: relative;
+
+        z-index: 100000;
+    }
+
+
+    /* MENU */
+
+    .mnav-pills-collapse {
+        width: 100%;
+
+        background: white !important;
+
+        position: relative;
+
+        z-index: 99999;
+
+        box-shadow: 0 5px 15px rgba(0,0,0,.15);
+    }
+
+
+    .mnav-pills-collapse .nav {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        padding: 0;
+        margin: 0;
+    }
+
+
+    .mnav-pills-collapse .nav-item {
+        width: 100%;
+
+        border-bottom: 1px solid #eee;
+    }
+
+
+    .mnav-pills-collapse .nav-link {
+        width: 100%;
+
+        color: #222 !important;
+
+        background: white !important;
+
+        padding: 14px 18px;
+
+        border-radius: 0 !important;
+
+        text-align: left;
+
+        font-size: 1rem;
+    }
+
+    /* DROPDOWN */
+
+    .mnav-pills-collapse .dropdown-menu {
+        position: static !important;
+
+        width: 100%;
+
+        margin: 0 !important;
+
+        padding: 0;
+
+        border: none !important;
+
+        border-radius: 0 !important;
+
+        background: #0F4C5C !important;
+
+        box-shadow: none !important;
+
+        transform: none !important;
+    }
+
+
+    .mnav-pills-collapse .dropdown-item {
+        width: 100%;
+
+        padding: 12px 32px;
+
+        color: #222 !important;
+
+        background: #f7f7f7 !important;
+
+        white-space: normal;
+    }
+
+    .user-profile-menu.show {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .mnav-top-bar .user-profile-menu .dropdown-item,
+    .d-none.d-lg-block > nav:first-child .user-profile-menu .dropdown-item {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: #000 !important;
+    }
+
+    .account-visible-link {
+        color: #000 !important;
+        text-decoration: none;
+    }
+
+    .account-visible-link:hover,
+    .account-visible-link:focus {
+        color: #000 !important;
+        text-decoration: underline;
+    }
+
+    /* NESTED DROPDOWN */
+
+    .mnav-pills-collapse .dropdown-submenu > .dropdown-menu {
+        display: none;
+    }
+
+    .mnav-pills-collapse .dropdown-submenu > .dropdown-menu.show {
+        display: block;
+    }
+
+    .mnav-pills-collapse
+    .dropdown-submenu
+    > .dropdown-menu
+    .dropdown-item {
+        padding-left: 52px;
+
+        background: #eeeeee !important;
+    }
+
+
+    /* HAMBURGER */
+
+    .mnav-hamburger {
+        width: 36px;
+        height: 29px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: space-between;
+    }
+
+    .mnav-hamburger span {
+        width: 36px;
+        height: 4px;
+
+        background: white;
+
+        border-radius: 2px;
+    }
+
+
+    /* SEARCH */
+
+    .mnav-search-form-mobile {
+        display: none;
+
+        background: white;
+
+        padding: 0 16px 15px;
+    }
+
+    .mnav-search-form-mobile.mnav-open {
+        display: block;
+    }
+}
+/* =========================================================
+   DESKTOP TOP NAVBAR - ORIGINAL RED COLOR
+   ========================================================= */
+
+@media (min-width: 992px) {
+
+    /* Feedback / A / English / Marathi / Login bar */
+    .d-none.d-lg-block > nav:first-child {
+        background-color: #0F4C5C !important;
+    }
+
+    /* Saare links white */
+    .d-none.d-lg-block > nav:first-child a,
+    .d-none.d-lg-block > nav:first-child button {
+        color: #ffffff !important;
+    }
+
+    /* Hover par bhi white */
+    .d-none.d-lg-block > nav:first-child a:hover,
+    .d-none.d-lg-block > nav:first-child button:hover {
+        color: #ffffff !important;
+    }
+
+    .d-none.d-lg-block > nav:first-child .user-profile-menu .dropdown-item {
+        color: #000 !important;
+    }
+
+}
+    </style>
+
+    {% block extra_head %}{% endblock %}
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     MOBILE NAVBAR
+     ========================================================= -->
+
+<div class="mnav-mobile-only">
+
+
+    <!-- =====================================================
+         TOP RED BAR
+         ===================================================== -->
+
+    <div class="mnav-top-bar">
+
+
+        <!-- FIRST LINE -->
+
+        <div class="mnav-left">
+
+            <a href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#feedbackModal"
+                data-en="Feedback"
+                data-mr="प्रतिसाद">
+                Feedback
+            </a>
+
+            <span class="mnav-divider">|</span>
+
+            <a id="font-normal-m"
+                href="#"
+                data-en="A"
+                data-mr="अ">
+                A
+            </a>
+
+            <a id="font-increase-m"
+                href="#"
+                data-en="A+"
+                data-mr="अ+">
+                A+
+            </a>
+
+            <a id="font-decrease-m"
+                href="#"
+                data-en="A-"
+                data-mr="अ-">
+                A-
+            </a>
+
+        </div>
+
+
+        <!-- SECOND LINE -->
+
+        <div class="mnav-right">
+
+
+            <!-- English -->
+
+            <form action="{% url 'set_language' %}"
+                method="post"
+                style="display:inline;">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                    name="next"
+                    value="{{ request.path }}">
+
+                <button type="submit"
+                    name="language"
+                    value="en"
+                    data-lang="en"
+                    data-language-btn
+                    data-en="English"
+                    data-mr="इंग्रजी">
+
+                    English
+
+                </button>
+
+            </form>
+
+
+            <span class="mnav-divider">|</span>
+
+
+            <!-- Marathi -->
+
+            <form action="{% url 'set_language' %}"
+                method="post"
+                style="display:inline;">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                    name="next"
+                    value="{{ request.path }}">
+
+                <button type="submit"
+                    name="language"
+                    value="mr"
+                    data-lang="mr"
+                    data-language-btn
+                    data-en="Marathi"
+                    data-mr="मराठी">
+
+                    Marathi
+
+                </button>
+
+            </form>
+
+
+            <span class="mnav-divider">|</span>
+
+
+            <!-- Login / User -->
+
+            {% if user.is_authenticated and not user.is_staff %}
+
+            <div class="dropdown">
+
+                    <a href="#"
+                        id="userMenuDropdownMobile"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+
+                        <i class="fa-solid fa-circle-user"></i>
+
+                        {{ user.first_name|default:user.email }}
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end user-profile-menu"
+                        aria-labelledby="userMenuDropdownMobile">
+
+                        <li>
+                            <span class="dropdown-item-text text-muted small">
+                                {{ user.email }}
+                            </span>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item text-black"
+                                href="{% url 'logout' %}">
+                                Logout
+                            </a>
+                        </li>
+
+                    </ul>
+
+            </div>
+
+            {% else %}
+
+            <a href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#authModal"
+                data-en="Login"
+                data-mr="लॉगिन">
+
+                Login
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         LOGO
+         ===================================================== -->
+
+    <div class="mnav-logo-row">
+
+        <img src="{% static 'images/Snehsadan Logo.jpg' %}?v=20261224"
+            alt="Amar Prerna Foundation Logo">
+
+        <img src="{% static 'images/snehasadan_name.jpeg' %}?v=20261224"
+            alt="Amar Prerna Foundation">
+
+    </div>
+
+
+
+    <!-- =====================================================
+         DONATE + SEARCH
+         ===================================================== -->
+
+    <div class="mnav-action-row">
+
+
+        <a href="{% url 'donate' %}"
+            class="mnav-pill-btn"
+            data-en="Donate"
+            data-mr="दान करा">
+
+            Donate
+
+        </a>
+
+
+        <button type="button"
+            class="mnav-search-circle"
+            id="mnavSearchToggle"
+            aria-label="Search"
+            data-label-en="Search"
+            data-label-mr="शोधा">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MOBILE SEARCH
+         ===================================================== -->
+
+    <div class="mnav-search-form-mobile"
+        id="mnavSearchForm">
+
+        <form method="get"
+            action="{% url 'site_search' %}">
+
+            <div class="input-group">
+
+                <input class="form-control"
+                    type="search"
+                    name="q"
+                    placeholder="Search"
+                    aria-label="Search"
+                    data-en="Search"
+                    data-mr="शोधा"
+                    autocomplete="off"
+                    required>
+
+                <button type="submit"
+                    class="mnav-search-submit">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         BLACK MENU BAR
+         ===================================================== -->
+
+    <button class="mnav-menu-bar"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mnavPillsCollapse"
+        aria-expanded="false"
+        aria-controls="mnavPillsCollapse">
+
+        <span data-en="Menu"
+            data-mr="मेनू">
+
+            Menu
+
+        </span>
+
+
+        <span class="mnav-hamburger">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </span>
+
+    </button>
+
+
+
+    <!-- =====================================================
+         MOBILE MENU
+         ===================================================== -->
+
+    <div class="collapse mnav-pills-collapse"
+        id="mnavPillsCollapse">
+
+
+        <ul class="nav nav-pills">
+
+
+            <!-- HOME -->
+
+            <li class="nav-item">
+
+                <a href="{% url 'home' %}"
+                    class="nav-link"
+                    data-en="Home"
+                    data-mr="मुखपृष्ठ">
+
+                    Home
+
+                </a>
+
+            </li>
+
+
+
+            <!-- ABOUT -->
+
+            <li class="nav-item dropdown">
+
+    <a class="nav-link dropdown-toggle"
+       href="#"
+       data-bs-toggle="dropdown"
+       aria-expanded="false"
+       data-en="About Us"
+       data-mr="आमच्या विषयी">
+
+        About Us
+
+    </a>
+
+
+    <ul class="dropdown-menu">
+
+        <li>
+            <a class="dropdown-item"
+               href="{% url 'about_snehasadan' %}"
+               data-en="About Amar Prerna Foundation"
+               data-mr="अमर प्रेरणा फाउंडेशन विषयी">
+
+                About Amar Prerna Foundation
+
+            </a>
+        </li>
+
+
+        <li>
+            <a class="dropdown-item"
+               href="{% url 'vision_mission' %}"
+               data-en="Vision & Mission"
+               data-mr="दृष्टिकोन आणि ध्येय">
+
+                Vision & Mission
+
+            </a>
+        </li>
+
+
+        <li>
+            <a class="dropdown-item"
+               href="{% url 'goals_objectives' %}"
+               data-en="Goals and Objectives"
+               data-mr="ध्येय आणि उद्दिष्टे">
+
+                Goals and Objectives
+
+            </a>
+        </li>
+
+
+        <li>
+            <a class="dropdown-item"
+               href="{% url 'annual_report' %}"
+               data-en="Annual Report"
+               data-mr="वार्षिक अहवाल">
+
+                Annual Report
+
+            </a>
+        </li>
+
+
+        <!-- =========================================
+             NESTED POLICIES
+             ========================================= -->
+
+        <li class="dropdown-submenu">
+
+            <a href="#"
+               class="dropdown-item dropdown-toggle"
+               data-en="Policies & Guidelines"
+               data-mr="धोरणे आणि मार्गदर्शक तत्त्वे">
+
+                Policies & Guidelines
+
+            </a>
+
+
+            <ul class="dropdown-menu">
+
+                <li>
+
+                    <a class="dropdown-item"
+                       href="{% url 'human_policy' %}"
+                       data-en="Human Resource Policy"
+                       data-mr="मानव संसाधन धोरण">
+
+                        Human Resource Policy
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a class="dropdown-item"
+                       href="{% url 'gender_policy' %}"
+                       data-en="Gender Policy"
+                       data-mr="लिंग समानता धोरण">
+
+                        Gender Policy
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a class="dropdown-item"
+                       href="{% url 'procurement_financial_policy' %}"
+                       data-en="Procurement and Financial Policy"
+                       data-mr="खरेदी आणि आर्थिक धोरण">
+
+                        Procurement and Financial Policy
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </li>
+
+    </ul>
+
+</li>
+
+
+            <!-- ADMIN -->
+
+            <li class="nav-item dropdown">
+
+                <a class="nav-link dropdown-toggle"
+                    href="#"
+                    data-bs-toggle="dropdown"
+                    data-en="Admin"
+                    data-mr="प्रशासन">
+
+                    Admin
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'directory' %}"
+                            data-en="Directory"
+                            data-mr="मार्गदर्शिका">
+
+                            Directory
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'recruitment' %}"
+                            data-en="Recruitment"
+                            data-mr="भरती प्रक्रिया">
+
+                            Recruitment
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'notice_board' %}"
+                            data-en="Notice Board"
+                            data-mr="सूचना फलक">
+
+                            Notice Board
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+
+
+            <!-- PROCUREMENT -->
+
+            <li class="nav-item dropdown">
+
+                <a class="nav-link dropdown-toggle"
+                    href="#"
+                    data-bs-toggle="dropdown"
+                    data-en="Procurement"
+                    data-mr="खरेदी">
+
+                    Procurement
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'tenders' %}"
+                            data-en="Tenders"
+                            data-mr="निविदा">
+
+                            Tenders
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'invitation_quotation' %}"
+                            data-en="Invitation For Tenders & Quotation"
+                            data-mr="निविदा आणि दरपत्रकासाठी आमंत्रण">
+
+                            Invitation For Tenders & Quotation
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+
+
+            <!-- MEDIA -->
+
+            <li class="nav-item dropdown">
+
+                <a class="nav-link dropdown-toggle"
+                    href="#"
+                    data-bs-toggle="dropdown"
+                    data-en="Media"
+                    data-mr="मिडिया">
+
+                    Media
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'photo_gallery' %}"
+                            data-en="Photo Gallery"
+                            data-mr="फोटो गॅलरी">
+
+                            Photo Gallery
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'video_gallery' %}"
+                            data-en="Video Gallery"
+                            data-mr="व्हिडीओ गॅलरी">
+
+                            Video Gallery
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'event' %}"
+                            data-en="Events"
+                            data-mr="कार्यक्रम">
+
+                            Events
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+
+
+            <!-- AREAS OF WORK -->
+
+            <li class="nav-item dropdown">
+
+                <a class="nav-link dropdown-toggle"
+                    href="#"
+                    data-bs-toggle="dropdown"
+                    data-en="Areas of Works"
+                    data-mr="कामाच्या क्षेत्रे">
+
+                    Areas of Works
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'hiv_aids_prevention' %}"
+                            data-en="HIV/AIDS Prevention"
+                            data-mr="एचआयव्ही/एड्स प्रतिबंध">
+
+                            HIV/AIDS Prevention
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'counselling_screening' %}"
+                            data-en="Counselling & Screening Center"
+                            data-mr="मुलाखत आणि तपास केंद्र">
+
+                            Counselling & Screening Center
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'care_support_service' %}"
+                            data-en="Care & Support Service"
+                            data-mr="सावली आणि सहाय्य सेवा">
+
+                            Care & Support Service
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'awareness_education' %}"
+                            data-en="Awareness & Education"
+                            data-mr="जागरूकता आणि शिक्षण">
+
+                            Awareness & Education
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'womens_child_welfare' %}"
+                            data-en="Women's & Child Welfare"
+                            data-mr="महिलांचे आणि बालकल्याण">
+
+                            Women's & Child Welfare
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'youth_development' %}"
+                            data-en="Youth Development"
+                            data-mr="तरुण विकास">
+
+                            Youth Development
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'community_outreach' %}"
+                            data-en="Community Outreach"
+                            data-mr="समुदाय संपर्क">
+
+                            Community Outreach
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'skill_development' %}"
+                            data-en="Skill Development"
+                            data-mr="कौशल्य विकास">
+
+                            Skill Development
+
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'health_camps' %}"
+                            data-en="Health Camps"
+                            data-mr="आरोग्य शिबिरे">
+
+                            Health Camps
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+
+
+            <!-- CONTACT -->
+
+            <li class="nav-item">
+
+                <a href="{% url 'contact' %}"
+                    class="nav-link"
+                    data-en="Contact Us"
+                    data-mr="आमच्याशी संपर्क साधा">
+
+                    Contact Us
+
+                </a>
+
+            </li>
+
+
+
+            <!-- LATEST UPDATES -->
+
+            <li class="nav-item dropdown">
+
+                <a class="nav-link dropdown-toggle"
+                    href="#"
+                    data-bs-toggle="dropdown"
+                    data-en="Latest Updates"
+                    data-mr="नवीन अपडेट">
+
+                    Latest Updates
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{% url 'news' %}"
+                            data-en="News"
+                            data-mr="बातम्या">
+
+                            News
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     DESKTOP NAVBAR
+     ========================================================= -->
+
+<div class="d-none d-lg-block">
+
+
+    <!-- TOP NAV -->
+
+    <nav class="navbar navbar-expand-lg navbar-light"
+        style="height:50px;">
+
+        <div class="container-fluid">
+
+
+            <div class="collapse navbar-collapse">
+
+
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+
+                    <li class="nav-item">
+
+                        <a href="#"
+                            class="nav-link"
+                            data-bs-toggle="modal"
+                            data-bs-target="#feedbackModal"
+                            data-en="Feedback"
+                            data-mr="प्रतिसाद">
+
+                            Feedback
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item d-flex">
+
+                        <a id="font-normal"
+                            class="nav-link"
+                            href="#"
+                            data-en="A"
+                            data-mr="अ">
+
+                            A
+
+                        </a>
+
+
+                        <a id="font-increase"
+                            class="nav-link"
+                            href="#"
+                            data-en="A+"
+                            data-mr="अ+">
+
+                            A+
+
+                        </a>
+
+
+                        <a id="font-decrease"
+                            class="nav-link"
+                            href="#"
+                            data-en="A- |"
+                            data-mr="अ- |">
+
+                            A- |
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+
+                <div class="d-flex align-items-center gap-2"
+                    data-language-switcher>
+
+
+                    <form action="{% url 'set_language' %}"
+                        method="post"
+                        style="display:inline;">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                            name="next"
+                            value="{{ request.path }}">
+
+                        <button type="submit"
+                            name="language"
+                            value="en"
+                            class="nav-link"
+                            data-lang="en"
+                            data-language-btn
+                            data-en="English |"
+                            data-mr="इंग्रजी |"
+                            style="border:none;background:none;">
+
+                            English |
+
+                        </button>
+
+                    </form>
+
+
+                    <form action="{% url 'set_language' %}"
+                        method="post"
+                        style="display:inline;">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                            name="next"
+                            value="{{ request.path }}">
+
+                        <button type="submit"
+                            name="language"
+                            value="mr"
+                            class="nav-link"
+                            data-lang="mr"
+                            data-language-btn
+                            data-en="Marathi |"
+                            data-mr="मराठी |"
+                            style="border:none;background:none;">
+
+                            Marathi |
+
+                        </button>
+
+                    </form>
+
+
+                    {% if user.is_authenticated and not user.is_staff %}
+
+                    <div class="dropdown">
+
+                            <a class="nav-link dropdown-toggle"
+                                href="#"
+                                data-bs-toggle="dropdown">
+
+                                <i class="fa-solid fa-circle-user"></i>
+
+                                {{ user.first_name|default:user.email }}
+
+                        </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end user-profile-menu">
+
+                                <li>
+                                    <span class="dropdown-item-text">
+                                        {{ user.email }}
+                                    </span>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-black"
+                                        href="{% url 'logout' %}"
+                                        data-en="Logout"
+                                        data-mr="लॉगआउट">
+                                        Logout
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                    </div>
+
+                    {% else %}
+
+                    <a class="nav-link"
+                        href="#"
+                        data-bs-toggle="modal"
+                        data-bs-target="#authModal"
+                        data-en="Login"
+                        data-mr="लॉगिन">
+
+                        Login
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         LOGO + DESKTOP SEARCH
+         ===================================================== -->
+
+    <div class="container-fluid">
+
+        <nav class="navbar navbar-light bg-white">
+
+            <div class="container-fluid">
+
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <img src="{% static 'images/Snehsadan Logo.jpg' %}?v=20261224"
+                        alt="Amar Prerna Foundation Logo"
+                        style="width:58px; height:58px; object-fit:contain;">
+
+                    <img src="{% static 'images/snehasadan_name.jpeg' %}?v=20261224"
+                        alt="Amar Prerna Foundation"
+                        style="width:225px; height:auto; object-fit:contain;">
+
+                </div>
+
+
+                <div class="btn1">
+
+                    <form class="d-flex"
+                        method="get"
+                        action="{% url 'site_search' %}">
+
+
+                        <a href="{% url 'donate' %}"
+                            class="btn text-white"
+                            style="margin-right:20px;margin-top:10px;"
+                            data-en="Donate"
+                            data-mr="दान करा">
+
+                            Donate
+
+                        </a>
+
+
+                        <input style="margin-right:20px;margin-top:10px;"
+                            class="form-control me-2 navbar-search-input"
+                            type="search"
+                            name="q"
+                            placeholder="Search"
+                            aria-label="Search"
+                            data-en="Search"
+                            data-mr="शोधा"
+                            required>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+
+
+    <hr style="width:80%;margin:auto;">
+
+
+
+    <!-- =====================================================
+         DESKTOP MENU
+         ===================================================== -->
+
+    <div class="container">
+
+        <nav>
+
+            <header class="d-flex justify-content-center py-3 mb-4 border-bottom">
+
+                <ul class="nav nav-pills">
+
+
+                    <li class="nav-item">
+
+                        <a href="{% url 'home' %}"
+                            class="nav-link"
+                            data-en="Home"
+                            data-mr="मुखपृष्ठ">
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle"
+                            href="#"
+                            data-bs-toggle="dropdown"
+                            data-en="About Us"
+                            data-mr="आमच्या विषयी">
+
+                            About Us
+
+                        </a>
+
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'about_snehasadan' %}"
+                                    data-en="About Amar Prerna Foundation"
+                                    data-mr="अमर प्रेरणा फाउंडेशन विषयी">
+                                    About Amar Prerna Foundation
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'vision_mission' %}"
+                                    data-en="Vision & Mission"
+                                    data-mr="दृष्टिकोन आणि ध्येय">
+                                    Vision & Mission
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'goals_objectives' %}"
+                                    data-en="Goals and Objectives"
+                                    data-mr="ध्येय आणि उद्दिष्टे">
+                                    Goals and Objectives
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'annual_report' %}"
+                                    data-en="Annual Report"
+                                    data-mr="वार्षिक अहवाल">
+                                    Annual Report
+                                </a>
+                            </li>
+
+                            <li class="dropdown-submenu">
+
+                                <a class="dropdown-item dropdown-toggle"
+                                    href="#"
+                                    data-en="Policies & Guidelines"
+                                    data-mr="धोरणे आणि मार्गदर्शक तत्त्वे">
+
+                                    Policies & Guidelines
+
+                                </a>
+
+                                <ul class="dropdown-menu">
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                            href="{% url 'human_policy' %}"
+                                            data-en="Human Resource Policy"
+                                            data-mr="मानव संसाधन धोरण">
+                                            Human Resource Policy
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                            href="{% url 'gender_policy' %}"
+                                            data-en="Gender Policy"
+                                            data-mr="लिंग समानता धोरण">
+                                            Gender Policy
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                            href="{% url 'procurement_financial_policy' %}"
+                                            data-en="Procurement and Financial Policy"
+                                            data-mr="खरेदी आणि आर्थिक धोरण">
+                                            Procurement and Financial Policy
+                                        </a>
+                                    </li>
+
+                                </ul>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle"
+                            href="#"
+                            data-bs-toggle="dropdown">
+
+                            <span data-en="Admin" data-mr="प्रशासन">Admin</span>
+
+                        </a>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'directory' %}"
+                                    data-en="Directory"
+                                    data-mr="मार्गदर्शिका">
+                                    Directory
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'recruitment' %}"
+                                    data-en="Recruitment"
+                                    data-mr="भरती प्रक्रिया">
+                                    Recruitment
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'notice_board' %}"
+                                    data-en="Notice Board"
+                                    data-mr="सूचना फलक">
+                                    Notice Board
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle"
+                            href="#"
+                            data-bs-toggle="dropdown"
+                            data-en="Procurement"
+                            data-mr="खरेदी">
+
+                            Procurement
+
+                        </a>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'tenders' %}"
+                                    data-en="Tenders"
+                                    data-mr="निविदा">
+                                    Tenders
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'invitation_quotation' %}"
+                                    data-en="Invitation For Tenders & Quotation"
+                                    data-mr="निविदा आणि दरपत्रकासाठी आमंत्रण">
+                                    Invitation For Tenders & Quotation
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle"
+                            href="#"
+                            data-bs-toggle="dropdown"
+                            data-en="Media"
+                            data-mr="मिडिया">
+
+                            Media
+
+                        </a>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'photo_gallery' %}"
+                                    data-en="Photo Gallery"
+                                    data-mr="फोटो गॅलरी">
+                                    Photo Gallery
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'video_gallery' %}"
+                                    data-en="Video Gallery"
+                                    data-mr="व्हिडीओ गॅलरी">
+                                    Video Gallery
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'event' %}"
+                                    data-en="Events"
+                                    data-mr="कार्यक्रम">
+                                    Events
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle"
+                            href="#"
+                            data-bs-toggle="dropdown"
+                            data-en="Areas of Works"
+                            data-mr="कामाच्या क्षेत्रे">
+
+                            Areas of Works
+
+                        </a>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'hiv_aids_prevention' %}"
+                                    data-en="HIV/AIDS Prevention"
+                                    data-mr="एचआयव्ही/एड्स प्रतिबंध">
+                                    HIV/AIDS Prevention
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'counselling_screening' %}"
+                                    data-en="Counselling & Screening Center"
+                                    data-mr="मुलाखत आणि तपास केंद्र">
+                                    Counselling & Screening Center
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'care_support_service' %}"
+                                    data-en="Care & Support Service"
+                                    data-mr="सावली आणि सहाय्य सेवा">
+                                    Care & Support Service
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'awareness_education' %}"
+                                    data-en="Awareness & Education"
+                                    data-mr="जागरूकता आणि शिक्षण">
+                                    Awareness & Education
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'womens_child_welfare' %}"
+                                    data-en="Women's & Child Welfare"
+                                    data-mr="महिलांचे आणि बालकल्याण">
+                                    Women's & Child Welfare
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'youth_development' %}"
+                                    data-en="Youth Development"
+                                    data-mr="तरुण विकास">
+                                    Youth Development
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'community_outreach' %}"
+                                    data-en="Community Outreach"
+                                    data-mr="समुदाय संपर्क">
+                                    Community Outreach
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'skill_development' %}"
+                                    data-en="Skill Development"
+                                    data-mr="कौशल्य विकास">
+                                    Skill Development
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                    href="{% url 'health_camps' %}"
+                                    data-en="Health Camps"
+                                    data-mr="आरोग्य शिबिरे">
+                                    Health Camps
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a href="{% url 'contact' %}"
+                            class="nav-link"
+                            data-en="Contact Us"
+                            data-mr="आमच्याशी संपर्क साधा">
+
+                            Contact Us
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle"
+                            href="#"
+                            data-bs-toggle="dropdown"
+                            data-en="Latest Updates"
+                            data-mr="नवीन अपडेट">
+
+                            Latest Updates
+
+                        </a>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+
+                                <a class="dropdown-item"
+                                    href="{% url 'news' %}"
+                                    data-en="News"
+                                    data-mr="बातम्या">
+
+                                    News
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                </ul>
+
+            </header>
+
+        </nav>
+
+    </div>
+
+</div>
+
+
+
+{% block content %}
+{% endblock %}
+
+
+{% include 'login_modal.html' %}
+{% include 'feedback_modal.html' %}
+
+
+
+<!-- =========================================================
+     BOOTSTRAP JS
+     ========================================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
+    crossorigin="anonymous">
+</script>
+
+
+{% block extra_scripts %}
+{% endblock %}
+
+
+
+<!-- =========================================================
+     LANGUAGE SWITCH
+     ========================================================= -->
+
+<script>
+
+(function () {
+
+    const storageKey = 'siteLanguage';
+
+    const defaultLang = 'en';
+
+
+    function getStoredLanguage() {
+
+        try {
+
+            return localStorage.getItem(storageKey) || defaultLang;
+
+        } catch (e) {
+
+            return defaultLang;
+
+        }
+
+    }
+
+
+    function applyLanguage(lang) {
+
+        document.documentElement.lang = lang;
+
+
+        document.querySelectorAll('[data-en][data-mr]').forEach(function (element) {
+
+            const translation =
+                lang === 'mr'
+                    ? element.getAttribute('data-mr')
+                    : element.getAttribute('data-en');
+
+
+            if (!translation) {
+                return;
+            }
+
+
+            if (element.tagName === 'INPUT') {
+
+                element.setAttribute(
+                    'placeholder',
+                    translation
+                );
+
+            } else {
+
+                element.textContent = translation;
+
+            }
+
+        });
+
+        document.querySelectorAll('[data-label-en][data-label-mr]').forEach(function (element) {
+            const label = lang === 'mr'
+                ? element.getAttribute('data-label-mr')
+                : element.getAttribute('data-label-en');
+            element.setAttribute('aria-label', label);
+        });
+
+
+        document.querySelectorAll('[data-language-btn]')
+            .forEach(function (button) {
+
+                button.classList.toggle(
+                    'fw-bold',
+                    button.getAttribute('data-lang') === lang
+                );
+
+            });
+
+
+        try {
+
+            localStorage.setItem(
+                storageKey,
+                lang
+            );
+
+        } catch (e) {
+
+            // Ignore storage errors
+
+        }
+
+    }
+
+
+    document.addEventListener(
+        'DOMContentLoaded',
+        function () {
+
+            const initialLang =
+                getStoredLanguage();
+
+            applyLanguage(initialLang);
+
+
+            document.querySelectorAll(
+                '[data-language-btn]'
+            ).forEach(function (button) {
+
+                button.addEventListener(
+                    'click',
+                    function () {
+
+                        applyLanguage(
+                            button.getAttribute('data-lang')
+                            || defaultLang
+                        );
+
+                    }
+                );
+
+            });
+
+        }
+    );
+
+})();
+
+</script>
+
+
+
+<!-- =========================================================
+     MOBILE SEARCH TOGGLE
+     ========================================================= -->
+
+<script>
+
+document.addEventListener(
+    'DOMContentLoaded',
+    function () {
+
+
+        const toggleBtn =
+            document.getElementById(
+                'mnavSearchToggle'
+            );
+
+
+        const searchForm =
+            document.getElementById(
+                'mnavSearchForm'
+            );
+
+
+        if (toggleBtn && searchForm) {
+
+
+            toggleBtn.addEventListener(
+                'click',
+                function () {
+
+
+                    searchForm.classList.toggle(
+                        'mnav-open'
+                    );
+
+
+                    if (
+                        searchForm.classList.contains(
+                            'mnav-open'
+                        )
+                    ) {
+
+
+                        const input =
+                            searchForm.querySelector(
+                                'input[type="search"]'
+                            );
+
+
+                        if (input) {
+
+                            setTimeout(
+                                function () {
+
+                                    input.focus();
+
+                                },
+                                100
+                            );
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+
+
+<!-- =========================================================
+     MOBILE MENU CLOSE AFTER NORMAL LINK
+     ========================================================= -->
+
+<script>
+
+document.addEventListener(
+    'DOMContentLoaded',
+    function () {
+
+
+        const mobileMenu =
+            document.getElementById(
+                'mnavPillsCollapse'
+            );
+
+
+        if (!mobileMenu) {
+            return;
+        }
+
+
+        mobileMenu
+            .querySelectorAll(
+                'a:not(.dropdown-toggle)'
+            )
+            .forEach(function (link) {
+
+
+                link.addEventListener(
+                    'click',
+                    function () {
+
+
+                        const bsCollapse =
+                            bootstrap.Collapse
+                                .getInstance(
+                                    mobileMenu
+                                );
+
+
+                        if (bsCollapse) {
+
+                            bsCollapse.hide();
+
+                        }
+
+                    }
+                );
+
+            });
+
+    }
+);
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const desktopNestedMenus = document.querySelectorAll(
+        ".dropdown-submenu > .dropdown-toggle"
+    );
+
+    desktopNestedMenus.forEach(function (toggle) {
+
+        toggle.addEventListener("click", function (e) {
+
+            if (window.innerWidth > 991) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const submenu = this.nextElementSibling;
+
+                if (!submenu) {
+                    return;
+                }
+
+                document.querySelectorAll(
+                    ".dropdown-submenu > .dropdown-menu.show"
+                ).forEach(function (menu) {
+                    if (menu !== submenu) {
+                        menu.classList.remove("show");
+                    }
+                });
+
+                submenu.classList.toggle("show");
+                const isOpen = submenu.classList.contains("show");
+                this.setAttribute("aria-expanded", String(isOpen));
+            }
+
+        });
+
+    });
+
+    const mobileNestedMenus = document.querySelectorAll(
+        ".mnav-pills-collapse .dropdown-submenu > .dropdown-toggle"
+    );
+
+    mobileNestedMenus.forEach(function (toggle) {
+
+        toggle.addEventListener("click", function (e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const submenu = this.nextElementSibling;
+
+            if (!submenu) {
+                return;
+            }
+
+            document.querySelectorAll(
+                ".mnav-pills-collapse .dropdown-submenu > .dropdown-menu.show"
+            ).forEach(function (menu) {
+
+                if (menu !== submenu) {
+                    menu.classList.remove("show");
+                }
+
+            });
+
+            submenu.classList.toggle("show");
+            const isOpen = submenu.classList.contains("show");
+            this.setAttribute("aria-expanded", String(isOpen));
+
+        });
+
+    });
+
+    document.querySelectorAll(
+        ".mnav-pills-collapse .dropdown-submenu"
+    ).forEach(function (submenu) {
+
+        submenu.addEventListener("click", function (e) {
+
+            e.stopPropagation();
+
+        });
+
+    });
+
+});
+</script>
+
+
+</body>
+
+</html>
